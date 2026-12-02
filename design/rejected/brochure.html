@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before Mom Moves</title>
+<meta name="description" content="Every U.S. nursing home's Medicare inspection record, ratings, staffing and fines, before your first visit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800;62..125,900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* BEFORE MOM MOVES, direction B: "Read past the brochure."
+   IDEA: every nursing home has a glossy brochure. Medicare has the inspection record. The hero sets four brochure promises beside the part of the record that checks each one, marked up with a yellow highlighter the way a family marks up paperwork at the kitchen table.
+   VOICE: direct and protective, never alarmist. Tell people where to look.
+   COLOUR: bright white paper, deep teal ink, highlighter yellow as the signature, blush for the brochure, crimson only for harm.
+   TYPE: Archivo (condensed, heavy) for headlines, numbers and controls, the voice of the record; Source Serif 4 for reading, and in italic for the brochure's voice.
+   LAYOUT: hard left alignment, a heavy rule under the header, the brochure/record table as the one bold element; inner pages are white sheets with numbers set large. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d2226);--card:light-dark(#ffffff,#122c31);--ink:light-dark(#0e3b43,#e8f1f2);--soft:light-dark(#4d666b,#a8bec1);
+--line:light-dark(#d5e0e1,#24464c);--act:light-dark(#0e3b43,#ffe45c);--actink:light-dark(#ffffff,#0d2226);--tint:light-dark(#f2f6f6,#163338);
+--hl:light-dark(#ffe45c,#7a6a12);--blush:light-dark(#f8ddd4,#3b2522);--blushink:light-dark(#7a4a40,#f1c9bd);
+--good:#1f7a55;--warn:#b5640c;--bad:#c4202f;--gold:#ffe45c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+a{color:inherit}button,input,select{font:500 16px/1.2 Archivo,system-ui,sans-serif;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--hl)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,18px)}.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:800;letter-spacing:-.005em;line-height:1.02;text-wrap:balance}
+.sr{position:absolute;left:-9999px}
+mark,.hl{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);color:inherit;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* header */
+.hero{padding-top:0}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:20px 0;border-bottom:6px solid var(--ink);margin-bottom:clamp(30px,5vw,64px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 26px/1 Archivo,sans-serif;font-stretch:75%;text-decoration:none;letter-spacing:-.01em}
+.logo svg{width:34px;height:34px;flex:none}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.whoq{font:600 15px/1 Archivo,sans-serif}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{border:0;border-left:2px solid var(--ink);background:transparent;min-height:44px;padding:0 20px;font-weight:700;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:var(--tint)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sentence{font-size:clamp(54px,10.5vw,148px);line-height:.88;margin:0 0 20px;font-stretch:66%;font-weight:900;letter-spacing:-.01em}
+.sentence .l{display:block}
+.lede{font-size:clamp(19px,2vw,23px);max-width:50ch;margin:0 0 26px}
+.lede b{font-weight:600}
+.sbox{display:flex;flex-wrap:wrap;gap:0;max-width:860px;border:3px solid var(--ink);border-radius:4px;background:var(--card)}
+.sbox label{position:absolute;left:-9999px}
+.sbox input{flex:1 1 260px;border:0;background:transparent;font:500 20px/1.2 Archivo,sans-serif;padding:14px 16px;min-height:62px}
+.sbox input:focus-visible{outline:none;box-shadow:none}.sbox:focus-within{box-shadow:0 0 0 5px var(--hl)}
+.sbox select{border:0;border-left:3px solid var(--ink);background:transparent;padding:0 12px;min-height:62px;font-size:17px;border-radius:0}
+.sbox .go{border:0;background:var(--ink);color:var(--bg);font:800 19px/1 Archivo,sans-serif;font-stretch:80%;padding:0 30px;min-height:62px;cursor:pointer}
+.near{display:inline-flex;align-items:center;gap:8px;margin-top:14px;border:0;background:none;padding:0;min-height:44px;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.near[aria-pressed=true]{text-decoration:none;background:var(--hl);padding:0 14px;border-radius:3px}
+.zipbox{margin-top:12px;border:2px solid var(--ink);border-radius:4px;padding:14px 16px;max-width:540px}
+.zipbox p{margin:0 0 10px}.zipbox form{display:flex;gap:8px;flex-wrap:wrap}
+.zipbox input{width:8em;border:2px solid var(--ink);border-radius:3px;padding:10px 12px;font-size:18px;min-height:48px;background:var(--bg)}
+.zipbox button{border:0;border-radius:3px;padding:0 18px;min-height:48px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.stats{margin:18px 0 0;color:var(--soft);font-size:16px}.stats b{color:var(--ink);font-weight:600}
+
+/* brochure vs record */
+.vs{margin-top:clamp(44px,6vw,80px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border:3px solid var(--ink);border-radius:4px;overflow:hidden}
+.vs h2{font-size:clamp(24px,2.6vw,32px);margin:0;padding:18px 24px;font-stretch:75%}
+.vs .bro{background:var(--blush);color:var(--blushink)}
+.vs .rec2{background:var(--card);border-left:3px solid var(--ink)}
+.vs .bro h2{font:italic 400 clamp(22px,2.4vw,28px)/1.1 "Source Serif 4",serif;color:var(--blushink)}
+.vs ol{list-style:none;margin:0;padding:0}
+.vs li{min-height:104px;padding:18px 24px;border-top:1.5px solid color-mix(in srgb,currentColor 22%,transparent);display:flex;flex-direction:column;justify-content:center}
+.vs .bro li{font:italic 400 clamp(21px,2.2vw,27px)/1.25 "Source Serif 4",serif}
+.vs .rec2 li b{font:800 clamp(19px,1.9vw,23px)/1.2 Archivo,sans-serif;font-stretch:80%}
+.vs .rec2 li span{font-size:16px;color:var(--soft);margin-top:4px}
+.vs .rec2 li b mark{background-size:0% 100%}
+@media (prefers-reduced-motion:no-preference){
+ .vs .rec2 li b mark{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%) no-repeat;background-size:0% 100%;animation:swipe .55s ease-out forwards}
+ .vs .rec2 li:nth-child(1) b mark{animation-delay:.5s}.vs .rec2 li:nth-child(2) b mark{animation-delay:.85s}
+ .vs .rec2 li:nth-child(3) b mark{animation-delay:1.2s}.vs .rec2 li:nth-child(4) b mark{animation-delay:1.55s}}
+@media (prefers-reduced-motion:reduce){.vs .rec2 li b mark{background-size:100% 100%}}
+@keyframes swipe{to{background-size:100% 100%}}
+
+/* results */
+#main{padding-top:clamp(12px,2vw,24px)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 20px;margin-bottom:0;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.count{font:800 clamp(30px,4vw,46px)/1 Archivo,sans-serif;font-stretch:70%}.count span{display:block;font:400 16px/1.4 "Source Serif 4",serif;color:var(--soft);margin-top:6px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:Archivo,sans-serif;font-size:15px}
+.opts select{min-height:44px;border:2px solid var(--ink);border-radius:3px;background:var(--card);padding:0 10px}
+.book{background:var(--card)}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:6px 20px;align-items:center;padding:20px 4px;border-bottom:1.5px solid var(--line);text-decoration:none;cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;width:100%;text-align:left;font-family:inherit}
+.row:hover{background:var(--tint)}
+.row h3{font-size:25px;margin:0;font-stretch:78%}.row .sub{font-size:16px;color:var(--soft)}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}.dots i{width:16px;height:16px;border:2px solid var(--ink);display:block;border-radius:2px}.dots i.on{background:var(--ink)}
+.mini{font-size:15px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:700 14px/1.2 Archivo,sans-serif;padding:4px 8px;white-space:nowrap;border-radius:2px;background:var(--tint)}
+.chip.bad{background:var(--bad);color:#fff}.chip.warn{background:var(--hl);color:#0e3b43}.chip.ok{background:light-dark(#dff1e8,#16382a);color:light-dark(#165a3d,#bfe8cf)}
+.dist{font:700 15px/1 Archivo,sans-serif;background:var(--hl);color:#0e3b43;padding:2px 6px}
+.more{display:block;margin:24px auto 0;min-height:52px;padding:0 30px;border:3px solid var(--ink);border-radius:3px;background:transparent;font-weight:800;cursor:pointer}
+.empty,.load{padding:44px 16px;text-align:center;color:var(--soft)}
+.cmpbtn{border:2px solid var(--ink);background:transparent;border-radius:3px;min-height:42px;padding:0 14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cmpbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* facility record */
+.rec{display:none}.rec.on{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;min-height:44px;border:0;background:none;cursor:pointer;font-weight:700;padding:0;text-decoration:underline;text-underline-offset:4px}
+.rh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:start;border-bottom:6px solid var(--ink);padding-bottom:22px}
+.rh h2{font-size:clamp(40px,6.4vw,80px);line-height:.92;margin:0 0 12px;font-stretch:66%;font-weight:900}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts a,.acts button{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:2px solid var(--ink);border-radius:3px;background:transparent;text-decoration:none;font:700 15px/1 Archivo,sans-serif;cursor:pointer}
+.acts a:first-child{background:var(--ink);color:var(--bg)}
+.alerts{display:grid;gap:8px;margin:20px 0 0}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:14px 18px;background:var(--bad);color:#fff;font-size:17px;border-radius:3px}
+.alert.w{background:var(--hl);color:#0e3b43}.alert b{display:block;font-family:Archivo,sans-serif;font-size:18px}
+.ratings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:26px 0;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.rt{padding:18px 18px 18px 0;margin-left:18px}.rt:first-child{margin-left:0}.rt+.rt{border-left:1.5px solid var(--line);padding-left:18px;margin-left:0}
+.rt .k{font:600 14px/1.3 Archivo,sans-serif;color:var(--soft);margin-bottom:8px}.rt .v{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:900 40px/1 Archivo,sans-serif;font-stretch:66%}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.fact{padding:18px 18px 20px 0;border-bottom:1.5px solid var(--line)}
+.fact:not(:nth-child(3n+1)){padding-left:18px;border-left:1.5px solid var(--line)}
+.fact .k{font:600 14px/1.3 Archivo,sans-serif;color:var(--soft)}.fact .v{font:900 46px/1.05 Archivo,sans-serif;font-stretch:66%;margin:6px 0;white-space:nowrap}
+.fact .c{font-size:15px;color:var(--soft)}.fact .c b{color:var(--ink);font-weight:600}
+.sec{margin-top:50px}.sec>h3{font-size:clamp(30px,3.4vw,42px);margin:0 0 8px;font-stretch:70%}.sec>p.sub{color:var(--soft);margin:0 0 16px;max-width:64ch}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filt button{min-height:42px;border:2px solid var(--ink);border-radius:3px;background:transparent;padding:0 14px;font-weight:700;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.visit{border-top:3px solid var(--ink);margin-bottom:18px}
+.visit>header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;padding:10px 0;font:800 20px/1.2 Archivo,sans-serif;font-stretch:80%}
+.visit>header span{font:400 15px/1.4 "Source Serif 4",serif;color:var(--soft)}
+.ci{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1.5px solid var(--line)}
+.sev{display:grid;place-items:center;width:42px;height:42px;border-radius:3px;font:800 20px/1 Archivo,sans-serif;color:#fff;background:#6f8488;grid-row:span 2;flex:none}
+.sev.d{background:var(--warn)}.sev.g{background:#d0441f}.sev.j{background:var(--bad)}
+.ci .t{font-weight:600;line-height:1.45}.ci .m{font-size:15px;color:var(--soft)}
+.qs{counter-reset:q;list-style:none;margin:0;padding:0;display:grid;border-top:3px solid var(--ink)}
+.qs li{padding:18px 0 18px 62px;position:relative;border-bottom:1.5px solid var(--line)}
+.qs li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:12px;font:900 44px/1 Archivo,sans-serif;font-stretch:66%;color:var(--ink);background:linear-gradient(transparent 30%,var(--hl) 30%,var(--hl) 85%,transparent 85%);padding:0 6px}
+.qs b{display:block;font-size:20px;line-height:1.4;font-weight:600}.qs span{font-size:15px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:17px}th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1.5px solid var(--line);vertical-align:top}
+th{font:600 14px/1.3 Archivo,sans-serif;color:var(--soft)}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+/* compare tray */
+.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:20;display:none;gap:10px;align-items:center;background:var(--ink);color:var(--bg);border-radius:4px;padding:8px 8px 8px 18px;box-shadow:0 0 0 4px var(--hl);max-width:calc(100vw - 24px);font-family:Archivo,sans-serif}
+.tray.on{display:flex}.tray span{font-weight:700;font-size:15px;white-space:nowrap}
+.tray button{border:0;border-radius:3px;min-height:44px;padding:0 16px;font-weight:800;cursor:pointer;background:var(--hl);color:#0e3b43;white-space:nowrap}
+.tray .x{background:transparent;color:var(--bg);padding:0 10px}
+
+/* how to read */
+.how{background:var(--hl);color:#0e3b43}.how h2{font-size:clamp(40px,6vw,80px);margin:0 0 30px;font-stretch:66%;font-weight:900;line-height:.92}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 36px}
+.how .g{border-top:3px solid #0e3b43;padding-top:14px}
+.how h3{font-size:26px;margin:0 0 8px;font-stretch:75%}.how p{margin:0;font-size:17px}
+.sevkey{display:grid;gap:8px;margin-top:10px}.sevkey .sev{flex:none}.sevkey div{display:flex;gap:10px;align-items:center;font-size:15px}
+footer{font-size:15px;color:var(--soft)}footer p{max-width:80ch;margin:0 0 10px}
+
+@media (max-width:860px){.vs{grid-template-columns:1fr}.vs .rec2{border-left:0;border-top:3px solid var(--ink)}.vs li{min-height:0}
+ .ratings{grid-template-columns:repeat(2,minmax(0,1fr))}.rt:nth-child(3){border-left:0;padding-left:0}.rt:nth-child(n+3){border-top:1.5px solid var(--line)}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:not(:nth-child(3n+1)){padding-left:0;border-left:0}.fact:nth-child(2n){padding-left:18px;border-left:1.5px solid var(--line)}}
+@media (max-width:640px){.topbar{gap:12px}.seg button{padding:0 16px}.rt .v{font-size:32px}.row{grid-template-columns:minmax(0,1fr) auto;padding:16px 2px}.row .c3{grid-column:1/-1}.row .c2{text-align:right}.rh{grid-template-columns:1fr}.fact .v{font-size:36px}
+ .sbox select{border-left:0;border-top:3px solid var(--ink);flex:1 1 100%}.sbox .go{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div class="topbar">
+   <a class="logo" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="3" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="8" y="12" width="18" height="5" fill="#ffe45c"/><path d="M8 14.5h18M8 21h12M8 26h15" stroke="currentColor" stroke-width="2.6"/></svg><span id="brand">Before Mom Moves</span></a>
+   <div class="who"><span class="whoq" id="whoQ">Who’s moving?</span>
+    <div class="seg" role="group" aria-labelledby="whoQ">
+     <button type="button" data-who="mom" aria-pressed="false">Mom</button>
+     <button type="button" data-who="dad" aria-pressed="false">Dad</button>
+     <button type="button" data-who="me" aria-pressed="false">Me</button>
+    </div>
+   </div>
+  </div>
+  <h1 class="sentence" id="h1"><span class="l">Read past</span><span class="l">the brochure.</span></h1>
+  <p class="lede" id="lede">Before <b id="whoName">a parent</b> <span id="verb">moves</span> into a nursing home, see what Medicare inspectors found there. Every home’s citations, staffing, fines and star ratings, on one page.</p>
+  <form class="sbox" id="sf" role="search">
+   <label for="q">Search nursing homes</label>
+   <input id="q" type="search" placeholder="Nursing home, city or ZIP" autocomplete="off" enterkeyhint="search">
+   <label for="st">State</label>
+   <select id="st"><option value="">All states</option></select>
+   <button class="go" type="submit">Search</button>
+  </form>
+  <button class="near" id="nearBtn" type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="var(--bg)"/></svg><span id="nearLbl">Homes near me</span></button>
+  <div class="zipbox" id="zipbox" hidden><p id="zipmsg">We couldn’t get your location. Enter a ZIP code and we’ll start with the closest homes.</p><form id="zf"><label for="zip" class="sr">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" placeholder="ZIP code"><button type="submit">Show homes</button></form></div>
+  <p class="stats" id="stats"></p>
+
+  <section class="vs" aria-label="What brochures promise, and where the record checks it">
+   <div class="bro"><h2>The brochure says</h2>
+    <ol><li>“Compassionate, attentive staff”</li><li>“A safe, secure home”</li><li>“Chef-prepared meals”</li><li>“Award-winning care”</li></ol></div>
+   <div class="rec2"><h2>The record shows</h2>
+    <ol>
+     <li><b><mark>Nurse hours per resident, per day</mark></b><span>And how they compare with the national median.</span></li>
+     <li><b><mark>Abuse and harm-level citations</mark></b><span>Medicare flags homes cited for abuse or neglect.</span></li>
+     <li><b><mark>Food safety and nutrition citations</mark></b><span>Every kitchen citation from the last three inspection cycles.</span></li>
+     <li><b><mark>Medicare’s 1-to-5 star ratings</mark></b><span>Overall, inspections, staffing and quality, straight from Medicare.</span></li>
+    </ol></div>
+  </section>
+ </div>
+</header>
+
+<main class="band" id="main">
+ <div class="wrap">
+  <section id="list">
+   <div class="bar">
+    <div class="count" id="count" aria-live="polite">Loading nursing homes…</div>
+    <div class="opts">
+     <label class="mini" for="minr">Medicare rating</label>
+     <select id="minr"><option value="0">Any rating</option><option value="3">3 stars and up</option><option value="4">4 stars and up</option><option value="5">5 stars</option></select>
+     <select id="sort" aria-label="Sort"><option value="name">Name, A to Z</option><option value="rating">Highest Medicare rating</option><option value="cit">Fewest citations</option><option value="near" id="optNear" hidden disabled>Closest to you</option></select>
+    </div>
+   </div>
+   <div class="book" id="book"></div>
+   <div class="load" id="load">Loading nursing homes…</div>
+   <button class="more" id="more" hidden>Show more homes</button>
+  </section>
+  <section class="rec" id="rec" aria-live="polite"></section>
+ </div>
+</main>
+
+<section class="band how" id="how">
+ <div class="wrap">
+  <h2>How to read a nursing home record</h2>
+  <div class="grid4">
+   <div class="g"><h3>Citations</h3><p>When inspectors find a home out of compliance with a federal requirement, they write a citation. We list every health citation from the last three inspection cycles, as Medicare publishes them.</p></div>
+   <div class="g"><h3>Severity, from B to L</h3><p>Each citation carries a letter for how much harm it caused and how widespread it was.</p>
+    <div class="sevkey"><div><span class="sev" style="width:30px;height:30px;font-size:14px">B</span>Potential for minimal harm</div><div><span class="sev d" style="width:30px;height:30px;font-size:14px">D</span>No actual harm, but potential for more than minimal harm</div><div><span class="sev g" style="width:30px;height:30px;font-size:14px">G</span>Actual harm to a resident</div><div><span class="sev j" style="width:30px;height:30px;font-size:14px">J</span>Immediate jeopardy to resident health or safety</div></div></div>
+   <div class="g"><h3>Star ratings are Medicare’s</h3><p>The 1 to 5 star ratings come straight from Medicare’s Care Compare. We do not create our own score.</p></div>
+   <div class="g"><h3>Records are a starting point</h3><p>Inspections are snapshots. Use them to decide what to ask and what to look for, then visit in person, at different times of day if you can.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">
+ <p id="src">Source: Centers for Medicare &amp; Medicaid Services (CMS), Nursing Home Provider Data Catalog: Provider Information, Health Deficiencies and Penalties. ZIP code locations: U.S. Census Bureau Gazetteer files.</p>
+ <p><span class="brandTxt">Before Mom Moves</span> is an independent site and is not affiliated with CMS, Medicare or any nursing home. Records are shown as published and may contain errors. This site does not give medical or legal advice. Always confirm details with the facility and on Medicare.gov.</p>
+</div></footer>
+
+<div class="tray" id="tray" role="region" aria-label="Compare"><span id="trayLbl"></span><button type="button" id="cmpGo">Compare</button><button type="button" class="x" id="cmpClr" aria-label="Clear comparison">✕</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd=d=>{const[y,m,dd]=String(d||'').split('-');return y&&m?`${MON[+m-1]} ${+dd}, ${y}`:'Date not listed'};
+const money=n=>'$'+Math.round(n||0).toLocaleString();
+const pl=(n,a,b)=>n===1?a:b;
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’'`.]/g,'').replace(/&/g,' and ');
+const RM=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',GU:'Guam',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',PR:'Puerto Rico',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',VI:'U.S. Virgin Islands'};
+const SEV={B:'Potential for minimal harm',C:'Potential for minimal harm',D:'No actual harm, potential for more than minimal harm',E:'No actual harm, potential for more than minimal harm',F:'No actual harm, potential for more than minimal harm',G:'Actual harm',H:'Actual harm',I:'Actual harm',J:'Immediate jeopardy to resident health or safety',K:'Immediate jeopardy to resident health or safety',L:'Immediate jeopardy to resident health or safety'};
+const SCOPE={B:'pattern',C:'widespread',D:'isolated',E:'pattern',F:'widespread',G:'isolated',H:'pattern',I:'widespread',J:'isolated',K:'pattern',L:'widespread'};
+const sevCls=l=>'JKL'.includes(l)?'j':'GHI'.includes(l)?'g':'DEF'.includes(l)?'d':'';
+const STATUS=['Corrected','Past non-compliance (already fixed)','Plan of correction in place','No plan of correction yet','Waiver granted','No revisit needed'];
+const ASK={
+ 'Quality of Life and Care':'How do you make sure each resident’s daily care needs are met, and how quickly do staff answer call lights?',
+ 'Resident Rights':'How can residents and families raise a concern, and how is it resolved?',
+ 'Resident Assessment and Care Planning':'How often is a resident’s care plan reviewed, and can our family take part?',
+ 'Pharmacy Service':'How are medications reviewed and given, and who checks for errors?',
+ 'Nutrition and Dietary':'Can we see the kitchen and this week’s menu? How do you handle special diets?',
+ 'Infection Control':'What is your infection prevention plan, and how do you tell families about outbreaks?',
+ 'Freedom from Abuse, Neglect, and Exploitation':'How do you screen and train staff, and how are reports of abuse or neglect investigated?',
+ 'Nursing and Physician Services':'How many nurses and aides are on each shift, including nights and weekends?',
+ 'Administration':'Who runs the home day to day, and how long have they been here?',
+ 'Environmental':'How are the building, equipment and safety systems maintained?'};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const WHO={
+ none:{brand:'Before Mom Moves',name:'a parent',verb:'moves',tour:'Questions to ask on your tour'},
+ mom:{brand:'Before Mom Moves',name:'Mom',verb:'moves',tour:'Questions to ask on Mom’s tour'},
+ dad:{brand:'Before Dad Moves',name:'Dad',verb:'moves',tour:'Questions to ask on Dad’s tour'},
+ me:{brand:'Before My Move',name:'you',verb:'move',tour:'Questions to ask on your tour'}};
+let who='none',introT=[];
+const W=()=>WHO[who];
+function setWho(w,save){
+ who=WHO[w]?w:'none';
+ const x=W();
+ $('#brand').textContent=x.brand;
+ document.querySelectorAll('.brandTxt').forEach(e=>e.textContent=x.brand);
+ $('#whoName').textContent=x.name;$('#verb').textContent=x.verb;
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===who)));
+ if(!$('#rec').classList.contains('on'))document.title=x.brand;
+ if(save){store.set('bmm-who',who);try{const u=new URL(location.href);u.searchParams.set('for',who);history.replaceState(null,'',u)}catch(e){}}
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setWho(b.dataset.who,true)));
+{
+ // Which door: ?for= in the link, then a saved choice, then the domain they typed.
+ let w=null;
+ try{w=new URL(location.href).searchParams.get('for')}catch(e){}
+ if(!WHO[w])w=store.get('bmm-who');
+ if(!WHO[w]){const h=location.hostname;w=/dad/.test(h)?'dad':/mymove/.test(h)?'me':/mom/.test(h)?'mom':'none'}
+ setWho(w,false);
+}
+let IDX=null,TAGS=null,rows=[],list=[],shown=0,here=null,byCcn={},cmp=[],stCache={};
+const PAGE=30;
+
+function dots(n,big){if(!n)return '<span class="mini">Not rated</span>';return `<span class="dots" role="img" aria-label="${n} of 5 stars"${big?' style="gap:4px"':''}>${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"${big?' style="width:16px;height:16px"':''}></i>`).join('')}</span>`}
+function flagChips(fl,harm){const c=[];if(fl&1)c.push('<span class="chip bad">Abuse citation</span>');if(fl&2)c.push('<span class="chip bad">Special Focus Facility</span>');if(fl&4)c.push('<span class="chip warn">Special Focus candidate</span>');if(harm)c.push(`<span class="chip warn">${harm} harm-level ${pl(harm,'citation','citations')}</span>`);return c.join('')}
+function hav(a1,o1,a2,o2){const R=3958.8,t=Math.PI/180,dA=(a2-a1)*t,dO=(o2-o1)*t,x=Math.sin(dA/2)**2+Math.cos(a1*t)*Math.cos(a2*t)*Math.sin(dO/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+const miles=d=>d<0.1?'under 0.1 mi':`${d<10?d.toFixed(1):Math.round(d)} mi`;
+
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()}
+function prep(){
+ rows=IDX.h.map(([k,n,c,s,z,r,la,lo,fl,nc,harm,fine,beds])=>({k,n,c,s,z,r,la,lo,fl,nc,harm,fine,beds,d:null,key:norm([n,c,s,z,STATES[s]||''].join(' '))}));
+ for(const r of rows)byCcn[r.k]=r;
+ const sts=[...new Set(rows.map(r=>r.s))].sort((a,b)=>(STATES[a]||a).localeCompare(STATES[b]||b));
+ $('#st').insertAdjacentHTML('beforeend',sts.map(s=>`<option value="${esc(s)}">${esc(STATES[s]||s)}</option>`).join(''));
+ const saved=store.get('vh-st');if(saved&&sts.includes(saved))$('#st').value=saved;
+ const nc=rows.reduce((t,r)=>t+r.nc,0);
+ $('#stats').innerHTML=`<b>${rows.length.toLocaleString()}</b> nursing homes and <b>${nc.toLocaleString()}</b> inspection citations, from Medicare data dated ${esc(fd(IDX.asOf))}.`;
+ $('#src').insertAdjacentText('beforeend',` Data as of ${fd(IDX.asOf)}.`);
+}
+function run(){
+ if(!IDX)return;
+ const raw=$('#q').value.trim(),toks=norm(raw).split(/\s+/).filter(Boolean),st=$('#st').value,mr=+$('#minr').value,so=$('#sort').value;
+ list=rows.filter(r=>(!st||r.s===st)&&(!mr||r.r>=mr)&&toks.every(t=>r.key.includes(t)));
+ const cmpf={name:(a,b)=>a.n.localeCompare(b.n),rating:(a,b)=>b.r-a.r||a.nc-b.nc,cit:(a,b)=>a.nc-b.nc||b.r-a.r,near:(a,b)=>(a.d??1e9)-(b.d??1e9)}[so];
+ list.sort(cmpf);shown=0;$('#book').innerHTML='';
+ const where=st?` in ${STATES[st]||st}`:' nationwide';
+ $('#count').innerHTML=list.length?`${list.length.toLocaleString()} nursing ${pl(list.length,'home','homes')}<span>${raw?'matching “'+esc(raw)+'”':''}${where}${so==='near'&&here?', closest to '+esc(here.label):''}</span>`:'No homes found';
+ if(!list.length)$('#book').innerHTML='<p class="empty">No homes match. Try a shorter name, a city, a ZIP code, or All states.</p>';
+ more();
+}
+function row(r){
+ const inCmp=cmp.includes(r.k);
+ return `<div class="row" role="link" tabindex="0" data-k="${esc(r.k)}"><div><h3>${esc(r.n)}</h3><div class="sub">${esc(r.c)}, ${esc(r.s)} ${esc(r.z)}${here&&r.d!=null?` · <span class="dist">${miles(r.d)}</span>`:''}${r.beds?` · ${r.beds} beds`:''}</div></div>
+ <div class="c2">${dots(r.r)}<div class="mini">Medicare rating</div></div>
+ <div class="c3"><div class="chips">${flagChips(r.fl,r.harm)||'<span class="chip ok">No harm-level citations</span>'}</div><div class="mini" style="margin-top:4px">${r.nc} ${pl(r.nc,'citation','citations')} in 3 years${r.fine?` · ${money(r.fine)} in fines`:''}</div></div>
+ <button class="cmpbtn" type="button" data-cmp="${esc(r.k)}" aria-pressed="${inCmp}">${inCmp?'✓ Comparing':'+ Compare'}</button></div>`;
+}
+function more(){const n=list.slice(shown,shown+PAGE);shown+=n.length;$('#book').insertAdjacentHTML('beforeend',n.map(row).join(''));$('#more').hidden=shown>=list.length;if(!$('#more').hidden)$('#more').textContent=`Show more homes (${(list.length-shown).toLocaleString()} left)`}
+
+async function stateData(s){if(!stCache[s])stCache[s]=getJSON(`data/states/${s}.json`);return stCache[s]}
+async function openHome(k){
+ const r=byCcn[k];if(!r){location.hash='';return}
+ $('#list').hidden=true;$('#rec').classList.add('on');$('#rec').innerHTML='<p class="load">Opening the record…</p>';scrollTo(0,document.querySelector('#main').offsetTop-10);
+ const [S]=await Promise.all([stateData(r.s),TAGS?null:getJSON('data/tags.json').then(t=>TAGS=t)]);
+ const h=S.homes[k],cs=S.cit[k]||[],ps=S.pen[k]||[],N=IDX.nat;
+ document.title=`${h.n}, ${h.c} ${h.s} | ${W().brand}`;
+ const al=[];
+ if(h.fl&1)al.push(['','Cited for abuse or neglect','Medicare flags homes cited for abuse or neglect at the harm level or above in the latest inspection cycle, or at the potential-harm level in each of the last two cycles.']);
+ if(h.fl&2)al.push(['','Special Focus Facility','Medicare places homes with a history of serious quality problems in its Special Focus Facility program, with more frequent inspections.']);
+ if(h.fl&4)al.push(['w','Special Focus Facility candidate','Medicare lists this home as a candidate for its Special Focus Facility program.']);
+ if(h.fl&8)al.push(['w','Changed ownership in the last 12 months','Medicare notes this home changed owners within the past year.']);
+ if(h.old)al.push(['w','Last standard inspection was more than two years ago','The newest inspection on file is older than Medicare’s usual schedule.']);
+ const cmpTo=(v,m,unit,hi)=>v==null?'<span class="c">Not reported</span>':`<div class="c">National median <b>${m}${unit}</b> · ${v>m?(hi?'above':'higher than'):v<m?(hi?'below':'lower than'):'equal to'} median</div>`;
+ const fact=(k,v,c)=>`<div class="fact"><div class="k">${k}</div><div class="v">${v}</div>${c}</div>`;
+ const by={};for(const c of cs)(by[c[0]]=by[c[0]]||[]).push(c);
+ const visits=Object.keys(by).sort().reverse();
+ const catCount={};for(const c of cs){const cat=IDX.cats[TAGS[c[1]][1]];catCount[cat]=(catCount[cat]||0)+1}
+ const qs=Object.entries(catCount).sort((a,b)=>b[1]-a[1]).slice(0,5).filter(([c])=>ASK[c]);
+ const harm=cs.filter(c=>'GHIJKL'.includes(c[2])).length,comp=cs.filter(c=>c[3]&1).length;
+ const visitHTML=(filter)=>visits.map(d=>{const items=by[d].filter(filter);if(!items.length)return '';
+   return `<article class="visit"><header>${esc(fd(d))}<span>${items.length} ${pl(items.length,'citation','citations')}</span></header>${items.map(c=>{const t=TAGS[c[1]];return `<div class="ci"><span class="sev ${sevCls(c[2])}" title="Severity ${esc(c[2])}">${esc(c[2])}</span><div class="t">${esc(t[2])}</div><div class="m">${esc(SEV[c[2]]||'')}, ${esc(SCOPE[c[2]]||'')} · ${esc(IDX.cats[t[1]])} · ${c[3]&1?'Complaint inspection':'Standard inspection'}${c[3]&4?' · Infection control':''} · ${esc(STATUS[c[4]]||'Status not listed')}${c[5]?' '+esc(fd(c[5])):''} · Tag ${esc(t[0])}</div></div>`}).join('')}</article>`}).join('')||'<p class="mini">No citations match this filter.</p>';
+ const care=`https://www.medicare.gov/care-compare/details/nursing-home/${encodeURIComponent(k)}/?state=${encodeURIComponent(h.s)}`;
+ const maps=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.n+', '+h.a+', '+h.c+', '+h.s+' '+h.z)}`;
+ const phone=h.ph?h.ph.replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2-$3'):'';
+ $('#rec').innerHTML=`<button class="back" id="backBtn" type="button">← Back to results</button>
+ <div class="rh"><div><h2>${esc(h.n)}</h2><div>${esc(h.a)}, ${esc(h.c)}, ${esc(h.s)} ${esc(h.z)}${phone?` · ${esc(phone)}`:''}</div>
+ <div class="mini">${esc(h.own)}${h.chain?` · Part of ${esc(h.chain)}${h.chainN?` (${h.chainN} homes)`:''}`:''}${h.beds?` · ${h.beds} certified beds`:''}${h.res?`, about ${Math.round(h.res)} residents a day`:''}${h.ccrc?' · Continuing care retirement community':''}</div>
+ <div class="acts">${phone?`<a href="tel:${esc(h.ph)}">Call ${esc(phone)}</a>`:''}<a href="${esc(maps)}" target="_blank" rel="noopener">Directions</a><a href="${esc(care)}" target="_blank" rel="noopener">See it on Medicare.gov</a><button type="button" data-cmp="${esc(k)}" class="cmpbtn" aria-pressed="${cmp.includes(k)}">${cmp.includes(k)?'✓ Comparing':'+ Compare'}</button></div></div></div>
+ ${al.length?`<div class="alerts">${al.map(([w,b,t])=>`<div class="alert ${w}"><div><b>${esc(b)}</b>${esc(t)}</div></div>`).join('')}</div>`:''}
+ <div class="ratings">${[['Overall',h.r[0]],['Health inspections',h.r[1]],['Staffing',h.r[2]],['Quality measures',h.r[3]]].map(([n,v])=>`<div class="rt"><div class="k">Medicare ${esc(n.toLowerCase())} rating</div><div class="v"><span style="white-space:nowrap">${v?v+' of 5':'—'}</span> ${dots(v,1)}</div></div>`).join('')}</div>
+ <div class="facts">
+  ${fact('Health citations, last 3 years',cs.length,`<div class="c">National median <b>${N.cit}</b> · ${harm} at harm level or worse · ${comp} from complaints</div>`)}
+  ${fact('Fines',money(h.fineAmt),`<div class="c">${h.fines} ${pl(h.fines,'fine','fines')}${h.denials?` · ${h.denials} Medicare payment ${pl(h.denials,'denial','denials')}`:''}</div>`)}
+  ${fact('Nurse staff time per resident per day',h.hrs!=null?h.hrs.toFixed(2)+' hrs':'—',cmpTo(h.hrs&&+h.hrs.toFixed(2),N.hrs,' hrs',1))}
+  ${fact('Registered nurse time per resident per day',h.rn!=null?Math.round(h.rn*60)+' min':'—',h.rn==null?'<span class="c">Not reported</span>':`<div class="c">National median <b>${Math.round(N.rn*60)} min</b></div>`)}
+  ${fact('Nurse staff time on weekends',h.wk!=null?h.wk.toFixed(2)+' hrs':'—',cmpTo(h.wk&&+h.wk.toFixed(2),N.wk,' hrs',1))}
+  ${fact('Nursing staff turnover',h.to!=null?h.to+'%':'—',h.to==null?'<span class="c">Not reported</span>':`<div class="c">National median <b>${N.to}%</b>${h.adm!=null?` · ${h.adm} ${pl(h.adm,'administrator','administrators')} left in the past year`:''}</div>`)}
+ </div>
+ ${qs.length?`<section class="sec"><h3>${esc(W().tour)}</h3><p class="sub">Based on the areas where this home was cited most in the last three years.</p><ol class="qs">${qs.map(([c,n])=>`<li><b>${esc(ASK[c])}</b><span>${n} ${pl(n,'citation','citations')} in ${esc(c.toLowerCase())}</span></li>`).join('')}</ol></section>`:''}
+ <section class="sec"><h3>Inspection citations</h3><p class="sub">Every health citation from the last three inspection cycles, newest first. Letters show severity; see “How to read” below.</p>
+ <div class="filt" id="filt"><button type="button" data-f="all" aria-pressed="true">All (${cs.length})</button><button type="button" data-f="harm" aria-pressed="false">Harm or worse (${harm})</button><button type="button" data-f="comp" aria-pressed="false">From complaints (${comp})</button></div>
+ <div id="visits">${cs.length?visitHTML(()=>true):'<p class="mini">No health citations in the last three inspection cycles.</p>'}</div></section>
+ ${ps.length?`<section class="sec"><h3>Fines and payment denials</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th class="n">Amount or length</th></tr></thead><tbody>${ps.map(p=>`<tr><td>${esc(fd(p[0]))}</td><td>${esc(p[1]==='Fine'?'Fine':'Medicare payment denial')}</td><td class="n">${p[1]==='Fine'?esc(money(p[2])):esc(p[3]+' days')}</td></tr>`).join('')}</tbody></table></div></section>`:''}
+ <p class="mini" style="margin-top:28px">Medicare inspection data as of ${esc(fd(IDX.asOf))}. Latest standard inspection: ${esc(fd(h.survey))}. Resident and family council: ${esc(h.council||'Not reported')}. Sprinklers in all required areas: ${esc(h.sprink||'Not reported')}. Medicare-certified since ${esc(fd(h.since))}.</p>`;
+ $('#backBtn').onclick=()=>{history.length>1&&location.hash.startsWith('#h-')?history.back():(location.hash='')};
+ $('#filt').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('#filt').children)x.setAttribute('aria-pressed',String(x===b));const f=b.dataset.f;
+  $('#visits').innerHTML=visitHTML(f==='harm'?c=>'GHIJKL'.includes(c[2]):f==='comp'?c=>c[3]&1:()=>true)};
+}
+async function openCompare(){
+ if(cmp.length<2){location.hash='';return}
+ $('#list').hidden=true;$('#rec').classList.add('on');$('#rec').innerHTML='<p class="load">Lining them up…</p>';
+ const data=await Promise.all(cmp.map(async k=>{const r=byCcn[k],S=await stateData(r.s);return [k,S.homes[k],S.cit[k]||[]]}));
+ const N=IDX.nat;const rowsT=[
+  ['Medicare overall rating',x=>x[1].r[0]?dots(x[1].r[0])+` ${x[1].r[0]} of 5`:'Not rated'],
+  ['Health inspection rating',x=>x[1].r[1]?`${x[1].r[1]} of 5`:'—'],['Staffing rating',x=>x[1].r[2]?`${x[1].r[2]} of 5`:'—'],
+  ['Citations, last 3 years',x=>`${x[2].length} <span class="mini">(median ${N.cit})</span>`],
+  ['Harm level or worse',x=>x[2].filter(c=>'GHIJKL'.includes(c[2])).length],
+  ['Immediate jeopardy',x=>x[2].filter(c=>'JKL'.includes(c[2])).length],
+  ['Fines',x=>money(x[1].fineAmt)],
+  ['Nurse time per resident per day',x=>x[1].hrs!=null?x[1].hrs.toFixed(2)+' hrs':'—'],
+  ['RN time per resident per day',x=>x[1].rn!=null?Math.round(x[1].rn*60)+' min':'—'],
+  ['Nursing staff turnover',x=>x[1].to!=null?x[1].to+'%':'—'],
+  ['Flags',x=>flagChips(x[1].fl,0)||'None'],['Beds',x=>x[1].beds??'—'],['Ownership',x=>esc(x[1].own)]];
+ $('#rec').innerHTML=`<button class="back" id="backBtn" type="button">← Back to results</button><h2 style="font-size:clamp(28px,4vw,40px);margin:0 0 14px">Side by side</h2>
+ <div class="scroll book"><table><thead><tr><th></th>${data.map(x=>`<th style="min-width:180px"><a href="#h-${esc(x[0])}" style="font:400 18px/1.25 &quot;Young Serif&quot;,serif;color:var(--ink)">${esc(x[1].n)}</a><div class="mini">${esc(x[1].c)}, ${esc(x[1].s)}</div></th>`).join('')}</tr></thead>
+ <tbody>${rowsT.map(([l,fn])=>`<tr><th>${esc(l)}</th>${data.map(x=>`<td>${fn(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ $('#backBtn').onclick=()=>{location.hash=''};
+}
+function closeRec(){$('#rec').classList.remove('on');$('#rec').innerHTML='';$('#list').hidden=false;document.title=W().brand}
+function route(){const h=location.hash.slice(1);if(h.startsWith('h-'))openHome(h.slice(2));else if(h==='compare')openCompare();else closeRec()}
+function tray(){$('#tray').classList.toggle('on',cmp.length>0);$('#trayLbl').textContent=`${cmp.length} of 3 selected`;$('#cmpGo').disabled=cmp.length<2;$('#cmpGo').textContent=cmp.length<2?'Pick one more':'Compare'}
+function toggleCmp(k){const i=cmp.indexOf(k);if(i>=0)cmp.splice(i,1);else{if(cmp.length>=3)cmp.shift();cmp.push(k)}
+ for(const b of document.querySelectorAll('[data-cmp]')){const on=cmp.includes(b.dataset.cmp);b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓ Comparing':'+ Compare'}tray()}
+
+/* near me */
+const nb=$('#nearBtn'),zb=$('#zipbox');
+function setHere(lat,lon,label){here={lat,lon,label};for(const r of rows)r.d=r.la?hav(lat,lon,r.la,r.lo):null;$('#optNear').hidden=false;$('#optNear').disabled=false;$('#sort').value='near';$('#st').value='';nb.setAttribute('aria-pressed','true');$('#nearLbl').textContent=`Near ${label} ✕`;zb.hidden=true;location.hash='';run();document.querySelector('#main').scrollIntoView?.({behavior:RM?'auto':'smooth'})}
+function clearHere(){here=null;for(const r of rows)r.d=null;$('#optNear').hidden=true;$('#optNear').disabled=true;$('#sort').value='name';nb.setAttribute('aria-pressed','false');$('#nearLbl').textContent='Homes near me';run()}
+nb.onclick=()=>{if(here){clearHere();return}if(!IDX)return;
+ if(!navigator.geolocation){zb.hidden=false;$('#zip').focus();return}
+ navigator.geolocation.getCurrentPosition(p=>setHere(p.coords.latitude,p.coords.longitude,'you'),()=>{zb.hidden=false;$('#zipmsg').textContent='Location sharing is off. Enter a ZIP code and we’ll start with the closest homes.';$('#zip').focus()},{timeout:10000,maximumAge:600000})};
+let ZIPS=null;
+$('#zf').onsubmit=async e=>{e.preventDefault();const z=$('#zip').value.trim();if(!/^\d{5}$/.test(z)){$('#zipmsg').textContent='Please enter a five-digit ZIP code.';return}
+ try{ZIPS=ZIPS||await getJSON('data/zips.json')}catch(err){$('#zipmsg').textContent='ZIP lookup is unavailable right now. Please try again.';return}
+ const p=ZIPS[z];if(!p){$('#zipmsg').textContent=`We couldn’t find ZIP code ${z}. Please check it and try again.`;return}
+ setHere(p[0],p[1],`ZIP ${z}`)};
+
+let tm;$('#q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{location.hash='';run()},150)});
+$('#sf').addEventListener('submit',e=>{e.preventDefault();location.hash='';run();$('#q').blur();document.querySelector('#main').scrollIntoView?.({behavior:RM?'auto':'smooth'})});
+$('#st').onchange=()=>{store.set('vh-st',$('#st').value);location.hash='';run()};$('#minr').onchange=run;$('#sort').onchange=run;
+$('#more').onclick=more;
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cmp]');if(c){e.stopPropagation();toggleCmp(c.dataset.cmp);return}const r=e.target.closest('.row');if(r)location.hash='h-'+r.dataset.k},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('row'))location.hash='h-'+e.target.dataset.k});
+$('#cmpGo').onclick=()=>{if(cmp.length>=2)location.hash='compare'};$('#cmpClr').onclick=()=>{cmp=[];for(const b of document.querySelectorAll('[data-cmp]')){b.setAttribute('aria-pressed','false');b.textContent='+ Compare'}tray()};
+addEventListener('hashchange',route);
+
+getJSON('data/index.json').then(d=>{IDX=d;prep();$('#load').hidden=true;run();route()}).catch(()=>{$('#load').textContent='The nursing home data could not be loaded. Please refresh the page.';$('#count').textContent='Data unavailable'});
+}
+</script>
+</body>
+</html>

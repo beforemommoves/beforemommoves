@@ -1,0 +1,13 @@
+raw/
+__pycache__/
+.DS_Store
+# Built by build_pages.py on every deploy; too large to keep in git
+site/[a-z][a-z]/
+site/assets/
+site/sitemap*.xml
+site/robots.txt
+site/404.html
+site/about/
+site/privacy/
+site/terms/
+site/ads.txt

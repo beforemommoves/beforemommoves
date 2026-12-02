@@ -1,0 +1,75 @@
+# Rebuild the site from the newest CMS data and publish it to GitHub Pages.
+# CMS updates the nursing home files about once a month; checking weekly keeps us within days of each release.
+name: Refresh data and deploy
+
+on:
+  schedule:
+    - cron: "23 9 * * 2"   # Tuesdays, 09:23 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download public data
+        run: python fetch_data.py
+      - name: Build data files
+        run: |
+          python build_data.py
+          python make_zips.py
+      - name: Build pages (one per state, city and home, plus sitemap)
+        run: python build_pages.py
+        env:
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+          ADSENSE_SLOT: ${{ vars.ADSENSE_SLOT }}
+      - name: Safety check
+        run: |
+          python - <<'EOF'
+          import json, sys
+          d = json.load(open("site/data/index.json"))
+          n = len(d["h"])
+          print("homes:", n, "as of", d["asOf"])
+          if n < 10000:
+              sys.exit("Fewer than 10,000 homes. Something went wrong with the download; not publishing.")
+          import glob
+          pages = len(glob.glob("site/*/*/*/index.html"))
+          print("home pages:", pages)
+          if pages < 10000:
+              sys.exit("Fewer than 10,000 home pages were built. Not publishing.")
+          EOF
+      - name: Keep the schedule alive
+        run: |
+          date -u > last_build.txt
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add last_build.txt
+          git commit -m "Data refresh $(date -u +%F)" || true
+          git push || true
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

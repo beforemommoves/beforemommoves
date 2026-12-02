@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before Mom Moves</title>
+<meta name="description" content="Every U.S. nursing home's Medicare inspection record, ratings, staffing and fines, before your first visit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+/* BEFORE MOM MOVES, direction D: "the letter"
+   IDEA: the home page is a personal letter on stationery, lying on vintage wallpaper like the hall of a grandparent's house. The search is written into the letter as a sentence to fill in: "I'm looking for a home for [my mom] near [town or ZIP]."
+   VOICE: someone who has done this before, writing to you directly.
+   COLOUR: forest-green wallpaper with gold sprigs; warm white paper; blue fountain-pen ink for text; mustard and brick only on the stamp and postmark.
+   TYPE: Spectral throughout (italic carries the personal voice); one handwritten signature in Homemade Apple.
+   LAYOUT: the letter is the page. Below it, records read like pages of the same correspondence: ruled lines, not boxes. */
+:root{color-scheme:light;
+--wall:#2f4a3a;--paper:#fdfbf6;--ink:#1f3483;--text:#26284a;--soft:#5d6081;--rule:#dcd8ea;--gold:#d8b35e;--brick:#a9442f;--mustard:#e0a83c;
+--bg:var(--paper);--card:var(--paper);--line:var(--rule);--act:var(--ink);--actink:#fff;--tint:#f2f0f9;
+--good:#2d6b45;--warn:#a5600d;--bad:#a9302a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--text);font:19px/1.65 Spectral,Georgia,serif;overflow-x:clip}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,18px)}.wrap{max-width:1060px;margin:0 auto}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;color:var(--ink);line-height:1.15;text-wrap:balance}
+.sr{position:absolute;left:-9999px}
+
+/* wallpaper + letter */
+.hero{background:var(--wall) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23d8b35e' opacity='.32'%3E%3Cg transform='translate(24 24)'%3E%3Ccircle cx='0' cy='-5' r='4'/%3E%3Ccircle cx='5' cy='0' r='4'/%3E%3Ccircle cx='0' cy='5' r='4'/%3E%3Ccircle cx='-5' cy='0' r='4'/%3E%3C/g%3E%3Cg transform='translate(72 72)'%3E%3Ccircle cx='0' cy='-5' r='4'/%3E%3Ccircle cx='5' cy='0' r='4'/%3E%3Ccircle cx='0' cy='5' r='4'/%3E%3Ccircle cx='-5' cy='0' r='4'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%232f4a3a'%3E%3Ccircle cx='24' cy='24' r='2.2'/%3E%3Ccircle cx='72' cy='72' r='2.2'/%3E%3C/g%3E%3Cg fill='%238fa98b' opacity='.3'%3E%3Cpath d='M66 22c6-6 14-6 16-2-4 5-11 6-16 2z'/%3E%3Cpath d='M18 70c-6-6-14-6-16-2 4 5 11 6 16 2z'/%3E%3C/g%3E%3C/svg%3E") 0 0/96px 96px;padding-bottom:clamp(40px,6vw,80px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(26px,4vw,48px);color:#f3e6c8}
+.logo{font:italic 500 24px/1 Spectral,serif;text-decoration:none;color:#f3e6c8}
+.navlink{font-size:16px;color:#f3e6c8;text-underline-offset:4px;opacity:.9}
+.letter{position:relative;max-width:840px;margin:0 auto;background:var(--paper);padding:clamp(30px,5vw,64px) clamp(24px,6vw,76px) clamp(30px,4.5vw,56px);
+ box-shadow:0 1px 0 rgba(0,0,0,.08),0 30px 60px -20px rgba(0,0,0,.55);transform:rotate(-.6deg)}
+.letter::after{content:"";position:absolute;left:0;right:0;top:34%;height:1px;background:linear-gradient(90deg,transparent,rgba(31,52,131,.07) 20%,rgba(31,52,131,.07) 80%,transparent)}
+.stamp{position:absolute;right:clamp(18px,4vw,44px);top:clamp(18px,3vw,32px);width:92px;height:112px;
+ filter:drop-shadow(0 1px 1px rgba(0,0,0,.15));transform:rotate(4deg)}
+.stamp svg{display:block;width:100%;height:100%}
+.post{position:absolute;right:clamp(78px,12vw,128px);top:clamp(40px,5vw,60px);width:112px;height:112px;transform:rotate(-14deg);opacity:.7;pointer-events:none}
+.date{font-style:italic;color:var(--soft);margin:0 0 26px;font-size:17px}
+.dear{font:italic 400 clamp(30px,4vw,42px)/1.1 Spectral,serif;color:var(--ink);margin:0 0 18px}
+.body{margin:0 0 26px;max-width:56ch}
+.fill{font:italic 400 clamp(23px,2.9vw,31px)/1.75 Spectral,serif;color:var(--ink);margin:0}
+.fill select,.fill input{font:inherit;font-style:normal;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:0 4px;margin:0 2px;min-height:44px;vertical-align:baseline}
+.fill select{appearance:none;-webkit-appearance:none;padding-right:26px;cursor:pointer;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231f3483' stroke-width='2'/%3E%3C/svg%3E") right 4px center/14px no-repeat}
+.fill input{width:min(9.5em,100%)}
+.fill input::placeholder{color:#9aa3cc;font-style:italic}
+.fill input:focus-visible,.fill select:focus-visible{outline:none;background-color:#eef0fb}
+.fill .st{font-size:.78em}
+.sendrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:22px}
+.go{border:0;background:var(--ink);color:#fff;font:500 18px/1 Spectral,serif;min-height:54px;padding:0 28px;border-radius:2px;cursor:pointer;box-shadow:3px 3px 0 var(--gold)}
+.go:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--gold)}
+.near{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);padding:0;min-height:44px;cursor:pointer;font-style:italic;text-decoration:underline;text-underline-offset:4px}
+.near[aria-pressed=true]{text-decoration:none;background:var(--tint);padding:0 14px}
+.zipbox{margin-top:14px;border-top:1px dashed var(--rule);padding-top:14px;max-width:520px}
+.zipbox p{margin:0 0 10px;font-size:17px}.zipbox form{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.zipbox input{width:7em;border:0;border-bottom:2px solid var(--ink);padding:6px 4px;font-size:20px;background:transparent;min-height:44px}
+.zipbox button{border:0;background:var(--ink);color:#fff;padding:0 18px;min-height:46px;border-radius:2px;cursor:pointer}
+.sign{margin:34px 0 0;color:var(--soft);font-style:italic}
+.sign b{display:block;font:400 clamp(24px,3vw,30px)/1.6 "Homemade Apple",cursive;color:var(--ink);margin-top:4px}
+.stats{margin:24px auto 0;text-align:center;color:#efe3c3;font-size:16px;font-style:italic;max-width:820px}.stats b{font-style:normal;font-weight:600;color:#fff}
+
+/* results */
+#main{padding-top:clamp(30px,4vw,52px)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 20px;margin-bottom:6px}
+.count{font:italic 400 clamp(30px,3.6vw,44px)/1.1 Spectral,serif;color:var(--ink)}.count span{display:block;font:400 17px/1.4 Spectral;font-style:normal;color:var(--soft);margin-top:6px}
+.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:16px;color:var(--soft)}
+.opts select{min-height:44px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;padding:0 4px;color:var(--ink);font-size:17px}
+.book{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:6px 22px;align-items:center;padding:20px 2px;border:0;border-bottom:1px solid var(--rule);background:none;text-decoration:none;cursor:pointer;width:100%;text-align:left}
+.row:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.row h3{font-size:24px;margin:0}.row .sub{font-size:16px;color:var(--soft);font-style:italic}
+.dots{display:inline-flex;gap:5px;vertical-align:middle}
+.dots i{width:13px;height:13px;display:block;background:none;border:1.5px solid var(--ink);transform:rotate(45deg) scale(.8)}.dots i.on{background:var(--ink)}
+.mini{font-size:15px;color:var(--soft);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px 10px}
+.chip{font-size:15px;font-weight:500;white-space:nowrap;padding:0;background:none;color:var(--text)}
+.chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--soft)}
+.chip.bad{color:var(--bad)}.chip.bad::before{background:var(--bad)}.chip.warn{color:var(--warn)}.chip.warn::before{background:var(--warn)}.chip.ok{color:var(--good)}.chip.ok::before{background:var(--good)}
+.dist{font-style:italic;color:var(--ink);font-weight:500}
+.more{display:block;margin:26px auto 0;min-height:52px;padding:0 28px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:2px;font-style:italic}
+.empty,.load{padding:44px 16px;text-align:center;color:var(--soft);font-style:italic}
+.cmpbtn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:2px;min-height:42px;padding:0 14px;font-size:15px;cursor:pointer;white-space:nowrap}
+.cmpbtn[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* facility record */
+.rec{display:none}.rec.on{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;min-height:44px;border:0;background:none;color:var(--ink);cursor:pointer;padding:0;font-style:italic;text-decoration:underline;text-underline-offset:4px}
+.rh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:start;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.rh h2{font-size:clamp(36px,5vw,58px);margin:0 0 10px;font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts a,.acts button{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;font-size:16px;cursor:pointer;border-radius:2px}
+.acts a:first-child{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--gold)}
+.alerts{display:grid;gap:10px;margin:22px 0 0}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:14px 18px;background:#faeeea;color:#6e1e19;font-size:17px;border-left:4px solid var(--bad)}
+.alert.w{background:#fbf1de;color:#5a3507;border-left-color:var(--warn)}.alert b{display:block;font-weight:600}
+.ratings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:26px 0;border-bottom:1px solid var(--rule)}
+.rt{padding:6px 20px 20px}.rt:first-child{padding-left:0}.rt+.rt{border-left:1px solid var(--rule)}
+.rt .k{font-size:15px;color:var(--soft);font-style:italic;margin-bottom:6px}.rt .v{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:500 30px/1 Spectral,serif;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.fact{padding:18px 20px 20px;border-bottom:1px solid var(--rule)}
+.fact:nth-child(3n+1){padding-left:0}.fact:not(:nth-child(3n+1)){border-left:1px solid var(--rule)}
+.fact .k{font-size:15px;color:var(--soft);font-style:italic}.fact .v{font:500 36px/1.15 Spectral,serif;color:var(--ink);margin:4px 0;white-space:nowrap}
+.fact .c{font-size:15px;color:var(--soft)}.fact .c b{color:var(--text);font-weight:600}
+.sec{margin-top:52px}.sec>h3{font:italic 400 clamp(30px,3.4vw,40px)/1.15 Spectral,serif;margin:0 0 8px}.sec>p.sub{color:var(--soft);margin:0 0 16px;max-width:62ch}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filt button{min-height:42px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:0 14px;cursor:pointer;border-radius:2px;font-size:16px}
+.filt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.visit{margin-bottom:22px}
+.visit>header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;padding:8px 0;border-bottom:2px solid var(--ink);font:italic 500 21px/1.2 Spectral,serif;color:var(--ink)}
+.visit>header span{font-style:normal;font-weight:400;color:var(--soft);font-size:15px}
+.ci{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.sev{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:600 18px/1 Spectral,serif;color:#fff;background:#7d7f9c;grid-row:span 2;flex:none}
+.sev.d{background:var(--warn)}.sev.g{background:#b8461f}.sev.j{background:var(--bad)}
+.ci .t{font-weight:500;line-height:1.45}.ci .m{font-size:15px;color:var(--soft);font-style:italic}
+.qs{counter-reset:q;list-style:none;margin:0;padding:0;display:grid}
+.qs li{padding:16px 0 16px 56px;position:relative;border-bottom:1px solid var(--rule)}
+.qs li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:4px;top:10px;font:italic 400 32px/1 Spectral,serif;color:var(--ink)}
+.qs b{display:block;font-size:20px;line-height:1.45;font-weight:500;color:var(--ink)}.qs span{font-size:15px;color:var(--soft);font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:17px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:15px;color:var(--soft);font-weight:400;font-style:italic}td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+/* compare tray */
+.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:20;display:none;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:8px 8px 8px 18px;box-shadow:4px 4px 0 var(--gold);max-width:calc(100vw - 24px)}
+.tray.on{display:flex}.tray span{font-size:16px;white-space:nowrap;font-style:italic}
+.tray button{border:0;min-height:44px;padding:0 16px;cursor:pointer;background:#fff;color:var(--ink);white-space:nowrap;border-radius:2px}
+.tray .x{background:transparent;color:#fff;padding:0 10px}
+
+/* P.S. how to read */
+.how{background:var(--wall) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23d8b35e' opacity='.32'%3E%3Cg transform='translate(24 24)'%3E%3Ccircle cx='0' cy='-5' r='4'/%3E%3Ccircle cx='5' cy='0' r='4'/%3E%3Ccircle cx='0' cy='5' r='4'/%3E%3Ccircle cx='-5' cy='0' r='4'/%3E%3C/g%3E%3Cg transform='translate(72 72)'%3E%3Ccircle cx='0' cy='-5' r='4'/%3E%3Ccircle cx='5' cy='0' r='4'/%3E%3Ccircle cx='0' cy='5' r='4'/%3E%3Ccircle cx='-5' cy='0' r='4'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%232f4a3a'%3E%3Ccircle cx='24' cy='24' r='2.2'/%3E%3Ccircle cx='72' cy='72' r='2.2'/%3E%3C/g%3E%3Cg fill='%238fa98b' opacity='.3'%3E%3Cpath d='M66 22c6-6 14-6 16-2-4 5-11 6-16 2z'/%3E%3Cpath d='M18 70c-6-6-14-6-16-2 4 5 11 6 16 2z'/%3E%3C/g%3E%3C/svg%3E") 0 0/96px 96px}
+.how .wrap{background:var(--paper);max-width:1000px;padding:clamp(28px,4.5vw,56px) clamp(24px,5vw,64px);transform:rotate(.4deg);box-shadow:0 26px 50px -20px rgba(0,0,0,.5)}
+.how h2{font:italic 400 clamp(30px,4vw,44px)/1.15 Spectral,serif;margin:0 0 22px}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}@media (max-width:700px){.grid4{grid-template-columns:1fr}}
+.how h3{font-size:21px;margin:0 0 6px;font-weight:600}.how p{margin:0;font-size:17px;color:var(--soft)}
+.sevkey{display:grid;gap:8px;margin-top:12px}.sevkey .sev{flex:none}.sevkey div{display:flex;gap:10px;align-items:center;font-size:15px}
+footer{font-size:15px;color:var(--soft)}footer p{max-width:80ch;margin:0 0 10px}
+
+@media (max-width:860px){.ratings{grid-template-columns:repeat(2,minmax(0,1fr))}.rt:nth-child(3){border-left:0;padding-left:0}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(n){padding-left:20px;border-left:1px solid var(--rule)}.fact:nth-child(2n+1){padding-left:0;border-left:0}}
+@media (max-width:640px){.navlink{display:none}.letter{transform:none;padding-top:120px}.post{display:none}.stamp{width:74px;height:90px}
+ .fill input{width:100%}.rt .v{font-size:24px}.row{grid-template-columns:minmax(0,1fr) auto;padding:18px 2px}.row .c3{grid-column:1/-1}.row .c2{text-align:right}.rh{grid-template-columns:1fr}.fact .v{font-size:28px}
+ .how .wrap{transform:none}}
+@media (prefers-reduced-motion:reduce){.go:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <nav class="nav"><a class="logo" href="#" id="brand">Before Mom Moves</a><a class="navlink" href="#how">How to read a record</a></nav>
+  <article class="letter">
+   <h1 class="sr" id="h1">Before Mom Moves: nursing home inspection records</h1>
+   <div class="stamp"><svg viewBox="0 0 78 98" aria-hidden="true"><rect width="78" height="98" fill="#e0a83c"/><g fill="#fdfbf6"><circle cx="3" cy="0" r="3"/><circle cx="3" cy="98" r="3"/><circle cx="10" cy="0" r="3"/><circle cx="10" cy="98" r="3"/><circle cx="17" cy="0" r="3"/><circle cx="17" cy="98" r="3"/><circle cx="24" cy="0" r="3"/><circle cx="24" cy="98" r="3"/><circle cx="31" cy="0" r="3"/><circle cx="31" cy="98" r="3"/><circle cx="38" cy="0" r="3"/><circle cx="38" cy="98" r="3"/><circle cx="45" cy="0" r="3"/><circle cx="45" cy="98" r="3"/><circle cx="52" cy="0" r="3"/><circle cx="52" cy="98" r="3"/><circle cx="59" cy="0" r="3"/><circle cx="59" cy="98" r="3"/><circle cx="66" cy="0" r="3"/><circle cx="66" cy="98" r="3"/><circle cx="73" cy="0" r="3"/><circle cx="73" cy="98" r="3"/><circle cx="0" cy="3" r="3"/><circle cx="78" cy="3" r="3"/><circle cx="0" cy="10" r="3"/><circle cx="78" cy="10" r="3"/><circle cx="0" cy="17" r="3"/><circle cx="78" cy="17" r="3"/><circle cx="0" cy="24" r="3"/><circle cx="78" cy="24" r="3"/><circle cx="0" cy="31" r="3"/><circle cx="78" cy="31" r="3"/><circle cx="0" cy="38" r="3"/><circle cx="78" cy="38" r="3"/><circle cx="0" cy="45" r="3"/><circle cx="78" cy="45" r="3"/><circle cx="0" cy="52" r="3"/><circle cx="78" cy="52" r="3"/><circle cx="0" cy="59" r="3"/><circle cx="78" cy="59" r="3"/><circle cx="0" cy="66" r="3"/><circle cx="78" cy="66" r="3"/><circle cx="0" cy="73" r="3"/><circle cx="78" cy="73" r="3"/><circle cx="0" cy="80" r="3"/><circle cx="78" cy="80" r="3"/><circle cx="0" cy="87" r="3"/><circle cx="78" cy="87" r="3"/><circle cx="0" cy="94" r="3"/><circle cx="78" cy="94" r="3"/></g><rect x="4" y="4" width="70" height="90" fill="none" stroke="#fdfbf6" stroke-width="1.5"/>
+<path d="M18 58l21-18 21 18v24H18z" fill="#fdfbf6"/><path d="M14 60l25-22 25 22" fill="none" stroke="#a9442f" stroke-width="4" stroke-linejoin="round"/>
+<rect x="34" y="66" width="10" height="16" fill="#a9442f"/><rect x="22" y="64" width="8" height="8" fill="#1f3483"/><rect x="48" y="64" width="8" height="8" fill="#1f3483"/>
+<circle cx="58" cy="20" r="7" fill="#fdfbf6"/><text x="39" y="92" text-anchor="middle" font-family="Spectral,serif" font-size="8" fill="#fdfbf6" id="stampTxt">MOM</text></svg></div><svg class="post" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pm" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+<circle cx="60" cy="60" r="52" fill="none" stroke="#1f3483" stroke-width="2"/><circle cx="60" cy="60" r="36" fill="none" stroke="#1f3483" stroke-width="1.5"/>
+<text font-family="Spectral,serif" font-size="11" letter-spacing="2" fill="#1f3483"><textPath href="#pm" id="pmTxt">BEFORE MOM MOVES · WITH CARE ·</textPath></text>
+<text x="60" y="64" text-anchor="middle" font-family="Spectral,serif" font-size="12" fill="#1f3483" id="pmDate"></text>
+</svg>
+   <p class="date" id="today"></p>
+   <p class="dear">Dear friend,</p>
+   <p class="body" id="lede">Finding the right nursing home for someone you love is hard, and every brochure sounds the same. Medicare inspects every home it pays for, and those reports are public. We put each home’s citations, staffing, fines and star ratings on one page, so you can walk in knowing what to ask.</p>
+   <form id="sf" role="search">
+    <p class="fill">I’m looking for a home for
+     <label class="sr" for="whoSel">Who is moving</label><select id="whoSel"><option value="mom">my mom</option><option value="dad">my dad</option><option value="me">myself</option></select>
+     near <label class="sr" for="q">Town, ZIP or nursing home name</label><input id="q" type="search" placeholder="town or ZIP" autocomplete="off" enterkeyhint="search">
+     <span class="st">in <label class="sr" for="st">State</label><select id="st"><option value="">any state</option></select></span>.</p>
+    <div class="sendrow"><button class="go" type="submit">Show me homes</button>
+     <button class="near" id="nearBtn" type="button" aria-pressed="false"><span id="nearLbl">or use my location</span></button></div>
+   </form>
+   <div class="zipbox" id="zipbox" hidden><p id="zipmsg">We couldn’t get your location. Enter a ZIP code and we’ll start with the closest homes.</p><form id="zf"><label for="zip" class="sr">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" placeholder="ZIP code"><button type="submit">Show homes</button></form></div>
+   <p class="sign">With you every step,<b id="signName">Before Mom Moves</b></p>
+  </article>
+  <p class="stats" id="stats"></p>
+ </div>
+</header>
+
+<main class="band" id="main">
+ <div class="wrap">
+  <section id="list">
+   <div class="bar">
+    <div class="count" id="count" aria-live="polite">Gathering the records…</div>
+    <div class="opts">
+     <label class="mini" for="minr">Medicare rating</label>
+     <select id="minr"><option value="0">Any rating</option><option value="3">3 stars and up</option><option value="4">4 stars and up</option><option value="5">5 stars</option></select>
+     <select id="sort" aria-label="Sort"><option value="name">Name, A to Z</option><option value="rating">Highest Medicare rating</option><option value="cit">Fewest citations</option><option value="near" id="optNear" hidden disabled>Closest to you</option></select>
+    </div>
+   </div>
+   <div class="book" id="book"></div>
+   <div class="load" id="load">Gathering the records…</div>
+   <button class="more" id="more" hidden>Show more homes</button>
+  </section>
+  <section class="rec" id="rec" aria-live="polite"></section>
+ </div>
+</main>
+
+<section class="band how" id="how">
+ <div class="wrap">
+  <h2>P.S. Here’s how to read a record.</h2>
+  <div class="grid4">
+   <div class="g"><h3>Citations</h3><p>When inspectors find a home out of compliance with a federal requirement, they write a citation. We list every health citation from the last three inspection cycles, as Medicare publishes them.</p></div>
+   <div class="g"><h3>Severity, from B to L</h3><p>Each citation carries a letter for how much harm it caused and how widespread it was.</p>
+    <div class="sevkey"><div><span class="sev" style="width:30px;height:30px;font-size:14px">B</span>Potential for minimal harm</div><div><span class="sev d" style="width:30px;height:30px;font-size:14px">D</span>No actual harm, but potential for more than minimal harm</div><div><span class="sev g" style="width:30px;height:30px;font-size:14px">G</span>Actual harm to a resident</div><div><span class="sev j" style="width:30px;height:30px;font-size:14px">J</span>Immediate jeopardy to resident health or safety</div></div></div>
+   <div class="g"><h3>Star ratings are Medicare’s</h3><p>The 1 to 5 star ratings come straight from Medicare’s Care Compare. We do not create our own score.</p></div>
+   <div class="g"><h3>Records are a starting point</h3><p>Inspections are snapshots. Use them to decide what to ask and what to look for, then visit in person, at different times of day if you can.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">
+ <p id="src">Source: Centers for Medicare &amp; Medicaid Services (CMS), Nursing Home Provider Data Catalog: Provider Information, Health Deficiencies and Penalties. ZIP code locations: U.S. Census Bureau Gazetteer files.</p>
+ <p><span class="brandTxt">Before Mom Moves</span> is an independent site and is not affiliated with CMS, Medicare or any nursing home. Records are shown as published and may contain errors. This site does not give medical or legal advice. Always confirm details with the facility and on Medicare.gov.</p>
+</div></footer>
+
+<div class="tray" id="tray" role="region" aria-label="Compare"><span id="trayLbl"></span><button type="button" id="cmpGo">Compare</button><button type="button" class="x" id="cmpClr" aria-label="Clear comparison">✕</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd=d=>{const[y,m,dd]=String(d||'').split('-');return y&&m?`${MON[+m-1]} ${+dd}, ${y}`:'Date not listed'};
+const money=n=>'$'+Math.round(n||0).toLocaleString();
+const pl=(n,a,b)=>n===1?a:b;
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’'`.]/g,'').replace(/&/g,' and ');
+const RM=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',GU:'Guam',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',PR:'Puerto Rico',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',VI:'U.S. Virgin Islands'};
+const SEV={B:'Potential for minimal harm',C:'Potential for minimal harm',D:'No actual harm, potential for more than minimal harm',E:'No actual harm, potential for more than minimal harm',F:'No actual harm, potential for more than minimal harm',G:'Actual harm',H:'Actual harm',I:'Actual harm',J:'Immediate jeopardy to resident health or safety',K:'Immediate jeopardy to resident health or safety',L:'Immediate jeopardy to resident health or safety'};
+const SCOPE={B:'pattern',C:'widespread',D:'isolated',E:'pattern',F:'widespread',G:'isolated',H:'pattern',I:'widespread',J:'isolated',K:'pattern',L:'widespread'};
+const sevCls=l=>'JKL'.includes(l)?'j':'GHI'.includes(l)?'g':'DEF'.includes(l)?'d':'';
+const STATUS=['Corrected','Past non-compliance (already fixed)','Plan of correction in place','No plan of correction yet','Waiver granted','No revisit needed'];
+const ASK={
+ 'Quality of Life and Care':'How do you make sure each resident’s daily care needs are met, and how quickly do staff answer call lights?',
+ 'Resident Rights':'How can residents and families raise a concern, and how is it resolved?',
+ 'Resident Assessment and Care Planning':'How often is a resident’s care plan reviewed, and can our family take part?',
+ 'Pharmacy Service':'How are medications reviewed and given, and who checks for errors?',
+ 'Nutrition and Dietary':'Can we see the kitchen and this week’s menu? How do you handle special diets?',
+ 'Infection Control':'What is your infection prevention plan, and how do you tell families about outbreaks?',
+ 'Freedom from Abuse, Neglect, and Exploitation':'How do you screen and train staff, and how are reports of abuse or neglect investigated?',
+ 'Nursing and Physician Services':'How many nurses and aides are on each shift, including nights and weekends?',
+ 'Administration':'Who runs the home day to day, and how long have they been here?',
+ 'Environmental':'How are the building, equipment and safety systems maintained?'};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const WHO={
+ none:{brand:'Before Mom Moves',stamp:'MOM',lede:'Finding the right nursing home for someone you love is hard, and every brochure sounds the same. Medicare inspects every home it pays for, and those reports are public. We put each home’s citations, staffing, fines and star ratings on one page, so you can walk in knowing what to ask.',tour:'Questions to ask on your tour'},
+ mom:{brand:'Before Mom Moves',stamp:'MOM',lede:'Finding the right nursing home for Mom is hard, and every brochure sounds the same. Medicare inspects every home it pays for, and those reports are public. We put each home’s citations, staffing, fines and star ratings on one page, so you can walk in knowing what to ask.',tour:'Questions to ask on Mom’s tour'},
+ dad:{brand:'Before Dad Moves',stamp:'DAD',lede:'Finding the right nursing home for Dad is hard, and every brochure sounds the same. Medicare inspects every home it pays for, and those reports are public. We put each home’s citations, staffing, fines and star ratings on one page, so you can walk in knowing what to ask.',tour:'Questions to ask on Dad’s tour'},
+ me:{brand:'Before My Move',stamp:'ME',lede:'Choosing your next home is a big decision, and it’s yours to make. Medicare inspects every nursing home it pays for, and those reports are public. We put each home’s citations, staffing, fines and star ratings on one page, so you can walk in knowing what to ask.',tour:'Questions to ask on your tour'}};
+let who='none',introT=[];
+const W=()=>WHO[who];
+function setWho(w,save){
+ who=WHO[w]?w:'none';
+ const x=W();
+ $('#brand').textContent=x.brand;$('#signName').textContent=x.brand;
+ document.querySelectorAll('.brandTxt').forEach(e=>e.textContent=x.brand);
+ $('#lede').textContent=x.lede;$('#stampTxt').textContent=x.stamp;
+ $('#pmTxt').textContent=x.brand.toUpperCase()+' · WITH CARE ·';
+ $('#whoSel').value=who==='none'?'mom':who;
+ if(!$('#rec').classList.contains('on'))document.title=x.brand;
+ if(save){store.set('bmm-who',who);try{const u=new URL(location.href);u.searchParams.set('for',who);history.replaceState(null,'',u)}catch(e){}}
+}
+$('#whoSel').addEventListener('change',e=>setWho(e.target.value,true));
+{const d=new Date();$('#today').textContent=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+ $('#pmDate').textContent=d.toLocaleDateString('en-US',{month:'short',day:'numeric'}).toUpperCase();}
+{
+ // Which door: ?for= in the link, then a saved choice, then the domain they typed.
+ let w=null;
+ try{w=new URL(location.href).searchParams.get('for')}catch(e){}
+ if(!WHO[w])w=store.get('bmm-who');
+ if(!WHO[w]){const h=location.hostname;w=/dad/.test(h)?'dad':/mymove/.test(h)?'me':/mom/.test(h)?'mom':'none'}
+ setWho(w,false);
+}
+let IDX=null,TAGS=null,rows=[],list=[],shown=0,here=null,byCcn={},cmp=[],stCache={};
+const PAGE=30;
+
+function dots(n,big){if(!n)return '<span class="mini">Not rated</span>';return `<span class="dots" role="img" aria-label="${n} of 5 stars"${big?' style="gap:4px"':''}>${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"${big?' style="width:16px;height:16px"':''}></i>`).join('')}</span>`}
+function flagChips(fl,harm){const c=[];if(fl&1)c.push('<span class="chip bad">Abuse citation</span>');if(fl&2)c.push('<span class="chip bad">Special Focus Facility</span>');if(fl&4)c.push('<span class="chip warn">Special Focus candidate</span>');if(harm)c.push(`<span class="chip warn">${harm} harm-level ${pl(harm,'citation','citations')}</span>`);return c.join('')}
+function hav(a1,o1,a2,o2){const R=3958.8,t=Math.PI/180,dA=(a2-a1)*t,dO=(o2-o1)*t,x=Math.sin(dA/2)**2+Math.cos(a1*t)*Math.cos(a2*t)*Math.sin(dO/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+const miles=d=>d<0.1?'under 0.1 mi':`${d<10?d.toFixed(1):Math.round(d)} mi`;
+
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()}
+function prep(){
+ rows=IDX.h.map(([k,n,c,s,z,r,la,lo,fl,nc,harm,fine,beds])=>({k,n,c,s,z,r,la,lo,fl,nc,harm,fine,beds,d:null,key:norm([n,c,s,z,STATES[s]||''].join(' '))}));
+ for(const r of rows)byCcn[r.k]=r;
+ const sts=[...new Set(rows.map(r=>r.s))].sort((a,b)=>(STATES[a]||a).localeCompare(STATES[b]||b));
+ $('#st').insertAdjacentHTML('beforeend',sts.map(s=>`<option value="${esc(s)}">${esc(STATES[s]||s)}</option>`).join(''));
+ const saved=store.get('vh-st');if(saved&&sts.includes(saved))$('#st').value=saved;
+ const nc=rows.reduce((t,r)=>t+r.nc,0);
+ $('#stats').innerHTML=`<b>${rows.length.toLocaleString()}</b> nursing homes and <b>${nc.toLocaleString()}</b> inspection citations, from Medicare data dated ${esc(fd(IDX.asOf))}.`;
+ $('#src').insertAdjacentText('beforeend',` Data as of ${fd(IDX.asOf)}.`);
+}
+function run(){
+ if(!IDX)return;
+ const raw=$('#q').value.trim(),toks=norm(raw).split(/\s+/).filter(Boolean),st=$('#st').value,mr=+$('#minr').value,so=$('#sort').value;
+ list=rows.filter(r=>(!st||r.s===st)&&(!mr||r.r>=mr)&&toks.every(t=>r.key.includes(t)));
+ const cmpf={name:(a,b)=>a.n.localeCompare(b.n),rating:(a,b)=>b.r-a.r||a.nc-b.nc,cit:(a,b)=>a.nc-b.nc||b.r-a.r,near:(a,b)=>(a.d??1e9)-(b.d??1e9)}[so];
+ list.sort(cmpf);shown=0;$('#book').innerHTML='';
+ const where=st?` in ${STATES[st]||st}`:' nationwide';
+ $('#count').innerHTML=list.length?`${list.length.toLocaleString()} nursing ${pl(list.length,'home','homes')}<span>${raw?'matching “'+esc(raw)+'”':''}${where}${so==='near'&&here?', closest to '+esc(here.label):''}</span>`:'No homes found';
+ if(!list.length)$('#book').innerHTML='<p class="empty">No homes match. Try a shorter name, a city, a ZIP code, or All states.</p>';
+ more();
+}
+function row(r){
+ const inCmp=cmp.includes(r.k);
+ return `<div class="row" role="link" tabindex="0" data-k="${esc(r.k)}"><div><h3>${esc(r.n)}</h3><div class="sub">${esc(r.c)}, ${esc(r.s)} ${esc(r.z)}${here&&r.d!=null?` · <span class="dist">${miles(r.d)}</span>`:''}${r.beds?` · ${r.beds} beds`:''}</div></div>
+ <div class="c2">${dots(r.r)}<div class="mini">Medicare rating</div></div>
+ <div class="c3"><div class="chips">${flagChips(r.fl,r.harm)||'<span class="chip ok">No harm-level citations</span>'}</div><div class="mini" style="margin-top:4px">${r.nc} ${pl(r.nc,'citation','citations')} in 3 years${r.fine?` · ${money(r.fine)} in fines`:''}</div></div>
+ <button class="cmpbtn" type="button" data-cmp="${esc(r.k)}" aria-pressed="${inCmp}">${inCmp?'✓ Comparing':'+ Compare'}</button></div>`;
+}
+function more(){const n=list.slice(shown,shown+PAGE);shown+=n.length;$('#book').insertAdjacentHTML('beforeend',n.map(row).join(''));$('#more').hidden=shown>=list.length;if(!$('#more').hidden)$('#more').textContent=`Show more homes (${(list.length-shown).toLocaleString()} left)`}
+
+async function stateData(s){if(!stCache[s])stCache[s]=getJSON(`data/states/${s}.json`);return stCache[s]}
+async function openHome(k){
+ const r=byCcn[k];if(!r){location.hash='';return}
+ $('#list').hidden=true;$('#rec').classList.add('on');$('#rec').innerHTML='<p class="load">Opening the record…</p>';scrollTo(0,document.querySelector('#main').offsetTop-10);
+ const [S]=await Promise.all([stateData(r.s),TAGS?null:getJSON('data/tags.json').then(t=>TAGS=t)]);
+ const h=S.homes[k],cs=S.cit[k]||[],ps=S.pen[k]||[],N=IDX.nat;
+ document.title=`${h.n}, ${h.c} ${h.s} | ${W().brand}`;
+ const al=[];
+ if(h.fl&1)al.push(['','Cited for abuse or neglect','Medicare flags homes cited for abuse or neglect at the harm level or above in the latest inspection cycle, or at the potential-harm level in each of the last two cycles.']);
+ if(h.fl&2)al.push(['','Special Focus Facility','Medicare places homes with a history of serious quality problems in its Special Focus Facility program, with more frequent inspections.']);
+ if(h.fl&4)al.push(['w','Special Focus Facility candidate','Medicare lists this home as a candidate for its Special Focus Facility program.']);
+ if(h.fl&8)al.push(['w','Changed ownership in the last 12 months','Medicare notes this home changed owners within the past year.']);
+ if(h.old)al.push(['w','Last standard inspection was more than two years ago','The newest inspection on file is older than Medicare’s usual schedule.']);
+ const cmpTo=(v,m,unit,hi)=>v==null?'<span class="c">Not reported</span>':`<div class="c">National median <b>${m}${unit}</b> · ${v>m?(hi?'above':'higher than'):v<m?(hi?'below':'lower than'):'equal to'} median</div>`;
+ const fact=(k,v,c)=>`<div class="fact"><div class="k">${k}</div><div class="v">${v}</div>${c}</div>`;
+ const by={};for(const c of cs)(by[c[0]]=by[c[0]]||[]).push(c);
+ const visits=Object.keys(by).sort().reverse();
+ const catCount={};for(const c of cs){const cat=IDX.cats[TAGS[c[1]][1]];catCount[cat]=(catCount[cat]||0)+1}
+ const qs=Object.entries(catCount).sort((a,b)=>b[1]-a[1]).slice(0,5).filter(([c])=>ASK[c]);
+ const harm=cs.filter(c=>'GHIJKL'.includes(c[2])).length,comp=cs.filter(c=>c[3]&1).length;
+ const visitHTML=(filter)=>visits.map(d=>{const items=by[d].filter(filter);if(!items.length)return '';
+   return `<article class="visit"><header>${esc(fd(d))}<span>${items.length} ${pl(items.length,'citation','citations')}</span></header>${items.map(c=>{const t=TAGS[c[1]];return `<div class="ci"><span class="sev ${sevCls(c[2])}" title="Severity ${esc(c[2])}">${esc(c[2])}</span><div class="t">${esc(t[2])}</div><div class="m">${esc(SEV[c[2]]||'')}, ${esc(SCOPE[c[2]]||'')} · ${esc(IDX.cats[t[1]])} · ${c[3]&1?'Complaint inspection':'Standard inspection'}${c[3]&4?' · Infection control':''} · ${esc(STATUS[c[4]]||'Status not listed')}${c[5]?' '+esc(fd(c[5])):''} · Tag ${esc(t[0])}</div></div>`}).join('')}</article>`}).join('')||'<p class="mini">No citations match this filter.</p>';
+ const care=`https://www.medicare.gov/care-compare/details/nursing-home/${encodeURIComponent(k)}/?state=${encodeURIComponent(h.s)}`;
+ const maps=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.n+', '+h.a+', '+h.c+', '+h.s+' '+h.z)}`;
+ const phone=h.ph?h.ph.replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2-$3'):'';
+ $('#rec').innerHTML=`<button class="back" id="backBtn" type="button">← Back to results</button>
+ <div class="rh"><div><h2>${esc(h.n)}</h2><div>${esc(h.a)}, ${esc(h.c)}, ${esc(h.s)} ${esc(h.z)}${phone?` · ${esc(phone)}`:''}</div>
+ <div class="mini">${esc(h.own)}${h.chain?` · Part of ${esc(h.chain)}${h.chainN?` (${h.chainN} homes)`:''}`:''}${h.beds?` · ${h.beds} certified beds`:''}${h.res?`, about ${Math.round(h.res)} residents a day`:''}${h.ccrc?' · Continuing care retirement community':''}</div>
+ <div class="acts">${phone?`<a href="tel:${esc(h.ph)}">Call ${esc(phone)}</a>`:''}<a href="${esc(maps)}" target="_blank" rel="noopener">Directions</a><a href="${esc(care)}" target="_blank" rel="noopener">See it on Medicare.gov</a><button type="button" data-cmp="${esc(k)}" class="cmpbtn" aria-pressed="${cmp.includes(k)}">${cmp.includes(k)?'✓ Comparing':'+ Compare'}</button></div></div></div>
+ ${al.length?`<div class="alerts">${al.map(([w,b,t])=>`<div class="alert ${w}"><div><b>${esc(b)}</b>${esc(t)}</div></div>`).join('')}</div>`:''}
+ <div class="ratings">${[['Overall',h.r[0]],['Health inspections',h.r[1]],['Staffing',h.r[2]],['Quality measures',h.r[3]]].map(([n,v])=>`<div class="rt"><div class="k">Medicare ${esc(n.toLowerCase())} rating</div><div class="v"><span style="white-space:nowrap">${v?v+' of 5':'—'}</span> ${dots(v,1)}</div></div>`).join('')}</div>
+ <div class="facts">
+  ${fact('Health citations, last 3 years',cs.length,`<div class="c">National median <b>${N.cit}</b> · ${harm} at harm level or worse · ${comp} from complaints</div>`)}
+  ${fact('Fines',money(h.fineAmt),`<div class="c">${h.fines} ${pl(h.fines,'fine','fines')}${h.denials?` · ${h.denials} Medicare payment ${pl(h.denials,'denial','denials')}`:''}</div>`)}
+  ${fact('Nurse staff time per resident per day',h.hrs!=null?h.hrs.toFixed(2)+' hrs':'—',cmpTo(h.hrs&&+h.hrs.toFixed(2),N.hrs,' hrs',1))}
+  ${fact('Registered nurse time per resident per day',h.rn!=null?Math.round(h.rn*60)+' min':'—',h.rn==null?'<span class="c">Not reported</span>':`<div class="c">National median <b>${Math.round(N.rn*60)} min</b></div>`)}
+  ${fact('Nurse staff time on weekends',h.wk!=null?h.wk.toFixed(2)+' hrs':'—',cmpTo(h.wk&&+h.wk.toFixed(2),N.wk,' hrs',1))}
+  ${fact('Nursing staff turnover',h.to!=null?h.to+'%':'—',h.to==null?'<span class="c">Not reported</span>':`<div class="c">National median <b>${N.to}%</b>${h.adm!=null?` · ${h.adm} ${pl(h.adm,'administrator','administrators')} left in the past year`:''}</div>`)}
+ </div>
+ ${qs.length?`<section class="sec"><h3>${esc(W().tour)}</h3><p class="sub">Based on the areas where this home was cited most in the last three years.</p><ol class="qs">${qs.map(([c,n])=>`<li><b>${esc(ASK[c])}</b><span>${n} ${pl(n,'citation','citations')} in ${esc(c.toLowerCase())}</span></li>`).join('')}</ol></section>`:''}
+ <section class="sec"><h3>Inspection citations</h3><p class="sub">Every health citation from the last three inspection cycles, newest first. Letters show severity; see “How to read” below.</p>
+ <div class="filt" id="filt"><button type="button" data-f="all" aria-pressed="true">All (${cs.length})</button><button type="button" data-f="harm" aria-pressed="false">Harm or worse (${harm})</button><button type="button" data-f="comp" aria-pressed="false">From complaints (${comp})</button></div>
+ <div id="visits">${cs.length?visitHTML(()=>true):'<p class="mini">No health citations in the last three inspection cycles.</p>'}</div></section>
+ ${ps.length?`<section class="sec"><h3>Fines and payment denials</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th class="n">Amount or length</th></tr></thead><tbody>${ps.map(p=>`<tr><td>${esc(fd(p[0]))}</td><td>${esc(p[1]==='Fine'?'Fine':'Medicare payment denial')}</td><td class="n">${p[1]==='Fine'?esc(money(p[2])):esc(p[3]+' days')}</td></tr>`).join('')}</tbody></table></div></section>`:''}
+ <p class="mini" style="margin-top:28px">Medicare inspection data as of ${esc(fd(IDX.asOf))}. Latest standard inspection: ${esc(fd(h.survey))}. Resident and family council: ${esc(h.council||'Not reported')}. Sprinklers in all required areas: ${esc(h.sprink||'Not reported')}. Medicare-certified since ${esc(fd(h.since))}.</p>`;
+ $('#backBtn').onclick=()=>{history.length>1&&location.hash.startsWith('#h-')?history.back():(location.hash='')};
+ $('#filt').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('#filt').children)x.setAttribute('aria-pressed',String(x===b));const f=b.dataset.f;
+  $('#visits').innerHTML=visitHTML(f==='harm'?c=>'GHIJKL'.includes(c[2]):f==='comp'?c=>c[3]&1:()=>true)};
+}
+async function openCompare(){
+ if(cmp.length<2){location.hash='';return}
+ $('#list').hidden=true;$('#rec').classList.add('on');$('#rec').innerHTML='<p class="load">Lining them up…</p>';
+ const data=await Promise.all(cmp.map(async k=>{const r=byCcn[k],S=await stateData(r.s);return [k,S.homes[k],S.cit[k]||[]]}));
+ const N=IDX.nat;const rowsT=[
+  ['Medicare overall rating',x=>x[1].r[0]?dots(x[1].r[0])+` ${x[1].r[0]} of 5`:'Not rated'],
+  ['Health inspection rating',x=>x[1].r[1]?`${x[1].r[1]} of 5`:'—'],['Staffing rating',x=>x[1].r[2]?`${x[1].r[2]} of 5`:'—'],
+  ['Citations, last 3 years',x=>`${x[2].length} <span class="mini">(median ${N.cit})</span>`],
+  ['Harm level or worse',x=>x[2].filter(c=>'GHIJKL'.includes(c[2])).length],
+  ['Immediate jeopardy',x=>x[2].filter(c=>'JKL'.includes(c[2])).length],
+  ['Fines',x=>money(x[1].fineAmt)],
+  ['Nurse time per resident per day',x=>x[1].hrs!=null?x[1].hrs.toFixed(2)+' hrs':'—'],
+  ['RN time per resident per day',x=>x[1].rn!=null?Math.round(x[1].rn*60)+' min':'—'],
+  ['Nursing staff turnover',x=>x[1].to!=null?x[1].to+'%':'—'],
+  ['Flags',x=>flagChips(x[1].fl,0)||'None'],['Beds',x=>x[1].beds??'—'],['Ownership',x=>esc(x[1].own)]];
+ $('#rec').innerHTML=`<button class="back" id="backBtn" type="button">← Back to results</button><h2 style="font-size:clamp(28px,4vw,40px);margin:0 0 14px">Side by side</h2>
+ <div class="scroll book"><table><thead><tr><th></th>${data.map(x=>`<th style="min-width:180px"><a href="#h-${esc(x[0])}" style="font:400 18px/1.25 &quot;Young Serif&quot;,serif;color:var(--ink)">${esc(x[1].n)}</a><div class="mini">${esc(x[1].c)}, ${esc(x[1].s)}</div></th>`).join('')}</tr></thead>
+ <tbody>${rowsT.map(([l,fn])=>`<tr><th>${esc(l)}</th>${data.map(x=>`<td>${fn(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ $('#backBtn').onclick=()=>{location.hash=''};
+}
+function closeRec(){$('#rec').classList.remove('on');$('#rec').innerHTML='';$('#list').hidden=false;document.title=W().brand}
+function route(){const h=location.hash.slice(1);if(h.startsWith('h-'))openHome(h.slice(2));else if(h==='compare')openCompare();else closeRec()}
+function tray(){$('#tray').classList.toggle('on',cmp.length>0);$('#trayLbl').textContent=`${cmp.length} of 3 selected`;$('#cmpGo').disabled=cmp.length<2;$('#cmpGo').textContent=cmp.length<2?'Pick one more':'Compare'}
+function toggleCmp(k){const i=cmp.indexOf(k);if(i>=0)cmp.splice(i,1);else{if(cmp.length>=3)cmp.shift();cmp.push(k)}
+ for(const b of document.querySelectorAll('[data-cmp]')){const on=cmp.includes(b.dataset.cmp);b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓ Comparing':'+ Compare'}tray()}
+
+/* near me */
+const nb=$('#nearBtn'),zb=$('#zipbox');
+function setHere(lat,lon,label){here={lat,lon,label};for(const r of rows)r.d=r.la?hav(lat,lon,r.la,r.lo):null;$('#optNear').hidden=false;$('#optNear').disabled=false;$('#sort').value='near';$('#st').value='';nb.setAttribute('aria-pressed','true');$('#nearLbl').textContent=`Near ${label} ✕`;zb.hidden=true;location.hash='';run();document.querySelector('#main').scrollIntoView?.({behavior:RM?'auto':'smooth'})}
+function clearHere(){here=null;for(const r of rows)r.d=null;$('#optNear').hidden=true;$('#optNear').disabled=true;$('#sort').value='name';nb.setAttribute('aria-pressed','false');$('#nearLbl').textContent='or use my location';run()}
+nb.onclick=()=>{if(here){clearHere();return}if(!IDX)return;
+ if(!navigator.geolocation){zb.hidden=false;$('#zip').focus();return}
+ navigator.geolocation.getCurrentPosition(p=>setHere(p.coords.latitude,p.coords.longitude,'you'),()=>{zb.hidden=false;$('#zipmsg').textContent='Location sharing is off. Enter a ZIP code and we’ll start with the closest homes.';$('#zip').focus()},{timeout:10000,maximumAge:600000})};
+let ZIPS=null;
+$('#zf').onsubmit=async e=>{e.preventDefault();const z=$('#zip').value.trim();if(!/^\d{5}$/.test(z)){$('#zipmsg').textContent='Please enter a five-digit ZIP code.';return}
+ try{ZIPS=ZIPS||await getJSON('data/zips.json')}catch(err){$('#zipmsg').textContent='ZIP lookup is unavailable right now. Please try again.';return}
+ const p=ZIPS[z];if(!p){$('#zipmsg').textContent=`We couldn’t find ZIP code ${z}. Please check it and try again.`;return}
+ setHere(p[0],p[1],`ZIP ${z}`)};
+
+let tm;$('#q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{location.hash='';run()},150)});
+$('#sf').addEventListener('submit',e=>{e.preventDefault();location.hash='';run();$('#q').blur();document.querySelector('#main').scrollIntoView?.({behavior:RM?'auto':'smooth'})});
+$('#st').onchange=()=>{store.set('vh-st',$('#st').value);location.hash='';run()};$('#minr').onchange=run;$('#sort').onchange=run;
+$('#more').onclick=more;
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cmp]');if(c){e.stopPropagation();toggleCmp(c.dataset.cmp);return}const r=e.target.closest('.row');if(r)location.hash='h-'+r.dataset.k},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('row'))location.hash='h-'+e.target.dataset.k});
+$('#cmpGo').onclick=()=>{if(cmp.length>=2)location.hash='compare'};$('#cmpClr').onclick=()=>{cmp=[];for(const b of document.querySelectorAll('[data-cmp]')){b.setAttribute('aria-pressed','false');b.textContent='+ Compare'}tray()};
+addEventListener('hashchange',route);
+
+getJSON('data/index.json').then(d=>{IDX=d;prep();$('#load').hidden=true;run();route()}).catch(()=>{$('#load').textContent='The nursing home data could not be loaded. Please refresh the page.';$('#count').textContent='Data unavailable'});
+}
+</script>
+</body>
+</html>

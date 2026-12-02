@@ -1,0 +1,536 @@
+"""Before Mom Moves page builder: site/data/*.json -> real, crawlable HTML pages.
+
+Run after build_data.py. Standard library only. Writes:
+  site/<st>/index.html                       one page per state (e.g. /de/)
+  site/<st>/<city>/index.html                one page per city (e.g. /de/dover/)
+  site/<st>/<city>/<home>/index.html         one page per nursing home, full record rendered into the HTML
+  site/assets/site.css, site/assets/pages.js shared style (taken from index.html) and a little script
+  site/sitemap.xml (+ sitemap-N.xml), site/robots.txt, site/404.html
+It also adds each home's page address to site/data/index.json (14th field) so the search page can link to it,
+and refreshes the "Nursing homes by state" links in site/index.html between <!--states--> markers.
+
+Set SITE_URL to change the canonical domain (default https://beforemommoves.com).
+"""
+import hashlib, html, json, os, re, shutil, statistics, unicodedata
+from collections import Counter, defaultdict
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.join(ROOT, "site")
+DATA = os.path.join(SITE, "data")
+BASE = os.environ.get("SITE_URL", "https://beforemommoves.com").rstrip("/")
+BRAND = "Before Mom Moves"
+PAGE = 8  # homes shown before "Show more", per Wes
+CONTACT = "hello@beforemommoves.com"  # set up with Cloudflare Email Routing (Wes)
+UPDATED = "December 1, 2026"           # last change to the About, Privacy and Terms wording
+# Ads stay off until Wes has an AdSense account. Then set these two (repo Settings > Secrets and variables > Actions > Variables).
+# Use manual ad units only; leave Google's "Auto ads" off so ads never land inside a home's record or next to a warning.
+ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "").strip()   # e.g. ca-pub-1234567890123456
+ADSENSE_SLOT = os.environ.get("ADSENSE_SLOT", "").strip()       # one responsive display unit, used in every spot
+ADS_PREVIEW = os.environ.get("ADS_PREVIEW") == "1"             # draws empty labeled boxes where ads will go, for review
+ADS_ON = bool(ADSENSE_CLIENT and ADSENSE_SLOT)
+
+STATES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado", "CT": "Connecticut",
+          "DE": "Delaware", "DC": "District of Columbia", "FL": "Florida", "GA": "Georgia", "GU": "Guam", "HI": "Hawaii", "ID": "Idaho",
+          "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland",
+          "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska",
+          "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York", "NC": "North Carolina",
+          "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon", "PA": "Pennsylvania", "PR": "Puerto Rico", "RI": "Rhode Island",
+          "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia",
+          "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming", "VI": "U.S. Virgin Islands"}
+# These mirror the wording in site/index.html; change both together.
+SEV = {**{k: "Potential for minimal harm" for k in "BC"}, **{k: "No actual harm, potential for more than minimal harm" for k in "DEF"},
+       **{k: "Actual harm" for k in "GHI"}, **{k: "Immediate jeopardy to resident health or safety" for k in "JKL"}}
+SCOPE = {"B": "pattern", "C": "widespread", "D": "isolated", "E": "pattern", "F": "widespread", "G": "isolated", "H": "pattern",
+         "I": "widespread", "J": "isolated", "K": "pattern", "L": "widespread"}
+STATUS = ["Corrected", "Past non-compliance (already fixed)", "Plan of correction in place", "No plan of correction yet", "Waiver granted", "No revisit needed"]
+ASK = {
+    "Quality of Life and Care": "How do you make sure each resident’s daily care needs are met, and how quickly do staff answer call lights?",
+    "Resident Rights": "How can residents and families raise a concern, and how is it resolved?",
+    "Resident Assessment and Care Planning": "How often is a resident’s care plan reviewed, and can our family take part?",
+    "Pharmacy Service": "How are medications reviewed and given, and who checks for errors?",
+    "Nutrition and Dietary": "Can we see the kitchen and this week’s menu? How do you handle special diets?",
+    "Infection Control": "What is your infection prevention plan, and how do you tell families about outbreaks?",
+    "Freedom from Abuse, Neglect, and Exploitation": "How do you screen and train staff, and how are reports of abuse or neglect investigated?",
+    "Nursing and Physician Services": "How many nurses and aides are on each shift, including nights and weekends?",
+    "Administration": "Who runs the home day to day, and how long have they been here?",
+    "Environmental": "How are the building, equipment and safety systems maintained?"}
+MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
+
+
+def fd(d):
+    p = str(d or "").split("-")
+    return f"{MON[int(p[1]) - 1]} {int(p[2])}, {p[0]}" if len(p) == 3 and p[1].isdigit() and p[2].isdigit() else "Date not listed"
+
+
+money = lambda n: "${:,}".format(round(n or 0))
+pl = lambda n, a, b: a if n == 1 else b
+
+
+def slug(s):
+    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower().replace("&", " and ")
+    s = re.sub(r"['`.]", "", s)
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def med(vals):
+    v = [x for x in vals if x is not None]
+    return round(statistics.median(v), 2) if v else None
+
+
+def phone_fmt(p):
+    return re.sub(r"^(\d{3})(\d{3})(\d{4})$", r"(\1) \2-\3", p or "")
+
+
+def dots(n, big=False):
+    if not n:
+        return '<span class="mini">Not rated</span>'
+    sz = ' style="width:16px;height:16px"' if big else ""
+    return f'<span class="dots" role="img" aria-label="{n} of 5 stars">' + "".join(f'<i class="{"on" if i <= n else ""}"{sz}></i>' for i in range(1, 6)) + "</span>"
+
+
+def flag_chips(fl, harm):
+    c = []
+    if fl & 1: c.append('<span class="chip bad">Abuse citation</span>')
+    if fl & 2: c.append('<span class="chip bad">Special Focus Facility</span>')
+    if fl & 4: c.append('<span class="chip warn">Special Focus candidate</span>')
+    if harm: c.append(f'<span class="chip warn">{harm} harm-level {pl(harm, "citation", "citations")}</span>')
+    return "".join(c)
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
+
+
+def write(rel, text):
+    p = os.path.join(SITE, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+# ---------------------------------------------------------------- load
+IDX = json.load(open(os.path.join(DATA, "index.json"), encoding="utf-8"))
+TAGS = json.load(open(os.path.join(DATA, "tags.json"), encoding="utf-8"))
+NAT, CATS, AS_OF = IDX["nat"], IDX["cats"], IDX["asOf"]
+rows = [r[:13] for r in IDX["h"]]  # drop any page address from an earlier run
+R = {r[0]: dict(zip(["k", "n", "c", "s", "z", "r", "la", "lo", "fl", "nc", "harm", "fine", "beds"], r)) for r in rows}
+
+# ---------------------------------------------------------------- addresses
+city_homes = defaultdict(list)            # (ST, city-slug) -> [ccn]
+for r in R.values():
+    city_homes[(r["s"], slug(r["c"]) or "city")].append(r["k"])
+city_name = {key: Counter(R[k]["c"] for k in ks).most_common(1)[0][0] for key, ks in city_homes.items()}
+PATH = {}
+for (st, cs), ks in city_homes.items():
+    seen = Counter(slug(R[k]["n"]) or k.lower() for k in ks)
+    for k in ks:
+        hs = slug(R[k]["n"]) or k.lower()
+        if seen[hs] > 1:  # two homes with the same name in one city
+            hs = f"{hs}-{k.lower()}"
+        PATH[k] = f"/{st.lower()}/{cs}/{hs}/"
+        R[k]["u"] = PATH[k]
+        R[k]["cs"] = cs
+assert len(set(PATH.values())) == len(PATH), "duplicate page addresses"
+
+IDX["h"] = [r + [PATH[r[0]]] for r in rows]
+with open(os.path.join(DATA, "index.json"), "w", encoding="utf-8") as fh:
+    json.dump(IDX, fh, separators=(",", ":"), ensure_ascii=False)
+
+# ---------------------------------------------------------------- clean old output
+for name in os.listdir(SITE):
+    p = os.path.join(SITE, name)
+    if (re.fullmatch(r"[a-z]{2}", name) and os.path.isdir(p)) or re.fullmatch(r"sitemap(-\d+)?\.xml", name):
+        shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+
+# ---------------------------------------------------------------- shared assets
+index_html = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
+base_css = re.search(r"<style>(.*?)</style>", index_html, re.S).group(1).strip()
+EXTRA_CSS = """
+/* ---- generated pages (build_pages.py) ---- */
+.top{padding-bottom:0}.top .nav{margin-bottom:clamp(18px,3vw,30px)}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--soft)}
+.crumbs li+li::before{content:"›";margin:0 8px;color:var(--soft)}
+.crumbs a{color:var(--act);text-underline-offset:3px;display:inline-block;padding:10px 0}
+.pg #main{padding-top:clamp(14px,2vw,24px)}
+.ph1{font-size:clamp(32px,4.6vw,52px);line-height:1.04;margin:0 0 8px}
+.intro{font-size:18px;max-width:64ch;margin:18px 0 0}
+.js .book .row.x{display:none}
+.vs{max-width:720px}.vs td.n,.vs th.n{width:9em}
+.ci[hidden],.visit[hidden]{display:none}
+.sq{display:flex;flex-wrap:wrap;gap:8px;max-width:560px;margin-top:22px}
+.sq input{flex:1 1 220px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:18px;min-height:52px;background:var(--card)}
+.prose{max-width:68ch}.prose h2{font-size:clamp(24px,2.6vw,30px);margin:38px 0 8px}.prose p{margin:0 0 14px}.prose a{color:var(--act);text-underline-offset:3px}
+.sq button{border:0;border-radius:12px;background:var(--act);color:var(--actink);font-weight:600;padding:0 22px;min-height:52px;cursor:pointer;font-size:17px}
+"""
+CSS = base_css + "\n" + EXTRA_CSS
+JS = r"""(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// Who's moving: ?for= in the link, then the saved choice, then the domain. Changes the site name and the tour heading.
+const WHO={mom:['Before Mom Moves','Questions to ask on Mom’s tour'],dad:['Before Dad Moves','Questions to ask on Dad’s tour'],me:['Before My Move','Questions to ask on your tour']};
+let w=null;try{w=new URL(location.href).searchParams.get('for')}catch(e){}
+if(WHO[w])store.set('bmm-who',w);else w=store.get('bmm-who');
+if(!WHO[w]){const h=location.hostname;w=/dad/.test(h)?'dad':/mymove/.test(h)?'me':null}
+if(WHO[w]){$$('.brandTxt').forEach(x=>x.textContent=WHO[w][0]);const t=$('[data-tour]');if(t)t.textContent=WHO[w][1];
+ document.title=document.title.replace(/Before Mom Moves$/,WHO[w][0])}
+// Lists: 8 at a time.
+const more=$('#more');if(more){const left=()=>$$('.book .row.x');const lab=()=>{const n=left().length;more.hidden=!n;more.textContent=`Show more homes (${n.toLocaleString()} left)`};
+ lab();more.onclick=()=>{left().slice(0,8).forEach(r=>r.classList.remove('x'));lab()}}
+// Citation filters on a home's page.
+const filt=$('#filt');if(filt)filt.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;for(const x of filt.children)x.setAttribute('aria-pressed',String(x===b));
+ const f=b.dataset.f;let any=false;for(const v of $$('.visit')){let n=0;for(const c of v.querySelectorAll('.ci')){const on=f==='all'||c.dataset[f]==='1';c.hidden=!on;if(on)n++}v.hidden=!n;if(n)any=true}
+ $('#nomatch').hidden=any};
+// Compare (shared with the search page through sessionStorage).
+let cmp=[];try{cmp=JSON.parse(sessionStorage.getItem('bmm-cmp')||'[]')}catch(e){}
+const save=()=>{try{sessionStorage.setItem('bmm-cmp',JSON.stringify(cmp))}catch(e){}};
+function paint(){for(const b of $$('[data-cmp]')){const on=cmp.includes(b.dataset.cmp);b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓ Comparing':'+ Compare'}
+ $('#tray').classList.toggle('on',cmp.length>0);$('#trayLbl').textContent=`${cmp.length} of 3 selected`;$('#cmpGo').disabled=cmp.length<2;$('#cmpGo').textContent=cmp.length<2?'Pick one more':'Compare'}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cmp]');if(!b)return;const k=b.dataset.cmp,i=cmp.indexOf(k);if(i>=0)cmp.splice(i,1);else{if(cmp.length>=3)cmp.shift();cmp.push(k)}save();paint()});
+$('#cmpGo').onclick=()=>{if(cmp.length>=2)location.href='/#compare'};$('#cmpClr').onclick=()=>{cmp=[];save();paint()};
+paint();
+})();
+"""
+VER = hashlib.sha1((CSS + JS).encode()).hexdigest()[:8]
+write("assets/site.css", CSS)
+write("assets/pages.js", JS)
+
+LOGO = ('<a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4b53c4"/>'
+        '<path d="M10 25V14.5a6 6 0 0 1 12 0V25" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="19" cy="19.5" r="1.4" fill="#f0a830"/>'
+        '<path d="M6 25h20" stroke="#f0a830" stroke-width="2.6" stroke-linecap="round"/></svg><span class="brandTxt">Before Mom Moves</span></a>')
+TRAY = ('<div class="tray" id="tray" role="region" aria-label="Compare"><span id="trayLbl"></span><button type="button" id="cmpGo">Compare</button>'
+        '<button type="button" class="x" id="cmpClr" aria-label="Clear comparison">✕</button></div>')
+AD_HEAD = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>'
+           if ADS_ON else "")
+
+
+def ad():
+    """One clearly labeled ad space. Only placed between whole sections, never inside a record."""
+    if ADS_ON:
+        return (f'<aside class="ad" aria-label="Advertisement"><span>Advertisement</span><ins class="adsbygoogle" style="display:block" '
+                f'data-ad-client="{ADSENSE_CLIENT}" data-ad-slot="{ADSENSE_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+                '<script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></aside>')
+    if ADS_PREVIEW:
+        return '<aside class="ad preview" aria-label="Advertisement"><span>Advertisement</span><div>Ad space</div></aside>'
+    return ""
+
+
+ORG = {"@type": "Organization", "@id": BASE + "/#org", "name": BRAND, "url": BASE + "/"}
+
+
+def page(title, desc, path, body, crumbs, extra_ld=(), noindex=False):
+    """crumbs: [(name, path or None)]; the last one is the current page."""
+    bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, **({"item": BASE + p} if p else {})} for i, (n, p) in enumerate(crumbs)]}
+    trail = "".join(f'<li><a href="{e(p)}">{e(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{e(n)}</li>'
+                    for i, (n, p) in enumerate(crumbs))
+    meta = ('<meta name="robots" content="noindex">' if noindex else
+            f'<link rel="canonical" href="{BASE}{path}">\n<meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND}">'
+            f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE}{path}">')
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+{meta}
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v={VER}">
+{AD_HEAD}
+{'' if noindex else ld(bc)}{''.join(ld(x) for x in extra_ld)}
+</head>
+<body class="pg">
+<header class="band top"><div class="wrap">
+ <nav class="nav">{LOGO}<a class="navlink" href="/#how">How to read a record</a></nav>
+ {f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{trail}</ol></nav>' if len(crumbs) > 1 else ''}
+</div></header>
+<main class="band" id="main"><div class="wrap">
+{body}
+</div></main>
+<footer class="band"><div class="wrap">
+ <p>Source: Centers for Medicare &amp; Medicaid Services (CMS), Nursing Home Provider Data Catalog: Provider Information, Health Deficiencies and Penalties. Data as of {e(fd(AS_OF))}.</p>
+ <p><span class="brandTxt">Before Mom Moves</span> is an independent site and is not affiliated with CMS, Medicare or any nursing home. Records are shown as published and may contain errors. This site does not give medical or legal advice. Always confirm details with the facility and on Medicare.gov.</p>
+ <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a></p>
+</div></footer>
+{TRAY}
+<script src="/assets/pages.js?v={VER}" defer></script>
+</body>
+</html>
+"""
+
+
+def home_row(r, i):
+    sub = f'{e(r["c"])}, {e(r["s"])} {e(r["z"])}' + (f' · {r["beds"]} beds' if r["beds"] else "")
+    chips = flag_chips(r["fl"], r["harm"]) or '<span class="chip ok">No harm-level citations</span>'
+    fines = f' · {money(r["fine"])} in fines' if r["fine"] else ""
+    return (f'<div class="row{" x" if i >= PAGE else ""}"><div><h3><a class="rowl" href="{e(r["u"])}">{e(r["n"])}</a></h3><div class="sub">{sub}</div></div>'
+            f'<div class="c2">{dots(r["r"])}<div class="mini">Medicare rating</div></div>'
+            f'<div class="c3"><div class="chips">{chips}</div><div class="mini" style="margin-top:4px">{r["nc"]} {pl(r["nc"], "citation", "citations")} in 3 years{fines}</div></div>'
+            f'<button class="cmpbtn" type="button" data-cmp="{e(r["k"])}" aria-pressed="false">+ Compare</button></div>')
+
+
+def home_list(ks, label):
+    hs = sorted((R[k] for k in ks), key=lambda r: (-(r["r"] or 0), r["nc"], r["n"]))
+    n = len(hs)
+    return (f'<section id="list"><div class="bar"><h2 class="count" style="margin:0">{n:,} nursing {pl(n, "home", "homes")}<span>{e(label)}, sorted by Medicare overall rating</span></h2></div>'
+            f'<div class="book">{"".join(home_row(r, i) for i, r in enumerate(hs))}</div>'
+            f'<button class="more" id="more" type="button" hidden>Show more homes</button></section>')
+
+
+pages = 0
+sitemap = [("/", AS_OF)]
+
+# ---------------------------------------------------------------- home pages
+by_state = defaultdict(list)
+for k, r in R.items():
+    by_state[r["s"]].append(k)
+
+state_detail = {}
+for st in sorted(by_state):
+    S = json.load(open(os.path.join(DATA, "states", st + ".json"), encoding="utf-8"))
+    state_detail[st] = S
+    sname = STATES.get(st, st)
+    for k in by_state[st]:
+        h, cs, ps, r = S["homes"][k], S["cit"].get(k, []), S["pen"].get(k, []), R[k]
+        cname, cpath, spath = city_name[(st, r["cs"])], f'/{st.lower()}/{r["cs"]}/', f"/{st.lower()}/"
+        ph = phone_fmt(h["ph"])
+        harm = sum(1 for c in cs if c[2] in "GHIJKL")
+        ij = sum(1 for c in cs if c[2] in "JKL")
+        comp = sum(1 for c in cs if c[3] & 1)
+        al = []
+        if h["fl"] & 1: al.append(("", "Cited for abuse or neglect", "Medicare flags homes cited for abuse or neglect at the harm level or above in the latest inspection cycle, or at the potential-harm level in each of the last two cycles."))
+        if h["fl"] & 2: al.append(("", "Special Focus Facility", "Medicare places homes with a history of serious quality problems in its Special Focus Facility program, with more frequent inspections."))
+        if h["fl"] & 4: al.append(("w", "Special Focus Facility candidate", "Medicare lists this home as a candidate for its Special Focus Facility program."))
+        if h["fl"] & 8: al.append(("w", "Changed ownership in the last 12 months", "Medicare notes this home changed owners within the past year."))
+        if h.get("old"): al.append(("w", "Last standard inspection was more than two years ago", "The newest inspection on file is older than Medicare’s usual schedule."))
+
+        def cmp_to(v, m, unit):
+            if v is None:
+                return '<span class="c">Not reported</span>'
+            v = round(v, 2)
+            rel = "above" if v > m else "below" if v < m else "equal to"
+            return f'<div class="c">National median <b>{m}{unit}</b> · {rel} median</div>'
+
+        fact = lambda k_, v, c: f'<div class="fact"><div class="k">{k_}</div><div class="v">{v}</div>{c}</div>'
+        by_date = defaultdict(list)
+        for c in cs:
+            by_date[c[0]].append(c)
+        cat_count = Counter(CATS[TAGS[c[1]][1]] for c in cs)
+        qs = [(c, n) for c, n in cat_count.most_common(5) if c in ASK]
+
+        visits = []
+        for d in sorted(by_date, reverse=True):
+            items = by_date[d]
+            cis = []
+            for c in items:
+                t = TAGS[c[1]]
+                sc = "j" if c[2] in "JKL" else "g" if c[2] in "GHI" else "d" if c[2] in "DEF" else ""
+                meta = (f'{e(SEV.get(c[2], ""))}, {e(SCOPE.get(c[2], ""))} · {e(CATS[t[1]])} · {"Complaint inspection" if c[3] & 1 else "Standard inspection"}'
+                        f'{" · Infection control" if c[3] & 4 else ""} · {e(STATUS[c[4]] if 0 <= c[4] < len(STATUS) else "Status not listed")}'
+                        f'{" " + e(fd(c[5])) if c[5] else ""} · Tag {e(t[0])}')
+                cis.append(f'<div class="ci" data-harm="{1 if c[2] in "GHIJKL" else 0}" data-comp="{c[3] & 1}"><span class="sev {sc}" title="Severity {e(c[2])}">{e(c[2])}</span>'
+                           f'<div class="t">{e(t[2])}</div><div class="m">{meta}</div></div>')
+            visits.append(f'<article class="visit"><header>{e(fd(d))}<span>{len(items)} {pl(len(items), "citation", "citations")}</span></header>{"".join(cis)}</article>')
+
+        rating_txt = f'Medicare rates it {h["r"][0]} out of 5 stars overall' if h["r"][0] else "Medicare has not given it an overall star rating"
+        intro = (f'{e(h["n"])} is a nursing home in {e(cname)}, {e(sname)}. {rating_txt}. Inspectors wrote {len(cs)} health '
+                 f'{pl(len(cs), "citation", "citations")} here in the last three inspection cycles (the national median is {NAT["cit"]:g})'
+                 + (f', {harm} of them at the level of actual harm or worse' if harm else ', none at the level of actual harm')
+                 + (f'. Medicare fined the home {money(h["fineAmt"])} over that time.' if h["fineAmt"] else '. Medicare has not fined the home in that time.'))
+        care = f'https://www.medicare.gov/care-compare/details/nursing-home/{k}/?state={st}'
+        maps = "https://www.google.com/maps/search/?api=1&query=" + re.sub(r"[^A-Za-z0-9]+", "+", f'{h["n"]} {h["a"]} {h["c"]} {h["s"]} {h["z"]}').strip("+")
+        details = e(h["own"]) + (f' · Part of {e(h["chain"])}' + (f' ({h["chainN"]} homes)' if h["chainN"] else "") if h["chain"] else "") \
+            + (f' · {h["beds"]} certified beds' if h["beds"] else "") + (f', about {round(h["res"])} residents a day' if h["res"] else "") \
+            + (" · Continuing care retirement community" if h.get("ccrc") else "")
+        ratings = "".join(f'<div class="rt"><div class="k">Medicare {n.lower()} rating</div><div class="v"><span style="white-space:nowrap">{f"{v} of 5" if v else "—"}</span> {dots(v, True)}</div></div>'
+                          for n, v in [("Overall", h["r"][0]), ("Health inspections", h["r"][1]), ("Staffing", h["r"][2]), ("Quality measures", h["r"][3])])
+        pens = "".join(f'<tr><td>{e(fd(p[0]))}</td><td>{"Fine" if p[1] == "Fine" else "Medicare payment denial"}</td><td class="n">{money(p[2]) if p[1] == "Fine" else e(str(p[3]) + " days")}</td></tr>' for p in ps)
+        body = f"""<article>
+ <div class="rh"><div><h1 class="ph1">{e(h["n"])}</h1><div>{e(h["a"])}, {e(h["c"])}, {e(h["s"])} {e(h["z"])}{f" · {e(ph)}" if ph else ""}</div>
+ <div class="mini">{details}</div>
+ <div class="acts">{f'<a href="tel:{e(h["ph"])}">Call {e(ph)}</a>' if ph else ""}<a href="{e(maps)}" target="_blank" rel="noopener">Directions</a><a href="{e(care)}" target="_blank" rel="noopener">See it on Medicare.gov</a><button type="button" data-cmp="{e(k)}" class="cmpbtn" aria-pressed="false">+ Compare</button></div></div></div>
+ <p class="intro">{intro}</p>
+ {('<div class="alerts">' + "".join(f'<div class="alert {w}"><div><b>{e(b)}</b>{e(t)}</div></div>' for w, b, t in al) + "</div>") if al else ""}
+ <div class="ratings">{ratings}</div>
+ <div class="facts">
+  {fact("Health citations, last 3 years", len(cs), f'<div class="c">National median <b>{NAT["cit"]:g}</b> · {harm} at harm level or worse · {comp} from complaints</div>')}
+  {fact("Fines", money(h["fineAmt"]), f'<div class="c">{h["fines"]} {pl(h["fines"], "fine", "fines")}' + (f' · {h["denials"]} Medicare payment {pl(h["denials"], "denial", "denials")}' if h["denials"] else "") + "</div>")}
+  {fact("Nurse staff time per resident per day", f'{h["hrs"]:.2f} hrs' if h["hrs"] is not None else "—", cmp_to(h["hrs"], NAT["hrs"], " hrs"))}
+  {fact("Registered nurse time per resident per day", f'{round(h["rn"] * 60)} min' if h["rn"] is not None else "—", '<span class="c">Not reported</span>' if h["rn"] is None else f'<div class="c">National median <b>{round(NAT["rn"] * 60)} min</b></div>')}
+  {fact("Nurse staff time on weekends", f'{h["wk"]:.2f} hrs' if h["wk"] is not None else "—", cmp_to(h["wk"], NAT["wk"], " hrs"))}
+  {fact("Nursing staff turnover", f'{h["to"]:g}%' if h["to"] is not None else "—", '<span class="c">Not reported</span>' if h["to"] is None else f'<div class="c">National median <b>{NAT["to"]:g}%</b>' + (f' · {h["adm"]} {pl(h["adm"], "administrator", "administrators")} left in the past year' if h["adm"] is not None else "") + "</div>")}
+ </div>
+ {f'<section class="sec"><h2 class="h3" data-tour style="font-size:30px;margin:0 0 6px">Questions to ask on your tour</h2><p class="sub">Based on the areas where this home was cited most in the last three years.</p><ol class="qs">' + "".join(f'<li><b>{e(ASK[c])}</b><span>{n} {pl(n, "citation", "citations")} in {e(c.lower())}</span></li>' for c, n in qs) + "</ol></section>" if qs else ""}
+ <section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Inspection citations</h2><p class="sub">Every health citation from the last three inspection cycles, newest first. Letters show severity; see <a href="/#how">how to read a record</a>.</p>
+ <div class="filt" id="filt"><button type="button" data-f="all" aria-pressed="true">All ({len(cs)})</button><button type="button" data-f="harm" aria-pressed="false">Harm or worse ({harm})</button><button type="button" data-f="comp" aria-pressed="false">From complaints ({comp})</button></div>
+ <div id="visits">{"".join(visits) if cs else '<p class="mini">No health citations in the last three inspection cycles.</p>'}<p class="mini" id="nomatch" hidden>No citations match this filter.</p></div></section>
+ {f'<section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Fines and payment denials</h2><div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th class="n">Amount or length</th></tr></thead><tbody>{pens}</tbody></table></div></section>' if ps else ""}
+ <p class="mini" style="margin-top:28px">Medicare inspection data as of {e(fd(AS_OF))}. Latest standard inspection: {e(fd(h["survey"]))}. Resident and family council: {e(h["council"] or "Not reported")}. Sprinklers in all required areas: {e(h["sprink"] or "Not reported")}. Medicare-certified since {e(fd(h["since"]))}.</p>
+ <p style="margin-top:22px"><a href="{cpath}" style="color:var(--act);font-weight:600">← All nursing homes in {e(cname)}, {e(st)}</a></p>
+</article>{ad()}"""
+        title = f'{h["n"]}, {h["c"]}, {st}: Inspection Record | {BRAND}'
+        desc = (f'{h["n"]} in {h["c"]}, {st}: ' + (f'Medicare overall rating {h["r"][0]} of 5, ' if h["r"][0] else "not rated by Medicare, ")
+                + f'{len(cs)} health {pl(len(cs), "citation", "citations")} in 3 years' + (f', {money(h["fineAmt"])} in fines' if h["fineAmt"] else "")
+                + ". Staffing, inspection details and questions to ask on a tour.")
+        ent = {"@context": "https://schema.org", "@type": "MedicalOrganization", "name": h["n"], "url": BASE + PATH[k],
+               "address": {"@type": "PostalAddress", "streetAddress": h["a"], "addressLocality": h["c"], "addressRegion": st, "postalCode": h["z"], "addressCountry": "US"}}
+        write(PATH[k].strip("/") + "/index.html",
+              page(title, desc, PATH[k], body, [("Home", "/"), (sname, spath), (cname, cpath), (h["n"], PATH[k])], [ent]))
+        sitemap.append((PATH[k], AS_OF))
+        pages += 1
+
+# ---------------------------------------------------------------- city pages
+for (st, cs), ks in sorted(city_homes.items()):
+    cname, sname, path = city_name[(st, cs)], STATES.get(st, st), f"/{st.lower()}/{cs}/"
+    n = len(ks)
+    rated = [R[k]["r"] for k in ks if R[k]["r"]]
+    intro = (f'Medicare’s inspection records for {"the" if n == 1 else f"all {n}"} nursing {pl(n, "home", "homes")} in {e(cname)}, {e(sname)}, sorted by Medicare’s overall star rating. '
+             f'Open a home to see its citations, staffing and fines, and the questions worth asking when you visit.')
+    body = (f'<h1 class="ph1">Nursing homes in {e(cname)}, {e(st)}</h1><p class="intro">{intro}</p>'
+            f'<div style="margin-top:clamp(24px,3vw,36px)">{home_list(ks, f"in {cname}, {st}")}</div>'
+            f'<p style="margin-top:28px"><a href="/{st.lower()}/" style="color:var(--act);font-weight:600">All nursing homes in {e(sname)} →</a></p>' + ad())
+    desc = (f'Medicare inspection records for {n} nursing {pl(n, "home", "homes")} in {cname}, {st}: star ratings, citations, staffing and fines'
+            + (f'. Medicare ratings here range from {min(rated)} to {max(rated)} stars.' if len(rated) > 1 and min(rated) != max(rated) else "."))
+    write(path.strip("/") + "/index.html",
+          page(f"Nursing Homes in {cname}, {st}: Inspection Records | {BRAND}", desc, path, body,
+               [("Home", "/"), (sname, f"/{st.lower()}/"), (cname, path)]))
+    sitemap.append((path, AS_OF))
+    pages += 1
+
+# ---------------------------------------------------------------- state pages
+nat_hi = sum(1 for r in R.values() if r["r"] >= 4) / len(R)
+state_links = []
+for st in sorted(by_state, key=lambda s: STATES.get(s, s)):
+    S, sname, ks, path = state_detail[st], STATES.get(st, st), by_state[st], f"/{st.lower()}/"
+    H = [S["homes"][k] for k in ks]
+    n = len(ks)
+    sm = {"hrs": med(h["hrs"] for h in H), "rn": med(h["rn"] for h in H), "to": med(h["to"] for h in H),
+          "cit": med(len(S["cit"].get(k, [])) for k in ks)}
+    hi = sum(1 for k in ks if R[k]["r"] >= 4) / n
+    fmt = lambda v, f: "—" if v is None else f(v)
+    vs = [("Median nurse staff time per resident per day", fmt(sm["hrs"], lambda v: f"{v:.2f} hrs"), f'{NAT["hrs"]:.2f} hrs'),
+          ("Median registered nurse time per resident per day", fmt(sm["rn"], lambda v: f"{round(v * 60)} min"), f'{round(NAT["rn"] * 60)} min'),
+          ("Median nursing staff turnover", fmt(sm["to"], lambda v: f"{v:g}%"), f'{NAT["to"]:g}%'),
+          ("Median health citations per home, last 3 years", fmt(sm["cit"], lambda v: f"{v:g}"), f'{NAT["cit"]:g}'),
+          ("Homes Medicare rates 4 or 5 stars overall", f"{hi:.0%}", f"{nat_hi:.0%}")]
+    cities = sorted(((city_name[(st, cs)], cs, len(v)) for (s2, cs), v in city_homes.items() if s2 == st), key=lambda x: x[0])
+    body = (f'<h1 class="ph1">Nursing homes in {e(sname)}</h1>'
+            f'<p class="intro">Medicare’s inspection records for all {n:,} nursing {pl(n, "home", "homes")} in {e(sname)}, sorted by Medicare’s overall star rating. '
+            f'Each home’s page lists its inspection citations, staffing and fines, so you know what to ask before a visit.</p>'
+            f'<section class="sec"><h2 style="font-size:30px;margin:0 0 6px">{e(sname)} compared with the nation</h2><p class="sub">Medians across every Medicare-certified nursing home, from Medicare’s own figures.</p>'
+            f'<div class="scroll book vs"><table><thead><tr><th></th><th class="n">{e(sname)}</th><th class="n">Nation</th></tr></thead><tbody>'
+            + "".join(f'<tr><td>{e(a)}</td><td class="n">{e(b)}</td><td class="n">{e(c)}</td></tr>' for a, b, c in vs)
+            + f'</tbody></table></div></section>'
+            f'<div class="sec">{home_list(ks, f"in {sname}")}</div>'
+            + ad() + f'<section class="sec"><h2 style="font-size:30px;margin:0 0 14px">Nursing homes by city</h2><ul class="cities">'
+            + "".join(f'<li><a href="/{st.lower()}/{cs}/">{e(c)}</a> <span>{cnt}</span></li>' for c, cs, cnt in cities) + "</ul></section>")
+    desc = (f'Medicare inspection records for all {n:,} nursing homes in {sname}: star ratings, inspection citations, staffing and fines, '
+            f'sorted by Medicare rating, with {sname} compared with national medians.')
+    write(path.strip("/") + "/index.html",
+          page(f"Nursing Homes in {sname}: Ratings and Inspection Records | {BRAND}", desc, path, body, [("Home", "/"), (sname, path)]))
+    sitemap.append((path, AS_OF))
+    state_links.append(f'<li><a href="{path}">{e(sname)}</a> <span>{n:,}</span></li>')
+    pages += 1
+
+# ---------------------------------------------------------------- search page: state links
+new_index = re.sub(r"<!--states-->.*?<!--/states-->", lambda m: "<!--states-->" + "".join(state_links) + "<!--/states-->", index_html, flags=re.S)
+new_index = re.sub(r"<!--ad-->.*?<!--/ad-->", lambda m: "<!--ad-->" + ad() + "<!--/ad-->", new_index, flags=re.S)
+new_index = re.sub(r"<!--adhead-->.*?<!--/adhead-->", lambda m: "<!--adhead-->" + AD_HEAD + "<!--/adhead-->", new_index, flags=re.S)
+if new_index != index_html:
+    open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(new_index)
+
+# ---------------------------------------------------------------- About, Privacy, Terms
+mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
+n_homes = f"{len(R):,}"
+ads_now = ADS_ON or ADS_PREVIEW
+INFO = {
+"about": ("About", f"Who runs {BRAND}, where its nursing home records come from, and how the site pays for itself.", f"""
+<h2>What this site is</h2>
+<p>{BRAND} puts Medicare’s inspection record for every Medicare- and Medicaid-certified nursing home in the United States on one page per home: star ratings, inspection citations, staffing, fines and payment denials. That is {n_homes} homes today. The site also speaks as Before Dad Moves and Before My Move, depending on who is moving.</p>
+<p>It is meant for families choosing a nursing home for a parent, and for people choosing for themselves. A record will not tell you everything about a home, but it tells you what to ask and what to look for when you visit.</p>
+<h2>Who runs it</h2>
+<p>{BRAND} is run by Wesley T. Stefanick, who also publishes <a href="https://thekitchensnitches.com">Kitchen Snitches</a>, a search site for Delaware restaurant inspections.</p>
+<h2>Where the records come from</h2>
+<p>Every record comes from the Centers for Medicare &amp; Medicaid Services (CMS) Provider Data Catalog: the Provider Information, Health Deficiencies and Penalties files. State inspectors carry out the inspections for Medicare, and CMS publishes the results, usually once a month. {BRAND} checks for new files every week, so new records appear here within days of Medicare releasing them. The records shown now are dated {e(fd(AS_OF))}.</p>
+<p>ZIP code locations for “Homes near me” come from the U.S. Census Bureau’s Gazetteer files.</p>
+<h2>What we don’t do</h2>
+<p>The 1 to 5 star ratings are Medicare’s own. We do not create our own score, grade or ranking. We sort and explain the records; we do not edit them or comment on individual homes. A count of citations is not a safety rating, so read the descriptions for context, and visit in person.</p>
+<h2>How the site makes money</h2>
+<p>{BRAND} is free to use. {"It is paid for by advertising." if ads_now else "It will be paid for by advertising."} Ads are labeled “Advertisement,” kept out of each home’s record and away from Medicare’s warnings, and never made to look like part of a record.</p>
+<p>In the future we may also link to services families often need during a move, such as elder law attorneys or home care agencies, and we may be paid if you use them. When a link could earn us money, we will say so right next to it and list the arrangement on this page.</p>
+<p>Nursing homes cannot pay to change their record, their place in a list, or what this site says about them.</p>
+<h2>Corrections</h2>
+<p>We publish Medicare’s data as it is released. If an inspection record is wrong, the nursing home can raise it with its state survey agency, which inspects homes for Medicare. Corrections Medicare publishes appear here after our next weekly update. If you spot a mistake that we made, such as a wrong address or a broken page, please tell us.</p>
+<h2>Contact</h2>
+<p>Questions, tips or feedback: {mail}.</p>
+"""),
+"privacy": ("Privacy policy", f"What {BRAND} collects (very little), how location is used, and how ads and cookies work on this site.", f"""
+<p class="mini">Last updated {UPDATED}.</p>
+<p>{BRAND} does not ask you to create an account and does not collect your name, email address or other personal information.</p>
+<h2>Your choices, saved in your own browser</h2>
+<p>The site remembers who is moving (Mom, Dad or you) and the last state you picked, using your browser’s own storage, so the site greets you the same way next time. The homes you choose to compare are kept only until you close the tab. None of this is sent to us.</p>
+<h2>Your location</h2>
+<p>If you tap “Homes near me,” your browser asks whether to share your location. {BRAND} uses it only inside your browser to sort homes by distance; it is never sent to us or stored. If you type a ZIP code instead, the same applies: the lookup happens in your browser.</p>
+<p>So the first list you see can start with your own state, the site asks a Cloudflare service which state and city your internet connection appears to be in. That rough estimate comes back to your browser for that visit only. {BRAND} does not store it.</p>
+<h2>Advertising and cookies</h2>
+{"<p>This site shows ads from Google and its partners. They" if ads_now else "<p>We plan to show ads on this site. When we do, ads will come from Google and its partners, who"} may use cookies and similar technologies to show ads based on your visits to this and other websites. You can learn how Google uses this information at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> and manage ad personalization at <a href="https://myadcenter.google.com/">myadcenter.google.com</a>. Visitors in places with consent or opt-out rules, including the European Economic Area, the United Kingdom and several U.S. states, {"are" if ads_now else "will be"} asked for their choice on their first visit.</p>
+<h2>Services that deliver the site</h2>
+<p>The site is hosted on GitHub Pages and delivered through Cloudflare. Like any web host, they process your internet address to deliver pages and to protect against abuse. The site’s fonts come from Google Fonts, so your browser requests them from Google. {BRAND} does not currently use any visitor analytics; if we add them, we will update this page.</p>
+<h2>Links to other sites</h2>
+<p>Home pages link to Medicare.gov and Google Maps. Those sites have their own privacy policies.</p>
+<h2>Children</h2>
+<p>This site is not meant for children under 13, and we do not knowingly collect information from them.</p>
+<h2>Changes and contact</h2>
+<p>If this policy changes, we will update this page and the date at the top. Questions can be sent to {mail}.</p>
+"""),
+"terms": ("Terms of use", f"The terms for using {BRAND}: where the information comes from, its limits, and what the site is not.", f"""
+<p class="mini">Last updated {UPDATED}.</p>
+<p>By using {BRAND} you agree to these terms. They are short, and they are mostly about what the site can and can’t tell you.</p>
+<h2>Information, not advice</h2>
+<p>{BRAND} shares public inspection records to help you prepare for a decision. It does not give medical, legal or financial advice, and it does not recommend, endorse or rate any nursing home. Talk with the people involved in your family member’s care, and visit any home you are considering.</p>
+<h2>Where the records come from, and their limits</h2>
+<p>Records come from Medicare (the Centers for Medicare &amp; Medicaid Services) and are shown as Medicare publishes them. They can be out of date, incomplete or wrong, and they describe past inspections, not how a home is today. Always confirm details with the home and on <a href="https://www.medicare.gov/care-compare/">Medicare.gov</a>.</p>
+<p>{BRAND} is independent. It is not affiliated with Medicare, CMS, any state agency or any nursing home. The star ratings are Medicare’s.</p>
+<h2>Using what you find here</h2>
+<p>You are welcome to share links to any page and to quote records. The records themselves are U.S. government works. The site’s own writing and design belong to {BRAND}; please don’t copy whole pages or the site’s design.</p>
+<p>Please don’t try to disrupt the site or copy it in bulk with automated tools. Medicare offers the same data for download at <a href="https://data.cms.gov/provider-data/">data.cms.gov</a>.</p>
+<h2>Ads and links to other sites</h2>
+<p>The site carries ads and links to other websites. We don’t control those sites and aren’t responsible for their content or offers. If we are ever paid for a link, we will say so next to it, as described on our <a href="/about/">About page</a>.</p>
+<h2>No warranty</h2>
+<p>The site is provided as is, without warranties of any kind. To the fullest extent the law allows, {BRAND} and the people who run it are not liable for any loss or harm that comes from using the site or relying on its information.</p>
+<h2>Changes and contact</h2>
+<p>We may update these terms; the date at the top shows the latest version. Questions can be sent to {mail}.</p>
+"""),
+}
+for slug_, (h1, desc, body) in INFO.items():
+    path = f"/{slug_}/"
+    write(f"{slug_}/index.html", page(f"{h1} | {BRAND}", desc, path,
+          f'<article class="prose"><h1 class="ph1">{e(h1)}</h1>{body}</article>', [("Home", "/"), (h1, path)]))
+    sitemap.append((path, AS_OF))
+    pages += 1
+
+# ---------------------------------------------------------------- 404, robots, sitemap, ads.txt
+if ADS_ON:
+    write("ads.txt", f"google.com, {ADSENSE_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
+elif os.path.exists(os.path.join(SITE, "ads.txt")):
+    os.remove(os.path.join(SITE, "ads.txt"))
+write("404.html", page(f"Page not found | {BRAND}", "This page could not be found.", "/404.html",
+      '<h1 class="ph1">We couldn’t find that page</h1><p class="intro">The address may have changed when Medicare updated its records. '
+      'Search for the home by name, city or ZIP code instead.</p>'
+      '<form class="sq" action="/" method="get" role="search"><label class="sr" for="q404">Search nursing homes</label>'
+      '<input id="q404" name="q" type="search" placeholder="Nursing home, city or ZIP"><button type="submit">Find homes</button></form>',
+      [("Home", "/")], noindex=True))
+CHUNK = 45000
+chunks = [sitemap[i:i + CHUNK] for i in range(0, len(sitemap), CHUNK)]
+for i, ch in enumerate(chunks, 1):
+    write(f"sitemap-{i}.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "".join(f"<url><loc>{BASE}{e(p)}</loc><lastmod>{d}</lastmod></url>\n" for p, d in ch) + "</urlset>\n")
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+      + "".join(f"<sitemap><loc>{BASE}/sitemap-{i}.xml</loc><lastmod>{AS_OF}</lastmod></sitemap>\n" for i in range(1, len(chunks) + 1)) + "</sitemapindex>\n")
+write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+
+print(f"{pages:,} pages ({len(PATH):,} homes, {len(city_homes):,} cities, {len(by_state)} states), {len(sitemap):,} sitemap URLs in {len(chunks)} file(s)")
