@@ -1,0 +1,434 @@
+{
+ "checked": "2026-12-03",
+ "federal": {
+  "lookBackMonths": 60,
+  "csraMin": 32532.0,
+  "csraMax": 162660.0,
+  "notes": [
+   "Medicaid pays for nursing facility care for people age 21 and older who need it and who are eligible for Medicaid; states must cover this service and may not put it on a waiting list. Medicaid pays only when other payment options are unavailable, and only in a nursing home certified as a Medicaid nursing facility.",
+   "Each state sets its own nursing facility level-of-care (medical need) criteria, and financial eligibility limits vary by state; some states use higher income limits for residents of an institution.",
+   "Gifts or transfers of assets for less than fair market value within the 60-month (5-year) look-back period before applying can trigger a penalty period during which Medicaid won't pay for long-term care (Deficit Reduction Act of 2005).",
+   "Spousal impoverishment rules protect the spouse who stays at home: the community spouse may keep a share of the couple's resources (the community spouse resource allowance) and can receive a monthly income allowance. For 2026 (effective 1-1-26), the federal minimum resource standard is $32,532 and the maximum is $162,660; the maximum monthly maintenance needs allowance is $4,066.50, and the minimum monthly maintenance needs allowance is $2,705.00 effective 7-1-26 (except Alaska and Hawaii).",
+   "After a person qualifies, post-eligibility treatment of income rules apply: Medicaid's payment to the nursing home is reduced by the resident's available income after certain deductions, including a personal needs allowance and an amount for the needs of a spouse or family. In practice most of the resident's income goes toward the cost of care (often called patient liability or share of cost). The personal needs allowance amount is set by each state."
+  ],
+  "sources": [
+   "https://www.medicaid.gov/medicaid/long-term-services-supports/institutional-long-term-care/nursing-facilities",
+   "https://www.medicaid.gov/federal-policy-guidance/downloads/cib04272026.pdf",
+   "https://www.medicaid.gov/sites/default/files/Federal-Policy-Guidance/downloads/SMD072706b.pdf",
+   "https://www.medicaid.gov/federal-policy-guidance/downloads/SMD050715.pdf"
+  ],
+  "publicNotes": [
+   "Every state’s Medicaid program covers nursing home care for adults who qualify, both medically (they need a nursing home’s level of care) and financially. Each state sets its own limits.",
+   "Medicaid looks back five years at money and property given away or sold for less than it was worth. Gifts in that window can delay when Medicaid starts paying, so talk to the state Medicaid office or an elder law attorney before moving money.",
+   "A spouse who stays at home is protected. In 2026 they can keep at least $32,532 of the couple’s savings and, depending on the state, up to $162,660, plus part of the couple’s income each month.",
+   "Once Medicaid is paying, most of the resident’s monthly income goes toward the cost of care. The resident keeps a small personal needs allowance each month, an amount each state sets.",
+   "Medicaid pays only at homes certified to take it, and only when other coverage, such as Medicare’s short-term benefit, isn’t paying."
+  ]
+ },
+ "states": {
+  "AK": {
+   "program": "Alaska Medicaid",
+   "agency": "Alaska Department of Health",
+   "url": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/apply-for-medicaid/",
+   "apply": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/apply-for-medicaid/",
+   "source": "https://health.alaska.gov/en/services/division-of-public-assistance-dpa-services/apply-for-medicaid/",
+   "note": "No dedicated nursing-home Medicaid page found; this is the main Medicaid/apply page (the old dpa/Pages/medicaid URL redirects here). Financial eligibility is handled by the Division of Public Assistance; nursing home stays are authorized by the Division of Senior & Disabilities Services."
+  },
+  "AL": {
+   "program": "Alabama Medicaid",
+   "agency": "Alabama Medicaid Agency",
+   "url": "https://www.medicaid.alabama.gov/content/3.0_Apply/3.2_Qualifying/3.2.4_Medicaid_Nursing_Home.aspx",
+   "apply": "https://www.medicaid.alabama.gov/content/3.0_Apply/3.2_Qualifying/3.2.4_Medicaid_Nursing_Home.aspx",
+   "source": "https://www.medicaid.alabama.gov/content/3.0_Apply/3.2_Qualifying/3.2.4_Medicaid_Nursing_Home.aspx",
+   "note": "The apply link is the nursing home page, which has the fillable application and mailing instructions. The site was sometimes unreachable during checks. The separate online Elderly & Disabled application (eanddapplication.medicaid.alabama.gov) blocked automated fetches and could not be verified."
+  },
+  "AR": {
+   "program": "Arkansas Medicaid",
+   "agency": "Arkansas Department of Human Services (Division of Medical Services)",
+   "url": "https://humanservices.arkansas.gov/divisions-shared-services/aging-adult-behavioral-health-services/find-home-community-based-services-for-adults-seniors/long-term-services-and-supports-ltss-medicaid-assistance/",
+   "apply": "https://humanservices.arkansas.gov/divisions-shared-services/aging-adult-behavioral-health-services/find-home-community-based-services-for-adults-seniors/long-term-services-and-supports-ltss-medicaid-assistance/",
+   "source": "https://humanservices.arkansas.gov/divisions-shared-services/medical-services/",
+   "note": "For long-term care, you apply with a paper packet (DCO-0004) linked on the LTSS page and mail it to the county DHS office. No online long-term care application was found."
+  },
+  "AZ": {
+   "program": "AHCCCS (long-term care: Arizona Long Term Care System, ALTCS)",
+   "agency": "Arizona Health Care Cost Containment System (AHCCCS)",
+   "url": "https://www.azahcccs.gov/Members/GetCovered/Categories/ALTCS.html",
+   "apply": "https://www.healthearizonaplus.gov/",
+   "source": "https://www.azahcccs.gov/"
+  },
+  "CA": {
+   "program": "Medi-Cal",
+   "agency": "California Department of Health Care Services (DHCS)",
+   "url": null,
+   "apply": "https://benefitscal.com/",
+   "source": "https://www.cdss.ca.gov/",
+   "note": "dhcs.ca.gov blocks automated access (Imperva CAPTCHA), so no DHCS long-term care page could be verified to load. Program and agency were confirmed from cdss.ca.gov, which refers people to DHCS for Medi-Cal. BenefitsCal is the state benefits application portal; it loaded and mentions Medi-Cal, but it is on a .com domain."
+  },
+  "CO": {
+   "program": "Health First Colorado",
+   "agency": "Colorado Department of Health Care Policy & Financing (HCPF)",
+   "url": "https://hcpf.colorado.gov/long-term-services-and-supports-programs",
+   "apply": "https://www.healthfirstcolorado.gov/apply-now/",
+   "source": "https://hcpf.colorado.gov/"
+  },
+  "CT": {
+   "program": "HUSKY Health (HUSKY C covers nursing home care)",
+   "agency": "Connecticut Department of Social Services",
+   "url": "https://portal.ct.gov/dss/knowledge-base/articles/healthcare-coverage/husky-c",
+   "apply": "https://portal.ct.gov/dss/health-and-home-care/long-term-care/long-term-services-and-supports---ltss/apply",
+   "source": "https://portal.ct.gov/dss/knowledge-base/articles/healthcare-coverage/husky-c"
+  },
+  "DC": {
+   "program": "DC Medicaid",
+   "agency": "DC Department of Health Care Finance (DHCF)",
+   "url": "https://dhcf.dc.gov/service/types-long-term-care-services",
+   "apply": "https://districtdirect.dc.gov/ua/",
+   "source": "https://dhcf.dc.gov/service/types-long-term-care-services"
+  },
+  "DE": {
+   "program": "Delaware Medicaid",
+   "agency": "Delaware Department of Health and Social Services, Division of Medicaid & Medical Assistance (DMMA)",
+   "url": "https://dhss.delaware.gov/dmma/home/medicaid/long-term-care-medicaid-programs/",
+   "apply": "https://assist.dhss.delaware.gov/",
+   "source": "https://dhss.delaware.gov/dmma/home/medicaid/long-term-care-medicaid-programs/",
+   "note": "The long-term care page tells nursing facility applicants to call the DMMA Medicaid Central Intake Unit at 1-866-940-8963. ASSIST is DHSS's general online benefits application."
+  },
+  "FL": {
+   "program": "Florida Medicaid",
+   "agency": "Florida Agency for Health Care Administration (AHCA)",
+   "url": "https://ahca.myflorida.com/medicaid/statewide-medicaid-managed-care/long-term-care-program.html",
+   "apply": "https://myaccess.myflfamilies.com/",
+   "source": "https://ahca.myflorida.com/medicaid/statewide-medicaid-managed-care/long-term-care-program.html",
+   "note": "AHCA administers Medicaid and the SMMC Long-Term Care program. The Department of Children and Families decides financial eligibility (applications go through MyACCESS), and the Department of Elder Affairs decides medical eligibility."
+  },
+  "GA": {
+   "program": "Georgia Medicaid",
+   "agency": "Georgia Department of Community Health",
+   "url": "https://medicaid.georgia.gov/programs/elderly",
+   "apply": "https://gateway.ga.gov/access/",
+   "source": "https://medicaid.georgia.gov/how-apply",
+   "note": "No dedicated nursing-home Medicaid page was found on medicaid.georgia.gov; the Elderly programs page covers long-term services, including nursing facilities."
+  },
+  "GU": {
+   "program": "Guam Medicaid",
+   "agency": "Guam Department of Public Health and Social Services (DPHSS), Bureau of Health Care Financing Administration",
+   "url": "https://dphss.guam.gov/bureau-health-care-financing-administration-bhfca",
+   "apply": null,
+   "source": "https://dphss.guam.gov/bureau-health-care-financing-administration-bhfca",
+   "note": "No online application; DPHSS FAQ (https://dphss.guam.gov/useful-dphss-info/faqs) says Medicaid/MIP applications are taken at DPHSS Bureau of Economic Security offices. No Guam page specifically on nursing home Medicaid found; bureau page does not mention long-term care."
+  },
+  "HI": {
+   "program": "Med-QUEST",
+   "agency": "Hawaii Department of Human Services, Med-QUEST Division",
+   "url": "https://medquest.hawaii.gov/",
+   "apply": "https://medical.mybenefits.hawaii.gov/",
+   "source": "https://medquest.hawaii.gov/en/members-applicants/get-started/how-to-apply",
+   "note": "No member-facing long-term care/nursing facility page found on medquest.hawaii.gov; main page used. Site blocks automated fetchers but loads in a normal browser."
+  },
+  "IA": {
+   "program": "Iowa Medicaid",
+   "agency": "Iowa Department of Health and Human Services",
+   "url": "https://hhs.iowa.gov/medicaid/services-care/long-term-care",
+   "apply": "https://hhs.iowa.gov/medicaid/apply-medicaid",
+   "source": "https://hhs.iowa.gov/medicaid"
+  },
+  "ID": {
+   "program": "Idaho Medicaid",
+   "agency": "Idaho Department of Health and Welfare",
+   "url": "https://healthandwelfare.idaho.gov/services-programs/assisted-care-and-facilities/nursing-home-coverage",
+   "apply": "https://idalink.idaho.gov/",
+   "source": "https://healthandwelfare.idaho.gov/services-programs/medicaid-health"
+  },
+  "IL": {
+   "program": "Illinois Medicaid",
+   "agency": "Illinois Department of Healthcare and Family Services",
+   "url": "https://hfs.illinois.gov/medicalclients/ltc",
+   "apply": "https://abe.illinois.gov/",
+   "source": "https://hfs.illinois.gov/medicalclients/ltc"
+  },
+  "IN": {
+   "program": "Indiana Medicaid",
+   "agency": "Indiana Family and Social Services Administration",
+   "url": "https://www.in.gov/medicaid/members/",
+   "apply": "https://www.in.gov/medicaid/members/apply-for-medicaid/",
+   "source": "https://www.in.gov/medicaid/members/",
+   "note": "No member-facing nursing facility page; Medicaid nursing facility residents aged 60+ are enrolled in Indiana PathWays for Aging (see https://www.in.gov/pathways/nursing-facility-frequently-asked-questions)."
+  },
+  "KS": {
+   "program": "KanCare",
+   "agency": "Kansas Department of Health and Environment, Division of Health Care Finance",
+   "url": "https://www.kancare.ks.gov/",
+   "apply": "https://www.kancare.ks.gov/apply-now",
+   "source": "https://www.kdhe.ks.gov/183/KanCare-Medicaid",
+   "note": "Long-term services and supports are co-administered with the Kansas Department for Aging and Disability Services (KDADS). KanCare apply page tells applicants to check the box for help with nursing home costs."
+  },
+  "KY": {
+   "program": "Kentucky Medicaid",
+   "agency": "Kentucky Cabinet for Health and Family Services, Department for Medicaid Services",
+   "url": "https://chfs.ky.gov/agencies/dms/dca/Pages/default.aspx",
+   "apply": "https://chfs.ky.gov/agencies/dms/member/Pages/Apply.aspx",
+   "source": "https://www.chfs.ky.gov/agencies/dms/Pages/default.aspx"
+  },
+  "LA": {
+   "program": "Louisiana Medicaid",
+   "agency": "Louisiana Department of Health",
+   "url": "https://ldh.la.gov/medicaid/long-term-care",
+   "apply": "https://ldh.la.gov/get-covered",
+   "source": "https://ldh.la.gov/medicaid"
+  },
+  "MA": {
+   "program": "MassHealth",
+   "agency": "Massachusetts Executive Office of Health and Human Services",
+   "url": "https://www.mass.gov/info-details/seniors-and-people-who-need-long-term-care",
+   "apply": "https://www.mass.gov/how-to/apply-for-masshealth-coverage-for-seniors-and-people-of-any-age-who-need-long-term-care-services",
+   "source": "https://www.mass.gov/orgs/masshealth"
+  },
+  "MD": {
+   "program": "Maryland Medicaid",
+   "agency": "Maryland Department of Health",
+   "url": "https://health.maryland.gov/mmcp/longtermcare/Pages/Nursing-Facility-Residents,-Recipients-and-Family-Members.aspx",
+   "apply": "https://health.maryland.gov/mmcp/eligibility/Pages/apply.aspx",
+   "source": "https://health.maryland.gov/mmcp/Pages/home.aspx",
+   "note": "Nursing facility page says long-term care Medical Assistance applications go to the local Department of Social Services; the general apply page points to Maryland Health Connection."
+  },
+  "ME": {
+   "program": "MaineCare",
+   "agency": "Maine Department of Health and Human Services (Office of MaineCare Services)",
+   "url": "https://www.maine.gov/dhhs/oms/mainecare-options/older-adults-and-adults-with-disabilities",
+   "apply": "https://www.mymaineconnection.gov",
+   "source": "https://www.maine.gov/dhhs/oms"
+  },
+  "MI": {
+   "program": "Michigan Medicaid",
+   "agency": "Michigan Department of Health and Human Services",
+   "url": "https://www.michigan.gov/mdhhs/assistance-programs/healthcare/seniors/nursinghome",
+   "apply": "https://newmibridges.michigan.gov/",
+   "source": "https://www.michigan.gov/mdhhs/assistance-programs/medicaid"
+  },
+  "MN": {
+   "program": "Medical Assistance",
+   "agency": "Minnesota Department of Human Services",
+   "url": "https://mn.gov/dhs/disability-aging/nursing-homes/programs-services/",
+   "apply": "https://mn.gov/dhs/health-care/apply/over-65-blind-disabled/",
+   "source": "https://mn.gov/dhs/health-care/medical-assistance/",
+   "note": "Apply page lists mail/fax/in-person and phone options for people 65+ (no single online portal link for this group); payment-for-nursing-facility text is in an expandable section of the url page."
+  },
+  "MO": {
+   "program": "MO HealthNet",
+   "agency": "Missouri Department of Social Services (MO HealthNet Division)",
+   "url": "https://dss.mo.gov/healthcare/seniors-disabled",
+   "apply": "https://dss.mo.gov/healthcare/apply",
+   "source": "https://dss.mo.gov/healthcare"
+  },
+  "MS": {
+   "program": "Mississippi Medicaid",
+   "agency": "Mississippi Division of Medicaid",
+   "url": "https://www.medicaid.ms.gov/",
+   "apply": "https://www.access.ms.gov/consumer/login/",
+   "source": "https://www.medicaid.ms.gov/",
+   "note": "Site was recently redesigned; former long-term care / nursing home eligibility pages now return 404, so url is the main Medicaid homepage."
+  },
+  "MT": {
+   "program": "Montana Medicaid",
+   "agency": "Montana Department of Public Health and Human Services",
+   "url": "https://dphhs.mt.gov/SLTC/HomeLivingOptions/",
+   "apply": "https://apply.mt.gov/",
+   "source": "https://dphhs.mt.gov/MontanaHealthcarePrograms/MemberServices",
+   "note": "No dedicated HTML page on nursing-home Medicaid found (only PDFs); url is the DPHHS Senior & Long Term Care page on nursing facilities and other living options, which points to apply.mt.gov for Medicaid."
+  },
+  "NC": {
+   "program": "NC Medicaid",
+   "agency": "North Carolina Department of Health and Human Services (NC Medicaid, Division of Health Benefits)",
+   "url": "https://medicaid.ncdhhs.gov/beneficiaries/long-term-services-and-supports",
+   "apply": "https://medicaid.ncdhhs.gov/apply",
+   "source": "https://medicaid.ncdhhs.gov/"
+  },
+  "ND": {
+   "program": "North Dakota Medicaid",
+   "agency": "North Dakota Department of Health and Human Services",
+   "url": "https://www.hhs.nd.gov/healthcare/medicaid/eligibility",
+   "apply": "https://www.hhs.nd.gov/healthcare/medicaid/apply",
+   "source": "https://www.hhs.nd.gov/healthcare/medicaid"
+  },
+  "NE": {
+   "program": "Nebraska Medicaid",
+   "agency": "Nebraska Department of Health and Human Services (Division of Medicaid & Long-Term Care)",
+   "url": "https://dhhs.ne.gov/Pages/Medicaid-Nursing-Facilities.aspx",
+   "apply": "https://iserve.nebraska.gov/",
+   "source": "https://dhhs.ne.gov/Pages/Medicaid-and-Long-Term-Care.aspx"
+  },
+  "NH": {
+   "program": "NH Medicaid",
+   "agency": "New Hampshire Department of Health and Human Services",
+   "url": "https://www.dhhs.nh.gov/programs-services/adult-aging-care/nursing-home-care",
+   "apply": "https://nheasy.nh.gov/",
+   "source": "https://www.dhhs.nh.gov/programs-services/medicaid"
+  },
+  "NJ": {
+   "program": "NJ FamilyCare",
+   "agency": "New Jersey Department of Human Services, Division of Medical Assistance and Health Services",
+   "url": "https://www.nj.gov/humanservices/dmahs/individuals-families/familycare/mltss/",
+   "apply": "https://www.nj.gov/humanservices/dmahs/individuals-families/familycare/aged-disabled/",
+   "source": "https://www.nj.gov/humanservices/dmahs/",
+   "note": "Long-term care applicants use the NJ FamilyCare Aged, Blind, Disabled application; the apply page links to the online form at https://dmahs-nj.my.site.com/abd/abdstart (state portal hosted on Salesforce)."
+  },
+  "NM": {
+   "program": "Turquoise Care",
+   "agency": "New Mexico Health Care Authority",
+   "url": "https://www.hca.nm.gov/get-help/programs-services-reforms-initiatives/medicaid-hcbs-health-coverage-programs/long-term-services-and-supports-ltss",
+   "apply": "https://yes.nm.gov/",
+   "source": "https://www.hca.nm.gov/turquoise-care/",
+   "note": "Turquoise Care replaced Centennial Care; the HCA Turquoise Care page calls it the New Mexico Medicaid managed care program."
+  },
+  "NV": {
+   "program": "Nevada Medicaid",
+   "agency": "Nevada Health Authority",
+   "url": "https://www.nevadamedicaid.nv.gov/programs/long-term-services-support/nursing-facilities/",
+   "apply": "https://accessnevada.nv.gov/",
+   "source": "https://www.nevadamedicaid.nv.gov/",
+   "note": "Nevada Health Authority replaced the Division of Health Care Financing and Policy (DHCFP) in 2025, and dhcfp.nv.gov refused connections when checked. Eligibility applications go through Access Nevada, run by the Division of Welfare and Supportive Services."
+  },
+  "NY": {
+   "program": "New York State Medicaid",
+   "agency": "New York State Department of Health",
+   "url": "https://www.health.ny.gov/health_care/medicaid/",
+   "apply": "https://www.health.ny.gov/health_care/medicaid/how_do_i_apply.htm",
+   "source": "https://www.health.ny.gov/health_care/medicaid/",
+   "note": "No consumer page specifically about nursing-home Medicaid was found, so the main Medicaid page is used. People apply through their local department of social services (in NYC, HRA) or NY State of Health."
+  },
+  "OH": {
+   "program": "Ohio Medicaid",
+   "agency": "Ohio Department of Medicaid",
+   "url": "https://medicaid.ohio.gov/families-and-individuals/coverage/already-covered/benefits/facility-care",
+   "apply": "https://benefits.ohio.gov/",
+   "source": "https://medicaid.ohio.gov/families-and-individuals/coverage/already-covered/benefits/getting-care"
+  },
+  "OK": {
+   "program": "SoonerCare",
+   "agency": "Oklahoma Health Care Authority",
+   "url": "https://oklahoma.gov/ohca/individuals/programs/long-term-services-and-supports/applying-for-help-with-long-term-care-expenses.html",
+   "apply": "https://oklahoma.gov/okdhs/services/health/apply.html",
+   "source": "https://oklahoma.gov/ohca/individuals/programs/long-term-services-and-supports/applying-for-help-with-long-term-care-expenses.html",
+   "note": "Nursing-home SoonerCare eligibility is handled by the Oklahoma Human Services (OKDHS) county offices; the apply link is OKDHS's 'How to Apply for Skilled or Nursing Home Care' page."
+  },
+  "OR": {
+   "program": "Oregon Health Plan (OHP)",
+   "agency": "Oregon Health Authority",
+   "url": "https://www.oregon.gov/odhs/aging-disability-services/pages/long-term-care.aspx",
+   "apply": "https://one.oregon.gov/",
+   "source": "https://www.oregon.gov/oha/hsd/ohp/pages/index.aspx",
+   "note": "OHA administers OHP (Medicaid), but Medicaid long-term care, including nursing facilities, is run by the Oregon Department of Human Services (ODHS), whose page is the url."
+  },
+  "PA": {
+   "program": "Medical Assistance",
+   "agency": "Pennsylvania Department of Human Services",
+   "url": "https://www.pa.gov/services/dhs/apply-for-long-term-care-services",
+   "apply": "https://www.compass.dhs.pa.gov/home/",
+   "source": "https://www.pa.gov/services/dhs/apply-for-long-term-care-services"
+  },
+  "PR": {
+   "program": "Plan Vital",
+   "agency": "Departamento de Salud de Puerto Rico (Programa Medicaid)",
+   "url": "https://www.medicaid.pr.gov/",
+   "apply": "https://www.medicaid.pr.gov/CMS/34",
+   "source": "https://www.ases.pr.gov/plan-vital",
+   "note": "Eligibility is decided by the Departamento de Salud's Programa Medicaid; the Vital plan is administered by ASES (Administración de Seguros de Salud). No official page on nursing-home or long-term care coverage was found, and the ASES Plan Vital page does not mention it. The apply link is the 'Solicitante' (applicant info) page; the online application button goes to a vendor domain (prod-ua.preeservices.com) and was not used."
+  },
+  "RI": {
+   "program": "Rhode Island Medicaid",
+   "agency": "Rhode Island Executive Office of Health and Human Services",
+   "url": "https://eohhs.ri.gov/consumer/health-care/long-term-services-and-supports",
+   "apply": "https://eohhs.ri.gov/reference-center/forms-applications/medicaid-ltss-application",
+   "source": "https://eohhs.ri.gov/consumer/health-care",
+   "note": "Applications are processed by the RI Department of Human Services (DHS-2 form plus LTSS supplements), or online via HealthSource RI (healthyrhode.ri.gov)."
+  },
+  "SC": {
+   "program": "Healthy Connections Medicaid",
+   "agency": "South Carolina Department of Health and Human Services",
+   "url": "https://www.scdhhs.gov/members/program-eligibility-and-income-limits",
+   "apply": "https://apply.scdhhs.gov/",
+   "source": "https://www.scdhhs.gov/members/program-eligibility-and-income-limits"
+  },
+  "SD": {
+   "program": "South Dakota Medicaid",
+   "agency": "South Dakota Department of Social Services",
+   "url": "https://dss.sd.gov/economicassistance/medical_eligibility.aspx",
+   "apply": "https://eaportal.sd.gov/",
+   "source": "https://dss.sd.gov/economicassistance/medical_eligibility.aspx",
+   "note": "Long-term care uses paper form DSS-EA-240 (https://dss.sd.gov/formsandpubs/docs/MEDELGBLTY/EA240.pdf). The online portal is SD BEES, but it is not confirmed that it accepts long-term care applications."
+  },
+  "TN": {
+   "program": "TennCare",
+   "agency": "Division of TennCare, Tennessee Department of Finance and Administration",
+   "url": "https://www.tn.gov/tenncare/long-term-services-supports/choices.html",
+   "apply": "https://www.tn.gov/tenncare/members-applicants/learn-more-apply.html",
+   "source": "https://www.tn.gov/tenncare/long-term-services-supports/choices.html",
+   "note": "Nursing home care is covered through TennCare CHOICES (Group 1). The 'Division of TennCare, Department of Finance and Administration' name was confirmed from tn.gov documents, not the landing page, which just says 'TennCare'."
+  },
+  "TX": {
+   "program": "Texas Medicaid",
+   "agency": "Texas Health and Human Services Commission",
+   "url": "https://www.hhs.texas.gov/services/health/medicaid-chip/medicaid-chip-programs-services/programs-children-adults-disabilities/medicaid-elderly-people-disabilities",
+   "apply": "https://www.yourtexasbenefits.com/Learn/Home",
+   "source": "https://www.hhs.texas.gov/services/health/medicaid-chip",
+   "note": "Nursing home care falls under Medicaid for the Elderly and People with Disabilities (MEPD)."
+  },
+  "UT": {
+   "program": "Utah Medicaid",
+   "agency": "Utah Department of Health and Human Services (Division of Integrated Healthcare)",
+   "url": "https://medicaid.utah.gov/medicaid-long-term-care-and-waiver-programs/",
+   "apply": "https://medicaid.utah.gov/apply-medicaid/",
+   "source": "https://medicaid.utah.gov/medicaid-long-term-care-and-waiver-programs/",
+   "note": "The Department of Workforce Services processes applications. Nursing Home Medicaid needs the Medical Only Application plus the Long Term Care Addendum. The myCase link on the apply page returned 404 when checked directly, so it is not listed."
+  },
+  "VA": {
+   "program": "Cardinal Care",
+   "agency": "Virginia Department of Medical Assistance Services (DMAS)",
+   "url": "https://coverva.dmas.virginia.gov/learn/coverage-for-adults/long-term-services-supports/",
+   "apply": "https://commonhelp.virginia.gov/",
+   "source": "https://dmas.virginia.gov/for-members/cardinal-care-members/",
+   "note": "DMAS says all Medicaid and FAMIS members are part of Cardinal Care. The site is still headed 'Virginia Medicaid', and the Cover Virginia nursing facility page says 'Virginia Medicaid'. Nursing facility coverage requires an LTSS screening."
+  },
+  "VT": {
+   "program": "Green Mountain Care",
+   "agency": "Department of Vermont Health Access (DVHA)",
+   "url": "https://dvha.vermont.gov/members/long-term-care",
+   "apply": "https://dvha.vermont.gov/members/long-term-care",
+   "source": "https://dvha.vermont.gov/members/long-term-care",
+   "note": "The nursing home benefit is called 'Long-Term Care Medicaid' (Choices for Care) under Green Mountain Care. You apply on the paper 202LTC form linked from this page; the page offers no online LTC application. DAIL decides clinical eligibility. The site blocks automated fetchers but loads normally in a browser."
+  },
+  "WA": {
+   "program": "Apple Health",
+   "agency": "Washington State Health Care Authority (HCA)",
+   "url": "https://www.dshs.wa.gov/medicaid-eligibility-and-how-apply",
+   "apply": "https://www.washingtonconnection.org/home/",
+   "source": "https://www.dshs.wa.gov/medicaid-eligibility-and-how-apply",
+   "note": "HCA runs Apple Health (Medicaid). DSHS (Aging and Long-Term Support Administration / Home and Community Services) decides long-term care and nursing facility eligibility, so the url is the DSHS page."
+  },
+  "WI": {
+   "program": "Wisconsin Medicaid",
+   "agency": "Wisconsin Department of Health Services (DHS)",
+   "url": "https://www.dhs.wisconsin.gov/medicaid/older-adults.htm",
+   "apply": "https://www.dhs.wisconsin.gov/forwardhealth/apply.htm",
+   "source": "https://www.dhs.wisconsin.gov/medicaid/index.htm",
+   "note": "No consumer DHS landing page for nursing home (Institutional) Medicaid was found. The url is the DHS older-adults Medicaid page, which lists long-term care programs. Online applications go through ACCESS (access.wi.gov), linked from the apply page."
+  },
+  "WV": {
+   "program": "West Virginia Medicaid",
+   "agency": "West Virginia Department of Human Services, Bureau for Medical Services (BMS)",
+   "url": "https://bms.wv.gov/",
+   "apply": "https://www.wvpath.wv.gov/",
+   "source": "https://bms.wv.gov/members/applying-healthcare",
+   "note": "BMS has no member-facing nursing home page (only provider long-term care pages), so the url is the main BMS page. BMS's apply page names WV PATH as the recommended way to apply. WV PATH returned HTTP 200, but its content (a JS app) could not be read."
+  },
+  "WY": {
+   "program": "Wyoming Medicaid",
+   "agency": "Wyoming Department of Health, Division of Healthcare Financing",
+   "url": "https://health.wyo.gov/healthcarefin/medicaid/programs-and-eligibility/",
+   "apply": "https://health.wyo.gov/healthcarefin/apply/",
+   "source": "https://health.wyo.gov/healthcarefin/medicaid/programs-and-eligibility/",
+   "note": "Current WDH pages say 'Wyoming Medicaid'. 'EqualityCare' is a legacy name that still shows up in some state documents but not on the current program pages. The online portal is https://www.wesystem.wyo.gov/ (linked from the apply page)."
+  }
+ }
+}

@@ -1,0 +1,1454 @@
+{
+  "F0656": {
+    "title": "Following a full care plan",
+    "what": "The home must write and follow a care plan for each resident that covers their medical, nursing, emotional and social needs, with clear goals and timeframes that can be checked.",
+    "means": "A citation can mean a resident's care plan was missing a need (like fall risk or a wound), or staff didn't do what the plan said.",
+    "ask": "Can we see how my parent's care plan is written, and how staff know what's in it day to day?"
+  },
+  "F0689": {
+    "title": "Preventing accidents and falls",
+    "what": "The home must keep its spaces as free of accident hazards as possible and give each resident the supervision and help they need to prevent avoidable accidents, including falls.",
+    "means": "A citation can mean a resident fell without the supervision their care plan called for, or a hazard like a wet floor was left unaddressed.",
+    "ask": "How do you decide who needs extra supervision to prevent falls, and what happens after someone falls?"
+  },
+  "F0880": {
+    "title": "Infection prevention and control",
+    "what": "The home must run a program to prevent and control infections, including handwashing, proper use of gloves and gowns, cleaning, and handling of laundry and isolation when needed.",
+    "means": "A citation can mean staff skipped handwashing between residents, or equipment wasn't cleaned properly, which raises the chance of spreading germs.",
+    "ask": "How do you handle infection control during flu season or an outbreak, and how are families kept informed?"
+  },
+  "F0851": {
+    "title": "Reporting staffing data to Medicare",
+    "what": "The home must electronically send Medicare complete and accurate information about its direct care staffing, based on payroll and other records that can be checked. This is about reporting, not direct care.",
+    "means": "A citation usually means staffing reports were late, incomplete or inaccurate, which can make the public staffing numbers for the home less reliable.",
+    "ask": "How many nurses and aides are usually on each shift, including nights and weekends?"
+  },
+  "F0554": {
+    "title": "Letting residents take their own medicine",
+    "what": "If the care team decides it is safe, a resident has the right to take their own medications. The team must assess this first.",
+    "means": "A citation can mean a resident was allowed to keep and take medicine without a safety check, or was kept from doing so without a reason.",
+    "ask": "If my parent wants to manage some of their own medicines, how would you decide whether that's safe?"
+  },
+  "F0812": {
+    "title": "Safe food storage and handling",
+    "what": "The home must get food from approved sources and store, prepare and serve it following food safety standards, such as proper temperatures, labeling, dating and kitchen cleanliness.",
+    "means": "A citation can mean food was stored past its date or at the wrong temperature, or the kitchen wasn't kept clean, which raises the risk of foodborne illness.",
+    "ask": "Could we see the kitchen, or ask how you keep food safe and fresh?"
+  },
+  "F0700": {
+    "title": "Safe use of bed rails",
+    "what": "Before using a bed rail, the home must try other options first. If a rail is used, staff must assess the risks (such as getting trapped), explain the risks and benefits, get consent, and install and maintain it correctly.",
+    "means": "A citation can mean a bed rail was used without a safety check or consent, or wasn't fitted properly, which can create a risk of entrapment.",
+    "ask": "Do you use bed rails, and what do you try first to keep someone safe in bed?"
+  },
+  "F0814": {
+    "title": "Proper garbage disposal",
+    "what": "The home must handle and dispose of garbage and trash properly, such as keeping containers covered and the trash area clean.",
+    "means": "A citation can mean trash bins were left open or overflowing, which can attract pests and create sanitation problems.",
+    "ask": "How do you keep the trash and dumpster areas clean and away from pests?"
+  },
+  "F0550": {
+    "title": "Dignity and the right to make choices",
+    "what": "The home must respect each resident's right to be treated with dignity, make their own choices, communicate freely and exercise their rights as a resident and citizen.",
+    "means": "A citation can mean a resident was spoken to or treated in a way that didn't respect their dignity, or their choices were brushed aside.",
+    "ask": "How do staff learn and respect each resident's preferences and way of doing things?"
+  },
+  "F0640": {
+    "title": "Sending assessment data to the state",
+    "what": "The home must enter each resident's standard assessment (called the MDS) into the computer system and send it to the state within required timeframes. This is mainly a reporting requirement.",
+    "means": "A citation usually means assessments were sent late or not at all, which is a paperwork issue rather than a direct care problem.",
+    "ask": "How often is my parent's condition formally reassessed, and will we be included?"
+  },
+  "F0582": {
+    "title": "Notice about Medicare and Medicaid coverage",
+    "what": "The home must tell residents in writing which services Medicare or Medicaid cover and which they might have to pay for, including when Medicare coverage is ending.",
+    "means": "A citation can mean a resident or family wasn't properly told that coverage was ending or that a charge was coming, which can lead to unexpected bills.",
+    "ask": "How will you let us know if Medicare stops covering my parent's stay, and what it would cost after that?"
+  },
+  "F0609": {
+    "title": "Reporting suspected abuse or neglect",
+    "what": "The home must quickly report any suspected abuse, neglect, exploitation, theft or injury of unknown cause to the administrator and state officials within set timeframes, and report the results of its investigation.",
+    "means": "A citation can mean a possible abuse or injury was not reported to the state on time, even if the home looked into it.",
+    "ask": "If a resident has an unexplained injury, what steps do you take and who do you notify?"
+  },
+  "F0558": {
+    "title": "Accommodating needs and preferences",
+    "what": "The home must make reasonable adjustments so each resident's needs and preferences are met, such as keeping a call light within reach or arranging the room so they can get around.",
+    "means": "A citation can mean a resident's call light was out of reach, or their room or routine wasn't set up for their needs.",
+    "ask": "How do you make sure the call button and personal items are always within my parent's reach?"
+  },
+  "F0677": {
+    "title": "Help with daily care",
+    "what": "Residents who can't fully care for themselves must get the help they need with daily activities like bathing, dressing, grooming, eating, toileting and oral care.",
+    "means": "A citation can mean a resident wasn't helped with bathing, toileting or grooming as often or as well as they needed.",
+    "ask": "How often will my parent be bathed, and how do you handle it if they need help at night?"
+  },
+  "F0690": {
+    "title": "Bladder, bowel and catheter care",
+    "what": "The home must give proper care for residents who have trouble with bladder or bowel control, use a catheter only when medically needed, give proper catheter care, and work to prevent urinary tract infections.",
+    "means": "A citation can mean a resident wasn't helped to the bathroom often enough, or catheter care wasn't done correctly, which can lead to infections or skin problems.",
+    "ask": "How do you help residents who need assistance getting to the bathroom, and how quickly do you respond?"
+  },
+  "F0692": {
+    "title": "Nutrition and hydration",
+    "what": "The home must help each resident keep a healthy weight and get enough fluids, unless their condition makes that impossible, and act when there are signs of weight loss or dehydration.",
+    "means": "A citation can mean a resident lost weight or became dehydrated without the home noticing or responding in time.",
+    "ask": "How do you track weight and fluid intake, and what happens if my parent starts losing weight?"
+  },
+  "F0842": {
+    "title": "Medical records and privacy",
+    "what": "The home must keep complete, accurate and organized medical records for each resident and protect information that identifies them.",
+    "means": "A citation can mean records were incomplete or inaccurate, which can make it harder for staff to know what care a resident needs or has received.",
+    "ask": "How do staff on different shifts share information about my parent's care?"
+  },
+  "F0695": {
+    "title": "Breathing and oxygen care",
+    "what": "Residents who need breathing support, such as oxygen, inhalers or a CPAP machine, must receive it safely and as ordered.",
+    "means": "A citation can mean oxygen was given at the wrong setting, tubing wasn't maintained, or breathing equipment wasn't cleaned properly.",
+    "ask": "If my parent uses oxygen or a CPAP, who checks the equipment and how often?"
+  },
+  "F0602": {
+    "title": "Protection from misuse of belongings or money",
+    "what": "The home must protect residents from having their money or belongings wrongfully taken or used without permission.",
+    "means": "A citation can mean a resident's money, medications or personal items were taken or used by someone without their consent.",
+    "ask": "How do you protect residents' valuables, and what do you do if something goes missing?"
+  },
+  "F0580": {
+    "title": "Notifying family of changes",
+    "what": "The home must promptly tell the resident, their doctor and their family or representative about important events, such as an injury, a significant change in health, a needed change in treatment, or a room change.",
+    "means": "A citation can mean a family or doctor wasn't told quickly about a fall, injury or decline in health.",
+    "ask": "How and how quickly will you contact us if something happens to my parent?"
+  },
+  "F0658": {
+    "title": "Care that meets professional standards",
+    "what": "Services provided by the home must meet professional standards of quality, such as following doctors' orders and accepted nursing practice.",
+    "means": "A citation can mean staff didn't follow a doctor's order or a standard nursing practice, like checking vital signs before giving a medicine.",
+    "ask": "How do you make sure doctors' orders are followed correctly across shifts?"
+  },
+  "F0661": {
+    "title": "Discharge summary and information sharing",
+    "what": "When a resident has a planned discharge, the home must prepare a summary of their stay and share the needed information with the resident and their next care provider.",
+    "means": "A citation can mean a resident left without a complete summary of their care or medications, which can make the next transition harder.",
+    "ask": "If my parent goes home or moves elsewhere, what information will you give us and the next provider?"
+  },
+  "F0687": {
+    "title": "Foot care",
+    "what": "The home must provide proper foot care, including treatment of foot problems and help getting podiatry (foot doctor) appointments when needed.",
+    "means": "A citation can mean a resident's nails or foot problems weren't tended to, which can cause pain or infection, especially for people with diabetes.",
+    "ask": "How do residents get foot care, and is there a podiatrist who visits?"
+  },
+  "F0755": {
+    "title": "Pharmacy services",
+    "what": "The home must have systems to get, store, give and keep track of medications for each resident, and must use a licensed pharmacist to oversee them.",
+    "means": "A citation can mean medications weren't available when needed, or controlled drugs weren't tracked properly.",
+    "ask": "What happens if a new medicine is ordered at night or on a weekend? How soon does it arrive?"
+  },
+  "F0835": {
+    "title": "Effective administration",
+    "what": "The home must be run in a way that uses its resources effectively so each resident can reach their highest possible well-being.",
+    "means": "A citation often reflects broader management problems behind other issues, such as staffing or care systems that weren't working.",
+    "ask": "Who is the administrator, and how long have they been here?"
+  },
+  "F0867": {
+    "title": "Quality improvement program",
+    "what": "The home must have a quality team that looks for problems in care, makes plans to fix them, and checks whether the fixes are working.",
+    "means": "A citation can mean the home knew about a recurring problem but didn't develop or follow a plan to correct it.",
+    "ask": "When you find a problem in care, how do you fix it and make sure it doesn't happen again?"
+  },
+  "F0600": {
+    "title": "Freedom from abuse and neglect",
+    "what": "Each resident has the right to be free from abuse (physical, verbal, mental or sexual), neglect, physical punishment and exploitation by anyone, including staff, other residents and visitors.",
+    "means": "A citation can mean a resident was harmed by someone or didn't receive needed care. The details in the full inspection report explain what happened.",
+    "ask": "How do you protect residents from harm, including from other residents?"
+  },
+  "F0607": {
+    "title": "Abuse prevention policies",
+    "what": "The home must write and follow policies to prevent abuse, neglect, exploitation and theft, including screening new staff, training, and how to identify, report and investigate concerns.",
+    "means": "A citation can mean the home's policies were missing pieces or weren't followed, such as skipping background checks or required training.",
+    "ask": "What training do staff get on preventing and reporting abuse?"
+  },
+  "F0610": {
+    "title": "Investigating possible abuse",
+    "what": "When there's a possible case of abuse, neglect or theft, the home must protect residents during the investigation, look into it thoroughly, and take steps to prevent it from happening again.",
+    "means": "A citation can mean a concern wasn't fully investigated, or residents weren't protected while it was looked into.",
+    "ask": "If a concern about a staff member is raised, what happens while it's being investigated?"
+  },
+  "F0756": {
+    "title": "Monthly pharmacist medication review",
+    "what": "A licensed pharmacist must review each resident's medications at least once a month, report any problems to the doctor and director of nursing, and the doctor must respond.",
+    "means": "A citation can mean a medication problem found by the pharmacist wasn't reported or acted on, or the review didn't happen.",
+    "ask": "How often does a pharmacist review my parent's medications, and how would we hear about changes?"
+  },
+  "F0758": {
+    "title": "Limits on mood and behavior medications",
+    "what": "Psychotropic medications (drugs that affect mood, mind or behavior, like antipsychotics or sedatives) must only be used when needed, with attempts to lower the dose over time. \"As needed\" orders for these drugs are limited, usually to 14 days.",
+    "means": "A citation can mean a resident was on a mood or behavior medication without a clear reason, without dose reduction attempts, or with an \"as needed\" order that ran too long.",
+    "ask": "How do you handle agitation or confusion before turning to medication?"
+  },
+  "F0732": {
+    "title": "Posting daily nurse staffing",
+    "what": "The home must post, every day and in a place residents and visitors can see, how many nurses and aides are working each shift. This is a posting requirement.",
+    "means": "A citation usually means the daily staffing sheet wasn't posted or was out of date. It's about posting information, not care itself.",
+    "ask": "Where is today's staffing posted, and could we take a look?"
+  },
+  "F0584": {
+    "title": "A safe, clean, homelike environment",
+    "what": "Residents have the right to a safe, clean, comfortable and homelike environment, including clean linens, comfortable temperatures and lighting, and reasonable noise levels, and the chance to use their own belongings.",
+    "means": "A citation can mean rooms or bathrooms weren't clean, furniture was damaged, or a resident's space didn't feel comfortable or homelike.",
+    "ask": "Can residents bring their own furniture, photos or bedding to make their room feel like home?"
+  },
+  "F0761": {
+    "title": "Labeling and locking up medications",
+    "what": "Medications must be labeled correctly and stored safely, in locked areas, at the right temperature, with extra locked storage for controlled drugs like opioids. Expired drugs must be removed.",
+    "means": "A citation can mean a medication cart was left unlocked, or expired or unlabeled medicines were found.",
+    "ask": "How are medications stored, and who has access to them?"
+  },
+  "F0803": {
+    "title": "Menus that meet nutrition needs",
+    "what": "Menus must meet residents' nutritional needs, be planned in advance, be followed, be reviewed by a dietitian, and reflect residents' cultural and personal preferences.",
+    "means": "A citation can mean meals served didn't match the planned menu or portion sizes, so residents may have missed planned nutrition.",
+    "ask": "Could we see this week's menu, and how do residents give input on it?"
+  },
+  "F0804": {
+    "title": "Tasty food at the right temperature",
+    "what": "Food must be tasty, look appealing and be served at a safe and appetizing temperature.",
+    "means": "A citation can mean residents said food was cold or unappealing, or test trays showed food wasn't served at the right temperature.",
+    "ask": "Could we try a meal, and how do residents share feedback about the food?"
+  },
+  "F0644": {
+    "title": "Coordinating mental health screening",
+    "what": "The home must coordinate its assessments with the state's PASARR program, a screening for people with serious mental illness or intellectual disabilities, and make referrals for needed services.",
+    "means": "A citation can mean a resident with a mental health condition or intellectual disability didn't get referred for the screening or specialized services they may need.",
+    "ask": "If my parent has a mental health diagnosis, how do you make sure they get the right support?"
+  },
+  "F0686": {
+    "title": "Preventing and treating pressure sores",
+    "what": "The home must give care to prevent pressure ulcers (bedsores) and to help existing ones heal, such as regular repositioning, skin checks, and proper wound treatment.",
+    "means": "A citation can mean a resident developed a pressure sore that may have been preventable, or a wound wasn't treated as ordered.",
+    "ask": "How often are residents who spend a lot of time in bed repositioned, and who checks their skin?"
+  },
+  "F0698": {
+    "title": "Dialysis care",
+    "what": "Residents who need dialysis must receive safe, appropriate care, including coordination with the dialysis center and monitoring before and after treatments.",
+    "means": "A citation can mean communication with the dialysis center broke down, or the resident wasn't monitored properly around treatments.",
+    "ask": "How do you coordinate with the dialysis center, and who checks on residents when they return?"
+  },
+  "F0908": {
+    "title": "Keeping essential equipment working",
+    "what": "The home must keep essential equipment, such as kitchen equipment, lifts and other care equipment, in safe working condition.",
+    "means": "A citation can mean equipment like a dishwasher, freezer or patient lift wasn't working properly or wasn't maintained.",
+    "ask": "How do you handle repairs when equipment breaks down?"
+  },
+  "F0809": {
+    "title": "Meal times and snacks",
+    "what": "Meals and snacks must be served at times that fit residents' needs and preferences, with no more than 14 hours between dinner and breakfast unless a nourishing snack is offered, and food available outside regular meal times.",
+    "means": "A citation can mean meals were served too far apart, or residents couldn't get a snack when they were hungry.",
+    "ask": "If my parent is hungry in the evening or wakes up early, what food is available?"
+  },
+  "F0641": {
+    "title": "Accurate assessments",
+    "what": "Each resident's assessment (a standard record of their health and abilities) must accurately reflect their condition.",
+    "means": "A citation can mean an assessment left out or misstated something important, like a wound or fall history, which can affect the care that's planned.",
+    "ask": "How do you get to know a new resident's health and habits when they first arrive?"
+  },
+  "F0655": {
+    "title": "Starting a care plan within 48 hours",
+    "what": "Within 48 hours of admission, the home must create a basic care plan covering the resident's immediate needs, like medications, diet and safety, and share it with the resident and family.",
+    "means": "A citation can mean a new resident's urgent needs, like fall risk or dietary needs, weren't written into a plan right away.",
+    "ask": "What happens in the first two days after admission to make sure staff know my parent's needs?"
+  },
+  "F0583": {
+    "title": "Privacy and confidentiality",
+    "what": "Residents have the right to personal privacy, including during care, and to have their personal and medical records kept confidential.",
+    "means": "A citation can mean a resident wasn't covered during care, or their health information was shared or left where others could see it.",
+    "ask": "How do staff protect residents' privacy during bathing and personal care?"
+  },
+  "F0605": {
+    "title": "Avoiding unnecessary mood and behavior drugs",
+    "what": "Residents must be free from psychotropic drugs (medications that affect mood or behavior) used for staff convenience or discipline, or that aren't needed to treat a medical condition. Newer versions of this rule also cover chemical restraints.",
+    "means": "A citation can mean a resident received a sedating or antipsychotic medication without a clear medical reason.",
+    "ask": "What's your approach to using antipsychotic or sedating medications for residents with dementia?"
+  },
+  "F0628": {
+    "title": "Notices about transfers and bed holds",
+    "what": "When a resident is transferred or discharged, the home must give the required written notices and information, including appeal rights and the bed-hold policy.",
+    "means": "A citation can mean a resident or family didn't get required paperwork about a transfer, their right to appeal, or how long the bed would be held.",
+    "ask": "If my parent goes to the hospital, what notice will we get and how long will you hold the bed?"
+  },
+  "F0635": {
+    "title": "Doctor's orders at admission",
+    "what": "When a resident is admitted, the home must have a doctor's orders for their immediate care, such as medications and diet.",
+    "means": "A citation can mean a resident was admitted without complete orders, which can delay medications or other care.",
+    "ask": "Who reviews my parent's medications and orders on the day they arrive?"
+  },
+  "F0657": {
+    "title": "Timely, team-built care plans",
+    "what": "The full care plan must be finished within 7 days of the complete assessment, prepared by a team that includes the resident and family when possible, and updated as needs change.",
+    "means": "A citation can mean a care plan wasn't updated after a change, like a fall or new diagnosis, or the resident and family weren't invited to help.",
+    "ask": "When are care plan meetings held, and can we attend?"
+  },
+  "F0697": {
+    "title": "Pain management",
+    "what": "Residents who need pain management must receive safe, appropriate care that follows professional standards and their care plan and goals.",
+    "means": "A citation can mean a resident's pain wasn't assessed or treated in time, or pain medicine wasn't given as ordered.",
+    "ask": "How do you check on pain, especially for residents who can't easily say they're hurting?"
+  },
+  "F0740": {
+    "title": "Behavioral health care",
+    "what": "Each resident must receive the behavioral and mental health care and services they need to reach their best possible well-being.",
+    "means": "A citation can mean a resident's mental health needs, like depression or anxiety, weren't identified or addressed.",
+    "ask": "What support is available if my parent becomes depressed or anxious after moving in?"
+  },
+  "F0837": {
+    "title": "Governing body oversight",
+    "what": "The home must have a governing body (its owners or board) legally responsible for its policies and operations, and it must appoint a licensed administrator.",
+    "means": "A citation often reflects leadership not overseeing or correcting problems in the home. It's an administrative rule rather than a direct care rule.",
+    "ask": "Who owns or operates this home, and how involved are they in day-to-day decisions?"
+  },
+  "F0838": {
+    "title": "Facility-wide assessment of needs",
+    "what": "The home must do and keep updated a written assessment of the residents it serves and the staff, training and equipment it needs to care for them, including nights, weekends and emergencies. This is a planning document.",
+    "means": "A citation usually means this planning document was missing, outdated or incomplete. It's mainly about planning, not a specific care event.",
+    "ask": "What kinds of care needs are you best set up for, such as dementia, rehab or ventilators?"
+  },
+  "F0638": {
+    "title": "Quarterly assessment updates",
+    "what": "Each resident's standard assessment must be updated at least every 3 months.",
+    "means": "A citation usually means a scheduled reassessment was late, which is largely a paperwork timing issue.",
+    "ask": "How often will my parent's condition be formally reviewed?"
+  },
+  "F0577": {
+    "title": "Access to inspection results",
+    "what": "Residents and families must be able to easily read the home's recent inspection results and be able to contact advocacy groups.",
+    "means": "A citation can mean the inspection report wasn't available in a place residents and visitors could easily find it.",
+    "ask": "Where can I see your most recent inspection report?"
+  },
+  "F0623": {
+    "title": "Advance notice before transfer or discharge",
+    "what": "Before transferring or discharging a resident, the home must give written notice (usually 30 days, with some exceptions) to the resident, representative and long-term care ombudsman, including appeal rights.",
+    "means": "A citation can mean a resident was moved or discharged without proper notice or information about how to appeal.",
+    "ask": "Under what circumstances would you ask a resident to leave, and how much notice would we get?"
+  },
+  "F0625": {
+    "title": "Bed-hold policy notice",
+    "what": "Before and at the time of a hospital transfer or leave, the home must tell the resident in writing how long their bed will be held and any costs.",
+    "means": "A citation can mean a family didn't get written bed-hold information when a resident went to the hospital.",
+    "ask": "What is your bed-hold policy if my parent needs to go to the hospital?"
+  },
+  "F0626": {
+    "title": "Returning after a hospital stay",
+    "what": "If a resident's hospital stay or leave lasts longer than the bed-hold period, the home must allow them to return to the first available bed if they still need its care and are eligible.",
+    "means": "A citation can mean a resident was not allowed back after a hospital stay when they had the right to return.",
+    "ask": "If my parent is in the hospital longer than expected, can they come back here?"
+  },
+  "F0921": {
+    "title": "Safe, clean, comfortable building",
+    "what": "The home must keep its building and grounds safe, working, clean and comfortable for residents, staff and visitors.",
+    "means": "A citation can mean areas like hallways, floors, walls or bathrooms were dirty, damaged or in need of repair.",
+    "ask": "Who handles maintenance, and how quickly are repairs made?"
+  },
+  "F0565": {
+    "title": "Resident and family councils",
+    "what": "Residents have the right to organize and take part in resident and family groups, and the home must provide a meeting space and respond to the group's concerns.",
+    "means": "A citation can mean the home didn't support a resident or family council or didn't respond to its concerns.",
+    "ask": "Is there a resident or family council, and how does the home respond to its suggestions?"
+  },
+  "F0868": {
+    "title": "Quality team membership and meetings",
+    "what": "The home's quality team must include required members (such as the director of nursing, medical director, and administrator) and meet at least every quarter. This is an administrative requirement.",
+    "means": "A citation usually means the quality team didn't meet often enough or was missing required members. It isn't tied to one resident's care.",
+    "ask": "How often does your leadership team meet to review quality of care?"
+  },
+  "F0693": {
+    "title": "Feeding tube use and care",
+    "what": "A feeding tube should only be used if there's a medical reason and the resident or representative agrees. Residents with feeding tubes must get proper care to prevent complications.",
+    "means": "A citation can mean feeding tube care wasn't done correctly, such as checking placement or the right head position, which can lead to complications.",
+    "ask": "If my parent ever had trouble eating, how would you talk with us about options?"
+  },
+  "F0645": {
+    "title": "Mental health screening before admission",
+    "what": "Before admission, the home must make sure residents are screened through the state's PASARR program for serious mental illness or intellectual disabilities.",
+    "means": "A citation usually means the required screening wasn't done before admission. It is mostly a paperwork and referral issue.",
+    "ask": "What paperwork or screenings are needed before admission?"
+  },
+  "F0576": {
+    "title": "Private communication",
+    "what": "Residents have the right to private, reasonable access to phones, mail, email and other ways to communicate.",
+    "means": "A citation can mean a resident didn't have private access to a phone, or mail wasn't delivered promptly or unopened.",
+    "ask": "How can my parent make private phone or video calls?"
+  },
+  "F0567": {
+    "title": "Managing their own money",
+    "what": "Residents have the right to manage their own financial affairs, and if the home holds their money, they must be able to get it when they ask.",
+    "means": "A citation can mean a resident couldn't get to their own money when they wanted it, such as on weekends.",
+    "ask": "If the home holds some of my parent's spending money, how do they get it when needed?"
+  },
+  "F0578": {
+    "title": "Right to accept or refuse treatment",
+    "what": "Residents have the right to request, refuse or stop treatment, to choose whether to take part in research, and to make an advance directive (like a living will). The home must respect and document these choices.",
+    "means": "A citation can mean a resident's advance directive or code status wasn't documented correctly, or their wishes weren't followed.",
+    "ask": "How do you make sure staff know and follow my parent's advance directive?"
+  },
+  "F0585": {
+    "title": "Handling complaints",
+    "what": "Residents have the right to voice complaints without fear of retaliation. The home must have a grievance policy and make prompt efforts to resolve concerns.",
+    "means": "A citation can mean a complaint wasn't documented or followed up on, or a resident felt they couldn't speak up.",
+    "ask": "Who should we talk to if we have a concern, and how will we hear back?"
+  },
+  "F0688": {
+    "title": "Keeping mobility and range of motion",
+    "what": "Residents must get care to maintain or improve their range of motion and ability to move around, unless a decline can't be avoided because of their condition.",
+    "means": "A citation can mean a resident didn't get the exercises, splints or walking help in their care plan, which can lead to stiffness or loss of mobility.",
+    "ask": "How do you help residents keep moving and stay as mobile as possible?"
+  },
+  "F0726": {
+    "title": "Skilled, competent nursing staff",
+    "what": "Nurses and nurse aides must have the skills and knowledge to care for each resident's needs, and the home must check their competency.",
+    "means": "A citation can mean a staff member didn't know how to do a task correctly, like using a lift or caring for a specific condition.",
+    "ask": "How do you train staff and check their skills, especially new hires?"
+  },
+  "F0678": {
+    "title": "CPR and emergency response",
+    "what": "Staff must provide CPR and basic life support before emergency responders arrive, following doctors' orders and the resident's advance directives.",
+    "means": "A citation can mean CPR was delayed or not started when it should have been, or a resident's wishes about CPR weren't clear to staff.",
+    "ask": "Are there staff trained in CPR on every shift, and how do they know each resident's wishes?"
+  },
+  "F0801": {
+    "title": "Qualified dietary staff",
+    "what": "The home must employ enough qualified food and nutrition staff, including a qualified dietitian, full-time, part-time or as a consultant.",
+    "means": "A citation can mean the person running the food service didn't have the required qualifications.",
+    "ask": "Who plans residents' diets, and how often does a dietitian see residents?"
+  },
+  "F0924": {
+    "title": "Handrails in hallways",
+    "what": "The home must have firmly attached handrails on each side of corridors.",
+    "means": "A citation can mean a handrail was loose, missing or damaged, which can affect residents who use them for balance.",
+    "ask": "Are there handrails along all the hallways my parent would use?"
+  },
+  "F0770": {
+    "title": "Lab services",
+    "what": "The home must provide or arrange timely, quality laboratory services, like blood tests, to meet residents' needs.",
+    "means": "A citation can mean ordered lab tests weren't done or were delayed.",
+    "ask": "How are lab tests like bloodwork handled here, and how quickly do results come back?"
+  },
+  "F0925": {
+    "title": "Pest control",
+    "what": "The home must have an effective pest control program so the building stays free of insects, rodents and other pests.",
+    "means": "A citation can mean inspectors saw signs of pests like mice or insects in the building.",
+    "ask": "How often does a pest control service visit?"
+  },
+  "F0557": {
+    "title": "Respect, dignity and personal belongings",
+    "what": "Residents have the right to be treated with respect and dignity, and to keep and use their personal possessions as space and safety allow.",
+    "means": "A citation can mean a resident was treated without dignity, or wasn't allowed to keep personal items without a good reason.",
+    "ask": "What personal belongings can my parent bring and keep in their room?"
+  },
+  "F0604": {
+    "title": "Freedom from physical restraints",
+    "what": "Residents have the right to be free from physical restraints (anything that limits movement and can't easily be removed) used for discipline or convenience, unless needed to treat a medical symptom.",
+    "means": "A citation can mean a device like a lap belt, tucked sheet or chair that limits movement was used without proper reason or assessment.",
+    "ask": "Do you ever use restraints, and what alternatives do you try?"
+  },
+  "F0680": {
+    "title": "Qualified activities director",
+    "what": "The activities program must be led by a qualified professional who meets the training or experience requirements.",
+    "means": "A citation usually means the person leading activities didn't have the required qualifications.",
+    "ask": "Who runs the activities program, and what is their background?"
+  },
+  "F0573": {
+    "title": "Access to personal records",
+    "what": "Residents and their legal representatives have the right to see their records within 24 hours (excluding weekends and holidays) and get copies within 2 working days, for a reasonable fee.",
+    "means": "A citation can mean a resident or representative wasn't given timely access to records they asked for.",
+    "ask": "How would we request copies of my parent's records?"
+  },
+  "F0725": {
+    "title": "Enough nursing staff",
+    "what": "The home must have enough nursing staff with the right skills on every shift to meet each resident's needs, with a licensed nurse in charge of each shift.",
+    "means": "A citation can mean residents waited a long time for help, or care like repositioning or toileting was missed because there weren't enough staff.",
+    "ask": "How long does it usually take for someone to answer a call light, especially at night?"
+  },
+  "F0636": {
+    "title": "Complete assessments on time",
+    "what": "The home must do a complete assessment of each resident within 14 days of admission and at least once every 12 months after that.",
+    "means": "A citation usually means an assessment was late or incomplete, which can affect how well care is planned.",
+    "ask": "Who does the full assessment after admission, and will we be asked for input?"
+  },
+  "F0637": {
+    "title": "Reassessing after a big change",
+    "what": "When a resident's physical or mental condition changes significantly, the home must do a new full assessment within 14 days.",
+    "means": "A citation can mean a resident's condition changed, like a decline after a stroke, but their assessment and care plan weren't updated.",
+    "ask": "If my parent's health changes, how do you update their care?"
+  },
+  "F0759": {
+    "title": "Keeping medication errors low",
+    "what": "During the inspection, the rate of medication errors observed must be under 5 percent. Errors include the wrong dose, wrong time or wrong method of giving a drug.",
+    "means": "A citation means inspectors saw several mistakes while watching medicines being given. Errors at this level are often minor but show a need for better practice.",
+    "ask": "How do nurses double-check medications before giving them?"
+  },
+  "F0808": {
+    "title": "Therapeutic diets ordered properly",
+    "what": "Special diets (like low-salt or diabetic) must be ordered by the doctor or, where state law allows, a dietitian.",
+    "means": "A citation can mean a resident was on a special diet without a proper order, or didn't receive the diet that was ordered.",
+    "ask": "If my parent needs a special diet, how do you make sure the right meal reaches them?"
+  },
+  "F0553": {
+    "title": "Taking part in care planning",
+    "what": "Residents have the right to help develop and carry out their own care plan, including attending planning meetings and choosing among options.",
+    "means": "A citation can mean a resident or family wasn't invited to care planning meetings or their input wasn't considered.",
+    "ask": "How will we be invited to care plan meetings?"
+  },
+  "F0711": {
+    "title": "Doctor reviews and notes",
+    "what": "At each required visit, the doctor must review the resident's overall care and medications, write and sign progress notes, and sign orders.",
+    "means": "A citation can mean a doctor's visit notes or signed orders were missing, which can be a sign of gaps in medical oversight.",
+    "ask": "How often will a doctor see my parent, and how do we reach them with questions?"
+  },
+  "F0886": {
+    "title": "COVID-19 testing",
+    "what": "During the COVID-19 public health emergency, the home was required to test residents and staff for COVID-19 following federal guidance. This was a temporary, pandemic-era rule.",
+    "means": "A citation can mean residents or staff weren't tested as often as required at the time, which could have allowed the virus to spread undetected.",
+    "ask": "How do you handle testing and precautions when there's an illness outbreak?"
+  },
+  "F0164": {
+    "title": "Privacy and confidentiality (older tag)",
+    "what": "Residents have the right to personal privacy and to have their personal and medical records kept confidential. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a resident wasn't given privacy during care, or their health information was left where others could see it.",
+    "ask": "How do staff protect residents' privacy during personal care?"
+  },
+  "F0241": {
+    "title": "Dignity in care (older tag)",
+    "what": "The home must care for residents in a way that maintains or improves their dignity and respects their individuality. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a resident was left uncovered, spoken to disrespectfully, or kept waiting in a way that didn't respect their dignity.",
+    "ask": "How do staff get to know each resident as a person?"
+  },
+  "F0281": {
+    "title": "Care that meets professional standards (older tag)",
+    "what": "Services must meet professional standards of quality. This is an older tag number used before late 2017.",
+    "means": "A citation can mean staff didn't follow a doctor's order or a standard nursing practice.",
+    "ask": "How do you make sure doctors' orders are carried out correctly?"
+  },
+  "F0282": {
+    "title": "Following the care plan (older tag)",
+    "what": "Care must be given by qualified staff and follow each resident's written care plan. This is an older tag number used before late 2017.",
+    "means": "A citation can mean something in a resident's care plan, like repositioning or a special diet, wasn't done.",
+    "ask": "How do aides know what's in each resident's care plan?"
+  },
+  "F0312": {
+    "title": "Help with eating and hygiene (older tag)",
+    "what": "Residents who can't do these things on their own must get help with eating, drinking, grooming, and personal and oral hygiene. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a resident wasn't helped with bathing, mouth care or eating as needed.",
+    "ask": "How often will my parent get help with bathing and mouth care?"
+  },
+  "F0947": {
+    "title": "Required nurse aide training",
+    "what": "Nurse aides must get at least 12 hours of in-service training each year, including dementia care and abuse prevention, based on their performance reviews and residents' needs.",
+    "means": "A citation usually means aides' required yearly training wasn't completed or documented.",
+    "ask": "What ongoing training do aides get, especially for dementia care?"
+  },
+  "F0760": {
+    "title": "Avoiding serious medication errors",
+    "what": "Residents must be free from significant medication errors, meaning mistakes that could cause serious problems, like missing a dose of a heart or seizure drug.",
+    "means": "A citation can mean a resident got the wrong medicine or dose, or missed an important dose, with a real risk to their health.",
+    "ask": "What happens if a medication mistake is made, and would we be told?"
+  },
+  "F0684": {
+    "title": "Quality of care",
+    "what": "Each resident must get treatment and care that follows professional standards, their doctor's orders, and their own choices and goals. This rule covers many types of care not covered by more specific rules.",
+    "means": "A citation can mean a change in a resident's condition wasn't noticed or acted on, or ordered care like wound treatment wasn't given.",
+    "ask": "How do nurses notice and respond when a resident seems unwell?"
+  },
+  "F0813": {
+    "title": "Food brought in by family",
+    "what": "The home must have a policy on food brought in by family and visitors, including how it's stored safely.",
+    "means": "A citation can mean food from visitors was stored without labels or dates, or the home had no policy for it.",
+    "ask": "Can we bring in food for my parent, and how would it be stored?"
+  },
+  "F0847": {
+    "title": "Arbitration agreements: the right to say no",
+    "what": "If the home asks residents to sign a binding arbitration agreement (giving up the right to go to court over disputes), it must explain it clearly, cannot require it for admission, and must allow 30 days to cancel.",
+    "means": "A citation usually means the home didn't explain an arbitration agreement properly or made it seem required. It's about paperwork and rights, not direct care.",
+    "ask": "Is there an arbitration agreement in the admission paperwork, and is it optional?"
+  },
+  "F0551": {
+    "title": "Rights of a resident's representative",
+    "what": "A resident's legal representative (such as someone with power of attorney or a guardian) may exercise the resident's rights to the extent allowed by law.",
+    "means": "A citation can mean the home didn't involve a resident's representative appropriately, or let someone act without proper authority.",
+    "ask": "What paperwork do you need so I can help make decisions for my parent?"
+  },
+  "F0552": {
+    "title": "Being informed about health and care",
+    "what": "Residents have the right to be fully informed, in language they understand, about their health, care and treatment options.",
+    "means": "A citation can mean a resident wasn't told about the risks and benefits of a treatment, or about changes in their health.",
+    "ask": "How do you explain changes in health and treatment to residents and families?"
+  },
+  "F0806": {
+    "title": "Food allergies and preferences",
+    "what": "The home must provide food that accounts for residents' allergies, intolerances and preferences, and offer appealing alternatives of similar nutritional value.",
+    "means": "A citation can mean a resident was served a food they're allergic to or dislike, or wasn't offered a substitute.",
+    "ask": "How do you make sure food allergies and dislikes are respected at every meal?"
+  },
+  "F0791": {
+    "title": "Dental services",
+    "what": "The home must help residents get routine and emergency dental care, including making appointments, arranging transportation, and replacing lost or damaged dentures when appropriate.",
+    "means": "A citation can mean a resident with tooth pain or broken dentures didn't get timely help seeing a dentist.",
+    "ask": "How do residents get dental care, and what happens if dentures are lost?"
+  },
+  "F0679": {
+    "title": "Activities that meet residents' interests",
+    "what": "The home must offer an ongoing program of activities that fits each resident's interests and supports their physical, mental and social well-being.",
+    "means": "A citation can mean a resident, especially one who stays in their room, wasn't offered activities they'd enjoy.",
+    "ask": "What activities are offered, and what's available for residents who stay in their rooms?"
+  },
+  "F0841": {
+    "title": "Medical director",
+    "what": "The home must have a doctor serving as medical director, responsible for resident care policies and coordinating medical care.",
+    "means": "A citation can mean the medical director wasn't involved in overseeing care policies or problems. It's a leadership rule.",
+    "ask": "Who is the medical director, and how often are they here?"
+  },
+  "F0694": {
+    "title": "IV care",
+    "what": "Residents who need IV (intravenous) fluids or medicines must receive them safely and correctly, including care of the IV site.",
+    "means": "A citation can mean an IV line wasn't cared for or monitored properly, which can raise the risk of infection.",
+    "ask": "Do you provide IV therapy here, and who manages it?"
+  },
+  "F0757": {
+    "title": "Avoiding unnecessary medications",
+    "what": "Each resident's medications must be free from unnecessary drugs, such as drugs given in too high a dose, for too long, without a clear reason, or without proper monitoring.",
+    "means": "A citation can mean a resident was on a medicine without a clear reason, or wasn't monitored for side effects as needed.",
+    "ask": "How often are my parent's medications reviewed to see if any can be stopped?"
+  },
+  "F0572": {
+    "title": "Notice of rights and rules",
+    "what": "The home must tell residents, verbally and in writing, about their rights and the home's rules and services before or at admission and when things change.",
+    "means": "A citation usually means residents weren't given required information about their rights or the home's rules.",
+    "ask": "Can we see the resident rights and house rules before admission?"
+  },
+  "F0561": {
+    "title": "Choosing daily routines",
+    "what": "Residents have the right to make choices about their daily life, such as when to wake up and go to bed, what activities to do, and which health care to receive.",
+    "means": "A citation can mean a resident's preferences, like bathing schedule or bedtime, weren't honored.",
+    "ask": "Can my parent choose when to wake up, go to bed and bathe?"
+  },
+  "F0559": {
+    "title": "Choosing a roommate",
+    "what": "Residents have the right to share a room with their spouse or a roommate of their choice when both agree, and must get written notice before a room or roommate change.",
+    "means": "A citation can mean a resident was moved or given a new roommate without proper notice.",
+    "ask": "How are roommates chosen, and would we be told before a change?"
+  },
+  "F0919": {
+    "title": "Working call system",
+    "what": "Residents must have a working call system to reach staff from their bedside, toilet and bathing areas.",
+    "means": "A citation can mean a call light didn't work or was missing in a bathroom or bathing area.",
+    "ask": "Is there a call button in every bathroom and shower?"
+  },
+  "F0810": {
+    "title": "Adaptive eating equipment",
+    "what": "The home must provide special eating tools (like built-up utensils or plate guards) and help for residents who need them to eat on their own.",
+    "means": "A citation can mean a resident didn't get the special cup or utensils they needed, making it harder to eat independently.",
+    "ask": "If my parent needs special utensils or help eating, how is that provided?"
+  },
+  "F0685": {
+    "title": "Vision and hearing help",
+    "what": "The home must help residents get vision and hearing care, including making appointments, arranging transportation, and helping with devices like glasses and hearing aids.",
+    "means": "A citation can mean a resident's hearing aids or glasses weren't used, maintained or replaced, or appointments weren't arranged.",
+    "ask": "How do you help residents keep track of glasses and hearing aids?"
+  },
+  "F0730": {
+    "title": "Yearly review of nurse aides",
+    "what": "The home must review each nurse aide's performance at least once every 12 months and provide training based on the results.",
+    "means": "A citation usually means aides' annual performance reviews weren't done. It's a staff management requirement.",
+    "ask": "How do you supervise and support your nurse aides?"
+  },
+  "F0563": {
+    "title": "Receiving visitors",
+    "what": "Residents have the right to receive visitors of their choosing at the time of their choosing, with reasonable safety limits, and to deny visits.",
+    "means": "A citation can mean visits were limited more than the rules allow.",
+    "ask": "What are your visiting hours, and are there any restrictions?"
+  },
+  "F0773": {
+    "title": "Lab results reported to the doctor",
+    "what": "The home must get lab tests only when ordered by a practitioner and promptly tell the practitioner the results, especially results outside normal ranges.",
+    "means": "A citation can mean an abnormal lab result wasn't reported to the doctor in time to adjust treatment.",
+    "ask": "How quickly are lab results shared with the doctor and with us?"
+  },
+  "F0883": {
+    "title": "Flu and pneumonia vaccines",
+    "what": "The home must offer flu and pneumonia vaccines to residents, explain the benefits and risks, respect their right to refuse, and document what was given.",
+    "means": "A citation can mean a resident wasn't offered a vaccine, or the offer and their decision weren't documented.",
+    "ask": "How do you handle flu and pneumonia vaccines for residents?"
+  },
+  "F0676": {
+    "title": "Keeping daily living abilities",
+    "what": "The home must help residents keep their ability to do daily activities like walking, bathing, eating and talking, unless a decline is unavoidable because of their condition.",
+    "means": "A citation can mean a resident lost abilities they could have kept with the right support.",
+    "ask": "How do you help residents stay as independent as possible?"
+  },
+  "F0805": {
+    "title": "Food in the right form",
+    "what": "Food must be prepared in a form that meets each resident's needs, such as chopped, ground or pureed for those with chewing or swallowing problems.",
+    "means": "A citation can mean a resident who needs softer food was served the wrong texture, which can raise the risk of choking.",
+    "ask": "How do you make sure residents with swallowing problems get the right food texture?"
+  },
+  "F0825": {
+    "title": "Rehabilitation services",
+    "what": "The home must provide or arrange specialized rehabilitation services, such as physical, occupational and speech therapy, when a resident needs them.",
+    "means": "A citation can mean a resident didn't receive therapy they needed or that was ordered.",
+    "ask": "Is therapy available on site, and how often would my parent receive it?"
+  },
+  "F0371": {
+    "title": "Safe food handling (older tag)",
+    "what": "Food must be stored, prepared and served in a safe and clean way. This is an older tag number used before late 2017.",
+    "means": "A citation can mean food was stored improperly or the kitchen wasn't kept clean.",
+    "ask": "How do you keep food safe in the kitchen?"
+  },
+  "F0323": {
+    "title": "Accident prevention (older tag)",
+    "what": "The home must keep spaces free of accident hazards and give adequate supervision to prevent avoidable accidents. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a resident fell or was injured without the supervision or safety measures they needed.",
+    "ask": "How do you prevent falls for residents who are at risk?"
+  },
+  "F0493": {
+    "title": "Governing body and administrator (older tag)",
+    "what": "The home must have a governing body legally responsible for its policies and operations, and a licensed administrator. This is an older tag number used before late 2017.",
+    "means": "A citation often reflects leadership not overseeing or fixing problems. It's an administrative rule.",
+    "ask": "Who owns or operates this home?"
+  },
+  "F0279": {
+    "title": "Writing a full care plan (older tag)",
+    "what": "The home must develop a complete care plan for each resident with measurable goals and timeframes. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a resident's care plan left out an important need.",
+    "ask": "Can we review my parent's care plan with the team?"
+  },
+  "F0280": {
+    "title": "Taking part in care planning (older tag)",
+    "what": "Residents have the right to take part in planning and updating their care. Care plans must be reviewed and revised by a team. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a care plan wasn't updated after a change, or the resident or family wasn't included.",
+    "ask": "How will we be included in care plan meetings?"
+  },
+  "F0914": {
+    "title": "Privacy curtains in shared rooms",
+    "what": "Bedrooms must provide full visual privacy for each resident, such as with privacy curtains in shared rooms.",
+    "means": "A citation can mean a privacy curtain was missing or didn't fully close around a bed.",
+    "ask": "In shared rooms, how is each resident's privacy protected?"
+  },
+  "F0441": {
+    "title": "Infection control (older tag)",
+    "what": "The home must have a program to investigate, control and prevent the spread of infections. This is an older tag number used before late 2017.",
+    "means": "A citation can mean staff didn't follow handwashing or cleaning practices.",
+    "ask": "How do you prevent infections from spreading?"
+  },
+  "F0865": {
+    "title": "Quality improvement plan (QAPI)",
+    "what": "The home must have a written plan for QAPI (quality assurance and performance improvement), its system for finding and fixing care problems. This is an administrative requirement.",
+    "means": "A citation usually means the home's quality improvement plan was missing or not carried out. It's about the home's systems, not a single resident's care.",
+    "ask": "What's an example of something you improved recently?"
+  },
+  "F0836": {
+    "title": "Following laws and licensing",
+    "what": "The home must be licensed by the state and follow all federal, state and local laws and professional standards.",
+    "means": "A citation can mean the home broke a state or local law or code. The full report explains which one.",
+    "ask": "Is the home's state license current, and can we see it?"
+  },
+  "F0790": {
+    "title": "Routine and emergency dental care",
+    "what": "The home must help residents get routine and 24-hour emergency dental care, and tell them about any charges.",
+    "means": "A citation can mean a resident with a dental problem didn't get timely help.",
+    "ask": "What happens if my parent has a dental emergency?"
+  },
+  "F0745": {
+    "title": "Social services",
+    "what": "The home must provide social services that help each resident with emotional, social and practical needs, such as adjusting to the move, family concerns and discharge planning.",
+    "means": "A citation can mean a resident's social or emotional needs, like grief or adjusting to the home, weren't addressed.",
+    "ask": "Who is the social worker, and how will they help my parent settle in?"
+  },
+  "F0887": {
+    "title": "COVID-19 vaccine education and offering",
+    "what": "The home must educate residents and staff about COVID-19 vaccines, offer the vaccine to those eligible, and document each person's vaccination status.",
+    "means": "A citation usually means vaccines weren't offered or vaccination status wasn't documented properly.",
+    "ask": "How do you offer and track vaccines for residents?"
+  },
+  "F0926": {
+    "title": "Smoking policies",
+    "what": "The home must have and follow smoking policies, including safe smoking areas and supervision for residents who need it.",
+    "means": "A citation can mean a resident who needed supervision while smoking didn't get it, or smoking materials weren't stored safely.",
+    "ask": "What is your smoking policy, and how is it supervised?"
+  },
+  "F0741": {
+    "title": "Staff skilled in behavioral health",
+    "what": "The home must have enough staff with the skills to care for residents' behavioral health needs, including dementia and mental health conditions.",
+    "means": "A citation can mean staff didn't know how to respond calmly to a resident's distress or behaviors.",
+    "ask": "What training do staff have in caring for residents with dementia or mental health needs?"
+  },
+  "F0710": {
+    "title": "Under a doctor's care",
+    "what": "Each resident must be admitted on a doctor's order and stay under the care of a doctor.",
+    "means": "A citation can mean a resident lacked proper doctor oversight.",
+    "ask": "Can my parent keep their own doctor, or who will be their doctor here?"
+  },
+  "F0642": {
+    "title": "Qualified staff doing assessments",
+    "what": "Resident assessments must be done or coordinated by a registered nurse with input from other professionals, and signed to confirm they're accurate.",
+    "means": "A citation usually means an assessment wasn't properly signed or coordinated. It's mostly a documentation issue.",
+    "ask": "Who completes the assessments of new residents?"
+  },
+  "F0372": {
+    "title": "Garbage disposal (older tag)",
+    "what": "The home must dispose of garbage and trash properly. This is an older tag number used before late 2017.",
+    "means": "A citation can mean trash wasn't contained or the disposal area wasn't kept clean.",
+    "ask": "How are trash areas kept clean?"
+  },
+  "F0369": {
+    "title": "Adaptive eating equipment (older tag)",
+    "what": "The home must provide special eating utensils and equipment for residents who need them. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a resident didn't get the special utensils they needed to eat on their own.",
+    "ask": "How are special utensils provided for residents who need them?"
+  },
+  "F0882": {
+    "title": "Infection preventionist",
+    "what": "The home must designate a qualified staff member, trained in infection prevention, to run its infection control program at least part-time.",
+    "means": "A citation usually means the role wasn't filled by someone with the required training or time.",
+    "ask": "Who is in charge of infection prevention here?"
+  },
+  "F0659": {
+    "title": "Care by qualified staff, following the plan",
+    "what": "Care must be given by qualified staff and follow each resident's written care plan.",
+    "means": "A citation can mean care in the plan wasn't done, or was done by someone not qualified for that task.",
+    "ask": "How do aides and nurses know what's in each resident's care plan?"
+  },
+  "F0800": {
+    "title": "Nourishing, balanced diet",
+    "what": "Each resident must get a nourishing, tasty, well-balanced diet that meets their daily nutrition and special diet needs.",
+    "means": "A citation can mean the home's food service wasn't meeting residents' nutrition needs overall.",
+    "ask": "How do you make sure meals are both healthy and appealing?"
+  },
+  "F0943": {
+    "title": "Abuse and dementia training",
+    "what": "Staff must be trained on what abuse, neglect and exploitation are, how to report them, and on dementia care.",
+    "means": "A citation usually means required training wasn't given or documented.",
+    "ask": "What training do new staff get before working with residents?"
+  },
+  "F0911": {
+    "title": "Room occupancy limits",
+    "what": "Resident bedrooms may hold no more than 4 residents. Rooms in buildings newly built or approved after November 28, 2016 may hold no more than 2.",
+    "means": "A citation can mean a room held more residents than allowed. It's a building rule.",
+    "ask": "How many residents share a room here?"
+  },
+  "F0568": {
+    "title": "Accounting for residents' money",
+    "what": "If the home holds residents' money, it must keep a complete and separate record of each resident's funds and make it available to them.",
+    "means": "A citation can mean records of a resident's personal funds weren't accurate or available.",
+    "ask": "How would we see a record of my parent's account?"
+  },
+  "F0699": {
+    "title": "Trauma-informed and culturally aware care",
+    "what": "The home must provide care that takes into account past trauma (such as war, abuse or loss) and respects each resident's culture, to avoid triggers and support well-being.",
+    "means": "A citation can mean a resident's trauma history or cultural needs weren't identified or considered in their care.",
+    "ask": "How do you learn about a resident's history and background to shape their care?"
+  },
+  "F0727": {
+    "title": "Registered nurse coverage and director of nursing",
+    "what": "The home must have a registered nurse (RN) on duty at least 8 straight hours a day, 7 days a week, and a full-time RN as director of nursing.",
+    "means": "A citation can mean there were days without the required RN coverage.",
+    "ask": "Is there a registered nurse here every day, and at night?"
+  },
+  "F0802": {
+    "title": "Enough dietary staff",
+    "what": "The home must have enough food and nutrition staff to safely and effectively prepare and serve meals.",
+    "means": "A citation can mean meals were late or service was disorganized because of too few kitchen staff.",
+    "ask": "Do meals usually come out on time?"
+  },
+  "F0575": {
+    "title": "Posting advocacy contacts",
+    "what": "The home must post contact information for state agencies and advocacy groups, such as the ombudsman, and a notice that residents can file complaints with the state.",
+    "means": "A citation usually means required contact information wasn't posted where residents could see it.",
+    "ask": "Who is the local long-term care ombudsman, and where is their contact information posted?"
+  },
+  "F0627": {
+    "title": "Appropriate transfers and discharges",
+    "what": "A transfer or discharge must be for a permitted reason, meet the resident's needs and preferences, and be planned so the resident is prepared and safe.",
+    "means": "A citation can mean a resident was discharged without a valid reason or without a safe plan.",
+    "ask": "If my parent's needs change, how do you decide whether they can stay?"
+  },
+  "F0949": {
+    "title": "Behavioral health training",
+    "what": "Staff must receive behavioral health training that fits the needs identified in the home's facility assessment.",
+    "means": "A citation usually means required behavioral health training wasn't provided.",
+    "ask": "What training do staff receive on handling behavioral and mental health needs?"
+  },
+  "F0603": {
+    "title": "Freedom from involuntary seclusion",
+    "what": "Residents must not be separated from others or confined to their room against their will. This is called involuntary seclusion.",
+    "means": "A citation can mean a resident was kept apart from others or confined to their room without their consent.",
+    "ask": "How do you handle residents who become upset, without isolating them?"
+  },
+  "F0915": {
+    "title": "Window in each room",
+    "what": "Each resident room must have at least one window to the outside.",
+    "means": "A citation means a resident room lacked a required outside window. It's a building rule.",
+    "ask": "Does every room have a window?"
+  },
+  "F0729": {
+    "title": "Checking nurse aide registry",
+    "what": "Before hiring a nurse aide, the home must check the state registry to confirm they've completed training, and require retraining if they haven't worked as an aide for 24 months in a row.",
+    "means": "A citation usually means the home didn't confirm an aide's training or registry status before hiring.",
+    "ask": "How do you screen nurse aides before hiring?"
+  },
+  "F0881": {
+    "title": "Antibiotic stewardship",
+    "what": "The home must have a program to make sure antibiotics are used only when needed and correctly, to reduce side effects and drug-resistant infections.",
+    "means": "A citation can mean antibiotics were started without checking whether the infection criteria were met.",
+    "ask": "How do you decide when residents need antibiotics?"
+  },
+  "F0712": {
+    "title": "Doctor visit schedule",
+    "what": "A doctor must see each resident at least every 30 days for the first 90 days, then at least every 60 days. Some visits can alternate with a nurse practitioner or physician assistant.",
+    "means": "A citation can mean required doctor visits were missed or late.",
+    "ask": "How often will a doctor or nurse practitioner see my parent?"
+  },
+  "F0940": {
+    "title": "Staff training program",
+    "what": "The home must have an effective training program for all new and existing staff, contractors and volunteers, based on their roles and the home's facility assessment.",
+    "means": "A citation usually means the training program was missing parts or not carried out.",
+    "ask": "What does training look like for new staff?"
+  },
+  "F0555": {
+    "title": "Choosing a doctor",
+    "what": "Residents have the right to choose their own attending doctor, as long as that doctor is licensed and meets the home's requirements.",
+    "means": "A citation can mean a resident wasn't allowed to choose their doctor or wasn't told how.",
+    "ask": "Can my parent keep their current doctor?"
+  },
+  "F0675": {
+    "title": "Quality of life",
+    "what": "The home must provide care that supports each resident's quality of life and respects their preferences, choices, values and beliefs.",
+    "means": "A citation can mean residents' quality of life suffered, such as being left without meaningful engagement or comfort.",
+    "ask": "What does a typical day look like for residents here?"
+  },
+  "F0839": {
+    "title": "Properly licensed staff",
+    "what": "The home must employ staff who are licensed, certified or registered as required by state law.",
+    "means": "A citation can mean a staff member's license or certification was expired or not verified.",
+    "ask": "How do you verify staff licenses and certifications?"
+  },
+  "F0691": {
+    "title": "Ostomy care",
+    "what": "Residents with a colostomy, urostomy or ileostomy (a surgical opening for waste) must get proper care for it, following professional standards and their preferences.",
+    "means": "A citation can mean ostomy care wasn't done correctly, which can lead to skin problems, leaks or discomfort.",
+    "ask": "Are nurses and aides trained in ostomy care?"
+  },
+  "F0742": {
+    "title": "Care for mental health needs",
+    "what": "Residents with a mental health condition, trouble adjusting, or a history of trauma or PTSD must get the treatment and services they need.",
+    "means": "A citation can mean a resident's mental health or trauma-related needs weren't addressed in their care.",
+    "ask": "How do you support residents with mental health conditions?"
+  },
+  "F0744": {
+    "title": "Dementia care",
+    "what": "Residents with dementia must get the treatment and services they need to reach or maintain their best possible physical, mental and emotional well-being.",
+    "means": "A citation can mean a resident with dementia didn't get care tailored to their needs, such as approaches to calm distress.",
+    "ask": "How do you care for residents with dementia, and is there a memory care area?"
+  },
+  "F0743": {
+    "title": "Preventing withdrawal and distress",
+    "what": "The home must help prevent residents from becoming withdrawn, angry or depressed over time, unless the change can't be avoided because of their condition.",
+    "means": "A citation can mean a resident became more isolated or distressed without the home responding.",
+    "ask": "How would you notice if my parent became withdrawn or unhappy?"
+  },
+  "F0646": {
+    "title": "Reporting changes for PASARR residents",
+    "what": "When a resident with a serious mental illness or intellectual disability has a significant change in condition, the home must notify the state's mental health or disability authority.",
+    "means": "A citation usually means the required notification to the state wasn't sent. It is mostly a reporting step.",
+    "ask": "If my parent's condition changes, who outside the home might be notified?"
+  },
+  "F0942": {
+    "title": "Training on resident rights",
+    "what": "Staff must be trained on residents' rights and the home's responsibilities toward residents.",
+    "means": "A citation usually means required resident rights training wasn't given or documented.",
+    "ask": "How do staff learn about resident rights?"
+  },
+  "F0622": {
+    "title": "Valid reasons for transfer or discharge",
+    "what": "A home can only transfer or discharge a resident for specific reasons allowed by law (such as needs the home can't meet, or nonpayment) and must document the reason and share required information with the next provider.",
+    "means": "A citation can mean a resident was moved or discharged without an allowed reason or proper documentation.",
+    "ask": "What are the reasons a resident might be asked to leave?"
+  },
+  "F0660": {
+    "title": "Discharge planning",
+    "what": "The home must plan each resident's discharge around their goals and needs, involve them and their family, and help set up services after they leave.",
+    "means": "A citation can mean a resident's discharge wasn't well planned, such as home services not being arranged.",
+    "ask": "If my parent is here for rehab, when do you start planning for going home?"
+  },
+  "F0885": {
+    "title": "Reporting COVID-19 information to families",
+    "what": "The home was required to inform residents, representatives and families about COVID-19 cases and its actions in response. This is a communication requirement.",
+    "means": "A citation usually means families weren't kept informed about cases in the home.",
+    "ask": "How do you let families know about illness outbreaks?"
+  },
+  "F0888": {
+    "title": "Staff COVID-19 vaccination",
+    "what": "This rule required staff to be vaccinated for COVID-19, with allowed exemptions. It was a temporary requirement that has since been withdrawn.",
+    "means": "A citation meant the home wasn't meeting the staff vaccination rule while it was in effect.",
+    "ask": "What steps do you take to protect residents during respiratory illness season?"
+  },
+  "F0696": {
+    "title": "Prosthesis care",
+    "what": "Residents with a prosthesis (such as an artificial limb, dentures or an artificial eye) must get proper care and help using it.",
+    "means": "A citation can mean a resident's prosthesis or dentures weren't cleaned, fitted or used as needed.",
+    "ask": "Who helps residents with dentures or artificial limbs?"
+  },
+  "F0826": {
+    "title": "Qualified therapy staff",
+    "what": "Specialized rehabilitation services, like physical or speech therapy, must be ordered by a doctor and provided by qualified staff.",
+    "means": "A citation can mean therapy was given by someone without the right qualifications or without a proper order.",
+    "ask": "Who provides therapy here, and are they licensed therapists?"
+  },
+  "F0774": {
+    "title": "Transportation for lab services",
+    "what": "If a resident needs lab services outside the home, the home must help arrange transportation.",
+    "means": "A citation can mean a resident missed an outside lab appointment because transportation wasn't arranged.",
+    "ask": "How do you arrange transportation for outside appointments?"
+  },
+  "F0906": {
+    "title": "Emergency electrical power",
+    "what": "The home must have an emergency power source for lighting at entrances and exits, fire detection and alarm systems, and other essential systems.",
+    "means": "A citation can mean backup power wasn't adequate or wasn't tested as required.",
+    "ask": "What happens if the power goes out?"
+  },
+  "F0848": {
+    "title": "Fair arbitration terms",
+    "what": "If the home uses arbitration agreements, the agreement must provide for a neutral arbitrator and a convenient location agreed on by both sides. This is about contract terms.",
+    "means": "A citation usually means the arbitration agreement's terms didn't meet federal rules. It doesn't involve direct care.",
+    "ask": "Can we review any arbitration agreement before signing?"
+  },
+  "F0920": {
+    "title": "Dining and activity rooms",
+    "what": "The home must have at least one room for dining and activities that's large enough, well-lit, ventilated and furnished.",
+    "means": "A citation can mean the dining or activity area was too small, poorly lit or not adequately furnished.",
+    "ask": "Can we see where meals and activities take place?"
+  },
+  "F0945": {
+    "title": "Infection control training",
+    "what": "As part of its infection control program, the home must train all staff on its infection prevention standards, policies and procedures.",
+    "means": "A citation usually means required infection control training wasn't given or documented.",
+    "ask": "How do you train staff on infection prevention?"
+  },
+  "F0560": {
+    "title": "Refusing some room transfers",
+    "what": "Residents have the right to refuse certain transfers to another room within the home, such as a move made only for Medicare billing purposes.",
+    "means": "A citation can mean a resident was moved to another room against their wishes when they had a right to refuse.",
+    "ask": "Under what circumstances might you ask my parent to change rooms?"
+  },
+  "F0606": {
+    "title": "Not hiring people with abuse findings",
+    "what": "The home must not employ anyone found guilty of abuse, neglect, exploitation or theft, or with a finding entered into a state registry.",
+    "means": "A citation can mean the home didn't check registries before hiring, or employed someone it shouldn't have.",
+    "ask": "What background checks do you do on new staff?"
+  },
+  "F0946": {
+    "title": "Compliance and ethics training",
+    "what": "The home must provide training on its compliance and ethics program to staff. This is an administrative requirement.",
+    "means": "A citation usually means this training wasn't provided. It's not related to direct care.",
+    "ask": "How can staff report concerns confidentially?"
+  },
+  "F0944": {
+    "title": "Quality improvement training",
+    "what": "All staff must be trained on the home's quality improvement program (QAPI). This is an administrative requirement.",
+    "means": "A citation usually means this training wasn't done or documented.",
+    "ask": "How are staff involved in improving care?"
+  },
+  "F0608": {
+    "title": "Reporting suspected crimes",
+    "what": "Staff must report any reasonable suspicion of a crime against a resident to the state and law enforcement within required timeframes, and the home must post a notice of employee rights and protect staff from retaliation for reporting.",
+    "means": "A citation can mean a suspected crime against a resident wasn't reported to authorities on time.",
+    "ask": "How do staff report concerns, and are they protected when they do?"
+  },
+  "F0844": {
+    "title": "Disclosing ownership",
+    "what": "The home must disclose who owns it and tell the state about changes in ownership or key leaders. This is a reporting requirement.",
+    "means": "A citation usually means ownership or leadership changes weren't reported properly. It's not about direct care.",
+    "ask": "Has ownership or management changed recently?"
+  },
+  "F0728": {
+    "title": "Nurse aide training and certification",
+    "what": "A nurse aide can't work longer than 4 months unless they have completed a state-approved training program and are competent. Aides in their first 4 months must be enrolled in training.",
+    "means": "A citation can mean an aide worked past 4 months without completing required training or certification.",
+    "ask": "Are all of your nurse aides certified?"
+  },
+  "F0850": {
+    "title": "Full-time social worker",
+    "what": "Homes with more than 120 beds must employ a qualified social worker full-time.",
+    "means": "A citation means a larger home didn't have a qualified full-time social worker.",
+    "ask": "Do you have a full-time social worker?"
+  },
+  "F0909": {
+    "title": "Bed safety checks",
+    "what": "The home must regularly inspect bed frames, mattresses and bed rails to check for safety risks, like gaps where a resident could get trapped.",
+    "means": "A citation can mean beds or rails weren't checked for gaps or proper fit.",
+    "ask": "How often are beds and mattresses inspected for safety?"
+  },
+  "F0574": {
+    "title": "Notices residents can understand",
+    "what": "Residents have the right to receive required notices and information in a format and language they understand.",
+    "means": "A citation can mean information wasn't provided in a resident's language or in an accessible format.",
+    "ask": "Can information be provided in my parent's preferred language or a larger print?"
+  },
+  "F0772": {
+    "title": "Arrangement with an outside lab",
+    "what": "If the home doesn't have its own lab, it must have an agreement with an approved lab. This is an administrative requirement.",
+    "means": "A citation usually means the required lab agreement wasn't in place.",
+    "ask": "Which lab do you use for bloodwork?"
+  },
+  "F0639": {
+    "title": "Keeping 15 months of assessments",
+    "what": "The home must keep the last 15 months of each resident's assessments in their active record. This is a recordkeeping rule.",
+    "means": "A citation usually means past assessments weren't kept or available as required.",
+    "ask": "How long do you keep residents' care records?"
+  },
+  "F0849": {
+    "title": "Hospice services",
+    "what": "If a resident wants hospice care, the home must arrange it through a written agreement with a hospice provider, or help the resident move to a home that offers it.",
+    "means": "A citation can mean hospice and the home didn't coordinate care well, such as not sharing a combined care plan.",
+    "ask": "Do you work with hospice providers, and how do you coordinate end-of-life care?"
+  },
+  "F0569": {
+    "title": "Medicaid balance notices and returning funds",
+    "what": "The home must notify residents on Medicaid when their account balance nears the limit that could affect eligibility, and must return funds promptly after discharge or death.",
+    "means": "A citation can mean a resident or family wasn't warned about a balance affecting Medicaid, or funds were not returned on time.",
+    "ask": "If my parent leaves, how quickly are any funds you hold returned?"
+  },
+  "F0917": {
+    "title": "Room furnishings and bedding",
+    "what": "Each resident must have a room with a window, adequate bedding, furniture that meets their needs, and closet space, at or above ground level.",
+    "means": "A citation can mean a resident lacked proper furniture, bedding or storage.",
+    "ask": "What furniture and storage space comes with the room?"
+  },
+  "F0895": {
+    "title": "Compliance and ethics program",
+    "what": "The home's operator must have a compliance and ethics program to prevent and detect violations of law. This is an administrative requirement.",
+    "means": "A citation usually means the program wasn't in place or carried out. It's not about direct care.",
+    "ask": "Is there a way for families to raise concerns anonymously?"
+  },
+  "F0570": {
+    "title": "Protecting residents' funds",
+    "what": "The home must have a surety bond or similar protection to secure residents' money held by the home.",
+    "means": "A citation usually means residents' funds weren't properly insured. It's a financial safeguard.",
+    "ask": "If the home holds residents' money, how is it protected?"
+  },
+  "F0807": {
+    "title": "Drinks and hydration",
+    "what": "Residents must be offered drinks, including water, that meet their needs and preferences and are enough to keep them hydrated.",
+    "means": "A citation can mean residents didn't have water or drinks within reach, or weren't offered fluids often enough.",
+    "ask": "How do you make sure residents drink enough, especially those who can't ask?"
+  },
+  "F0941": {
+    "title": "Communication training",
+    "what": "Direct care staff must receive training on effective communication with residents and families.",
+    "means": "A citation usually means this required training wasn't given.",
+    "ask": "How do staff communicate with residents who have hearing or memory problems?"
+  },
+  "F0571": {
+    "title": "Limits on charges to resident funds",
+    "what": "The home can't charge residents' personal funds for items or services already paid for by Medicare or Medicaid.",
+    "means": "A citation can mean a resident was charged for something that should have been covered.",
+    "ask": "What items or services might be billed separately?"
+  },
+  "F0912": {
+    "title": "Room size",
+    "what": "Rooms must have at least 80 square feet per resident in shared rooms and 100 square feet in single rooms, unless a waiver is granted.",
+    "means": "A citation means rooms were smaller than required. It's a building rule.",
+    "ask": "How big are the rooms?"
+  },
+  "F0907": {
+    "title": "Space and equipment",
+    "what": "The home must have enough space and equipment in dining, health services, activities and program areas to meet residents' needs.",
+    "means": "A citation can mean areas were too crowded or lacked equipment needed for care or activities.",
+    "ask": "Is there enough space for wheelchairs and walkers in common areas?"
+  },
+  "F0586": {
+    "title": "Contacting government officials",
+    "what": "The home must not stop or discourage residents from contacting federal, state or local officials, including inspectors and ombudsmen.",
+    "means": "A citation can mean a resident was discouraged from contacting an official about a concern.",
+    "ask": "How can residents contact the ombudsman or state inspectors?"
+  },
+  "F0624": {
+    "title": "Preparing for transfer or discharge",
+    "what": "The home must prepare and orient residents for a safe and orderly transfer or discharge.",
+    "means": "A citation can mean a resident was moved without enough preparation or explanation.",
+    "ask": "How would you prepare my parent if they needed to move?"
+  },
+  "F0776": {
+    "title": "X-ray services",
+    "what": "The home must provide or arrange timely, quality X-ray and other imaging services.",
+    "means": "A citation can mean an X-ray was delayed, such as after a fall.",
+    "ask": "If my parent falls, how quickly can an X-ray be done?"
+  },
+  "F0620": {
+    "title": "Fair admission policies",
+    "what": "The home can't require residents to give up Medicare or Medicaid or require a third-party guarantee of payment as a condition of admission, and must tell residents what care it doesn't provide.",
+    "means": "A citation can mean admission paperwork included terms that aren't allowed, like requiring a family member to guarantee payment.",
+    "ask": "Does the admission agreement ask a family member to guarantee payment?"
+  },
+  "F0777": {
+    "title": "X-ray results reported to the doctor",
+    "what": "The home must get imaging only when ordered and promptly tell the ordering practitioner the results.",
+    "means": "A citation can mean imaging results weren't shared with the doctor in time.",
+    "ask": "How are test results shared with the doctor and family?"
+  },
+  "F0840": {
+    "title": "Outside professional services",
+    "what": "If the home doesn't employ someone qualified to provide a required service, it must arrange it through an outside provider with a written agreement.",
+    "means": "A citation can mean a required service wasn't arranged properly through an outside provider.",
+    "ask": "Which services come from outside providers?"
+  },
+  "F0918": {
+    "title": "Bathroom access",
+    "what": "Each resident room must have its own bathroom or be located near one, with at least a toilet and sink.",
+    "means": "A citation means a room lacked required bathroom access. It's a building rule.",
+    "ask": "Does each room have its own bathroom?"
+  },
+  "F0564": {
+    "title": "Visitation rights information",
+    "what": "The home must tell residents about their visitation rights and make sure all visitors have equal visiting privileges consistent with the resident's wishes.",
+    "means": "A citation can mean visitation rights weren't explained, or some visitors were treated differently.",
+    "ask": "Are there any limits on who can visit?"
+  },
+  "F0923": {
+    "title": "Fresh air and ventilation",
+    "what": "Rooms must have adequate outside ventilation by windows, mechanical systems or both.",
+    "means": "A citation can mean an area had poor air flow or a ventilation system wasn't working.",
+    "ask": "How is air circulated in rooms and bathrooms?"
+  },
+  "F0811": {
+    "title": "Paid feeding assistants",
+    "what": "If the home uses paid feeding assistants, it must check that each resident is appropriate for that help, follow their care plan, and supervise and train the assistants.",
+    "means": "A citation can mean a feeding assistant helped a resident with swallowing problems who needed a nurse or trained aide instead.",
+    "ask": "Who helps residents eat, and what training do they have?"
+  },
+  "F0922": {
+    "title": "Emergency water supply",
+    "what": "The home must have procedures to ensure water is available in essential areas if the normal water supply fails.",
+    "means": "A citation usually means the home didn't have an adequate backup water plan.",
+    "ask": "What's your plan if the water supply is interrupted?"
+  },
+  "F0910": {
+    "title": "Rooms that meet residents' needs",
+    "what": "Resident rooms must be designed and equipped for nursing care, comfort and privacy.",
+    "means": "A citation can mean a room wasn't set up to meet a resident's care or comfort needs.",
+    "ask": "Can rooms be adjusted for a wheelchair or other equipment?"
+  },
+  "F0621": {
+    "title": "Equal treatment regardless of payment",
+    "what": "The home must treat all residents equally in transfers, discharges and services, regardless of whether they pay privately or through Medicare or Medicaid.",
+    "means": "A citation can mean a resident was treated differently because of how their care was paid for.",
+    "ask": "If my parent moves from Medicare to Medicaid, will their room or care change?"
+  },
+  "F0778": {
+    "title": "Transportation for imaging",
+    "what": "If a resident needs X-rays or imaging outside the home, the home must help arrange transportation.",
+    "means": "A citation can mean a resident missed an imaging appointment because transportation wasn't arranged.",
+    "ask": "How do you arrange rides to outside appointments?"
+  },
+  "F0562": {
+    "title": "Access for visitors and officials",
+    "what": "The home must give immediate access to residents for their family, their doctor, ombudsmen, government officials and other approved visitors, with the resident's consent.",
+    "means": "A citation can mean an approved visitor or official wasn't allowed to see a resident when they should have been.",
+    "ask": "Can family visit at any time?"
+  },
+  "F0713": {
+    "title": "24-hour doctor availability",
+    "what": "The home must have a doctor available to provide care in emergencies 24 hours a day.",
+    "means": "A citation can mean staff couldn't reach a doctor when a resident needed emergency attention.",
+    "ask": "Who do nurses call for medical help at night?"
+  },
+  "F0579": {
+    "title": "Medicare and Medicaid information",
+    "what": "The home must give residents information about how to apply for and use Medicare and Medicaid benefits.",
+    "means": "A citation usually means residents weren't given this information.",
+    "ask": "Can someone help us understand Medicaid eligibility?"
+  },
+  "F0566": {
+    "title": "Voluntary work only",
+    "what": "Residents can't be required to work for the home. They may choose to do work if it's voluntary or paid and included in their care plan.",
+    "means": "A citation can mean a resident was asked to do tasks for the home without it being their choice and documented.",
+    "ask": "Can residents help with tasks around the home if they want to?"
+  },
+  "F0843": {
+    "title": "Hospital transfer agreement",
+    "what": "The home must have a written agreement with at least one hospital so residents can be transferred quickly when needed. This is an administrative requirement.",
+    "means": "A citation usually means the required hospital agreement wasn't in place.",
+    "ask": "Which hospital do residents usually go to?"
+  },
+  "F0775": {
+    "title": "Lab records",
+    "what": "The home must file signed and dated lab reports in each resident's record. This is a recordkeeping rule.",
+    "means": "A citation usually means lab results were missing from records.",
+    "ask": "How can we see lab results for my parent?"
+  },
+  "F0916": {
+    "title": "Rooms at or above ground level",
+    "what": "Each resident room must be at or above ground level.",
+    "means": "A citation means a resident room was below ground level. It's a building rule.",
+    "ask": "Are any resident rooms below ground level?"
+  },
+  "F0771": {
+    "title": "On-site lab standards",
+    "what": "If the home runs its own lab, blood bank or transfusion services, they must meet federal laboratory requirements.",
+    "means": "A citation usually means on-site lab testing didn't meet certification standards.",
+    "ask": "Do you do any lab testing here, like blood sugar checks?"
+  },
+  "F0948": {
+    "title": "Training for paid feeding assistants",
+    "what": "Paid feeding assistants must complete a state-approved training course before helping residents eat.",
+    "means": "A citation means a feeding assistant hadn't completed the required training.",
+    "ask": "What training do people who help with meals have?"
+  },
+  "F0913": {
+    "title": "Rooms open to a hallway",
+    "what": "Each resident bedroom must open directly onto an exit corridor.",
+    "means": "A citation means a room didn't have direct access to an exit hallway. It's a building rule.",
+    "ask": "How do residents get out of their room in an emergency?"
+  },
+  "F0779": {
+    "title": "X-ray records",
+    "what": "The home must file signed and dated reports of X-rays and other tests in each resident's record. This is a recordkeeping rule.",
+    "means": "A citation usually means imaging reports were missing from records.",
+    "ask": "How are test results recorded and shared?"
+  },
+  "F0714": {
+    "title": "Delegating tasks to other practitioners",
+    "what": "A doctor may delegate tasks to a physician assistant, nurse practitioner or clinical nurse specialist only as allowed by state law and federal rules.",
+    "means": "A citation can mean a task was delegated in a way not allowed by the rules.",
+    "ask": "Will my parent be seen by a nurse practitioner as well as a doctor?"
+  },
+  "F0715": {
+    "title": "Delegating diet and therapy orders",
+    "what": "A doctor may delegate writing diet orders to a qualified dietitian, or therapy orders to a qualified therapist, if state law allows.",
+    "means": "A citation can mean diet or therapy orders were written by someone not permitted to write them.",
+    "ask": "Who writes diet and therapy orders?"
+  },
+  "F0540": {
+    "title": "Meeting the definition of a nursing home",
+    "what": "The facility must meet the legal definitions of a skilled nursing facility or nursing facility. This is a basic administrative requirement.",
+    "means": "A citation is rare and relates to the facility's basic status rather than a specific care event.",
+    "ask": "Is this home certified for both Medicare and Medicaid?"
+  },
+  "F0731": {
+    "title": "Nurse staffing waivers",
+    "what": "If the home can't meet licensed nurse staffing requirements, it must request a waiver. This is an administrative requirement.",
+    "means": "A citation usually means the home didn't meet nurse staffing rules and didn't request a waiver.",
+    "ask": "Do you ever have trouble covering nursing shifts?"
+  },
+  "F0846": {
+    "title": "Facility closure plans",
+    "what": "The home must have policies so that if it closes, the administrator notifies officials and residents and helps residents move safely.",
+    "means": "A citation means the closure policies weren't in place. It's an administrative rule.",
+    "ask": "What would happen to residents if the home closed?"
+  },
+  "F0242": {
+    "title": "Choices about daily life (older tag)",
+    "what": "Residents have the right to choose activities, schedules and health care consistent with their interests and plan of care. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a resident's choices about routines, like bathing or sleep times, weren't honored.",
+    "ask": "Can my parent set their own daily schedule?"
+  },
+  "F0314": {
+    "title": "Pressure sore care (older tag)",
+    "what": "The home must provide care to prevent pressure sores and help existing ones heal. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a resident developed or had a worsening pressure sore without the right care.",
+    "ask": "How do you prevent bedsores?"
+  },
+  "F0156": {
+    "title": "Notice of rights and rules (older tag)",
+    "what": "The home must tell residents about their rights, rules, services and charges. This is an older tag number used before late 2017.",
+    "means": "A citation usually means required information wasn't provided.",
+    "ask": "Can we review resident rights and charges before admission?"
+  },
+  "F0159": {
+    "title": "Managing residents' money (older tag)",
+    "what": "If the home holds residents' money, it must manage and account for it properly. This is an older tag number used before late 2017.",
+    "means": "A citation can mean residents' funds weren't handled or recorded properly.",
+    "ask": "How do you manage residents' spending money?"
+  },
+  "F0287": {
+    "title": "Sending assessment data (older tag)",
+    "what": "The home must enter and send each resident's assessment data to the state on time. This is an older tag number used before late 2017 and is mainly a reporting rule.",
+    "means": "A citation usually means assessment data was sent late. It's a paperwork issue.",
+    "ask": "How often are residents reassessed?"
+  },
+  "F0309": {
+    "title": "Quality of care (older tag)",
+    "what": "Each resident must get the care and services they need to reach their highest possible well-being. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a resident didn't get needed care or a change in condition wasn't acted on.",
+    "ask": "How do nurses respond when a resident's condition changes?"
+  },
+  "F0465": {
+    "title": "Safe, clean building (older tag)",
+    "what": "The home must keep its environment safe, working, clean and comfortable. This is an older tag number used before late 2017.",
+    "means": "A citation can mean parts of the building were dirty or in need of repair.",
+    "ask": "How quickly are repairs made?"
+  },
+  "F0514": {
+    "title": "Accurate clinical records (older tag)",
+    "what": "The home must keep accurate, complete and organized clinical records for each resident. This is an older tag number used before late 2017.",
+    "means": "A citation can mean care records were incomplete or inaccurate.",
+    "ask": "How do staff record the care they give?"
+  },
+  "F0276": {
+    "title": "Quarterly assessments (older tag)",
+    "what": "Each resident's assessment must be updated at least every 3 months. This is an older tag number used before late 2017.",
+    "means": "A citation usually means a scheduled reassessment was late.",
+    "ask": "How often is my parent's care reviewed?"
+  },
+  "F0278": {
+    "title": "Accurate assessments (older tag)",
+    "what": "Each resident must receive an accurate assessment by a qualified health professional. This is an older tag number used before late 2017.",
+    "means": "A citation can mean an assessment missed or misstated something important about a resident.",
+    "ask": "Who assesses new residents?"
+  },
+  "F0315": {
+    "title": "Catheter and bladder care (older tag)",
+    "what": "A catheter must not be used unless medically necessary, and residents with incontinence must get care to prevent infections and restore bladder function when possible. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a catheter was used without a clear reason, or bladder care wasn't provided as needed.",
+    "ask": "How do you help residents keep bladder control?"
+  },
+  "F0332": {
+    "title": "Medication error rate (older tag)",
+    "what": "During inspection, the rate of observed medication errors must be under 5 percent. This is an older tag number used before late 2017.",
+    "means": "A citation means inspectors saw several medication mistakes while watching medicines being given.",
+    "ask": "How do nurses double-check medications?"
+  },
+  "F0333": {
+    "title": "Serious medication errors (older tag)",
+    "what": "Residents must be free from significant medication errors. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a resident got a wrong medicine or dose, or missed an important dose.",
+    "ask": "What happens if a medication mistake is made?"
+  },
+  "F0425": {
+    "title": "Pharmacy services (older tag)",
+    "what": "The home must provide routine and emergency drugs through a licensed pharmacist. This is an older tag number used before late 2017.",
+    "means": "A citation can mean medicines weren't available when needed or weren't handled properly.",
+    "ask": "How quickly do new medications arrive?"
+  },
+  "F0431": {
+    "title": "Drug labeling and records (older tag)",
+    "what": "The home must keep drug records and properly label and store medications. This is an older tag number used before late 2017.",
+    "means": "A citation can mean medicines were unlabeled, expired or stored improperly.",
+    "ask": "How are medications stored and tracked?"
+  },
+  "F0167": {
+    "title": "Access to inspection results (older tag)",
+    "what": "Residents must be able to easily view the home's most recent inspection results. This is an older tag number used before late 2017.",
+    "means": "A citation means the inspection report wasn't easy to find.",
+    "ask": "Where can I read your latest inspection report?"
+  },
+  "F0411": {
+    "title": "Dental care (older tag)",
+    "what": "The home must help residents get routine and 24-hour emergency dental care. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a resident with a dental problem didn't get timely help.",
+    "ask": "How do residents get dental care?"
+  },
+  "F0166": {
+    "title": "Resolving complaints (older tag)",
+    "what": "The home must make prompt efforts to resolve residents' complaints. This is an older tag number used before late 2017.",
+    "means": "A citation can mean a complaint wasn't followed up on.",
+    "ask": "Who handles complaints, and how will we hear back?"
+  }
+}

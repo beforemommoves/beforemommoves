@@ -1,0 +1,21 @@
+# Sources for facts shown on the site
+
+Each file records where its facts came from and when they were checked (`checked`). Re-verify against the listed official sources; don't update from memory.
+
+| File | Used on | Re-check |
+|---|---|---|
+| `medicare.json` | `/paying-for-care/` calculator and rules | Every January (CMS publishes new Part A amounts each fall: search "Medicare Parts A & B premiums and deductibles <year>" on cms.gov) |
+| `medicaid.json` | `/paying-for-care/` state table, "Help in <state>" box on state pages | Yearly, or when a link breaks |
+| `ombudsman.json` | `/ombudsman/<st>/`, the line at the bottom of each home page, state pages | Twice a year. `note` is for maintainers (how it was verified, conflicting sources); only `publicNote` appears on the site |
+
+Data files themselves (CMS Provider Data Catalog, Change of Ownership, Chain Performance Measures, Census Gazetteer) are downloaded fresh on every build by `fetch_data.py`.
+
+## Rules quoted in copy (federal nursing home requirements, 42 CFR Part 483)
+
+- Moving guide, admission agreement: no third-party guarantee of payment as a condition of admission, and no waiver of Medicare/Medicaid rights: 42 CFR 483.15(a)(2)–(3).
+- Moving guide, care plan timing: baseline care plan within 48 hours, 483.21(a); comprehensive assessment within 14 days, 483.20(b)(2)(i); right to take part in care planning, 483.10(c).
+- Tour checklist: daily posting of nurse staffing, 483.35(g); most recent inspection results available to read, 483.10(g)(11).
+- Ombudsman program description: Older Americans Act, Title VII; 45 CFR Part 1324.
+- Medicaid look-back on transfers: Social Security Act §1917(c) (60 months).
+
+Citation tag explanations (`content/tag_explanations.json`) were written from Medicare's tag descriptions and 42 CFR Part 483 / CMS State Operations Manual Appendix PP. Tags that predate the 2017 renumbering are marked "(older tag)".

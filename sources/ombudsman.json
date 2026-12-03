@@ -1,0 +1,508 @@
+{
+ "checked": "2026-12-03",
+ "nationalSource": null,
+ "states": {
+  "AK": {
+   "program": "Office of the Long Term Care Ombudsman",
+   "agency": "Alaska Department of Revenue, administered by the Alaska Mental Health Trust Authority",
+   "phone": "800-730-6393",
+   "url": "https://www.akoltco.org/",
+   "email": "akoltco@alaska.gov",
+   "source": "https://www.akoltco.org/",
+   "note": "Anchorage local line: 907-334-4480."
+  },
+  "AL": {
+   "program": "Office of the State Long-Term Care Ombudsman Program",
+   "agency": "Alabama Department of Senior Services (ADSS)",
+   "phone": "800-243-5463",
+   "url": "https://alabamaageline.gov/ombudsman/",
+   "email": null,
+   "source": "https://alabamaageline.gov/ombudsman/",
+   "note": "800-243-5463 (1-800-AGE-LINE) is the ADSS department-wide line shown on the ombudsman page. Direct State Ombudsman office line: 334-242-5753.",
+   "publicNote": "This is the Alabama Department of Senior Services line (1-800-AGE-LINE); ask for the long-term care ombudsman."
+  },
+  "AR": {
+   "program": "Arkansas Long-Term Care Ombudsman Program",
+   "agency": "Arkansas Department of Human Services, Division of Aging, Adult, and Behavioral Health Services",
+   "phone": null,
+   "url": "https://arombudsman.dhs.arkansas.gov/",
+   "email": null,
+   "source": "https://arombudsman.dhs.arkansas.gov/",
+   "note": "The official program site lists no statewide phone number; use its county lookup to find your regional ombudsman. Third-party and older sources give conflicting numbers, so none is listed.",
+   "publicNote": "Arkansas has no single statewide number. Use the program’s website to find the ombudsman for your county."
+  },
+  "AZ": {
+   "program": "Long-Term Care Ombudsman Program",
+   "agency": "Arizona Department of Economic Security (DES), Division of Aging and Adult Services",
+   "phone": "602-542-6454",
+   "url": "https://des.az.gov/LTCOP",
+   "email": "ltcop@azdes.gov",
+   "source": "https://www.seago.org/long-term-care-ombudsman ; https://www.azoca.gov/faqs/elderly/",
+   "note": "State office line, not toll-free. Local ombudsmen work through regional Area Agencies on Aging, which the state recommends contacting first. des.az.gov blocked automated fetching, so phone/email were verified on a regional agency page and Arizona Ombudsman-Citizens Aide page rather than the DES page itself."
+  },
+  "CA": {
+   "program": "Long-Term Care Ombudsman Program",
+   "agency": "California Department of Aging",
+   "phone": "800-231-4024",
+   "url": "https://www.aging.ca.gov/Programs/LTCOP/",
+   "email": null,
+   "source": "https://www.aging.ca.gov/Programs/LTCOP/",
+   "note": "800-231-4024 is the statewide CRISISline, answered 24/7. Find your local ombudsman office by county on the CDA site.",
+   "publicNote": "This is California’s 24-hour CRISISline. You can also find your county’s ombudsman office on the program’s website."
+  },
+  "CO": {
+   "program": "Colorado State Long-Term Care Ombudsman Program",
+   "agency": "Colorado Department of Human Services (CDHS)",
+   "phone": "303-862-3524",
+   "url": "https://www.coombudsman.org/",
+   "email": "cdhs_ltcombudsman@state.co.us",
+   "source": "https://www.coombudsman.org/",
+   "note": "No toll-free number listed."
+  },
+  "CT": {
+   "program": "Connecticut Long Term Care Ombudsman Program",
+   "agency": null,
+   "phone": "866-388-1888",
+   "url": "https://portal.ct.gov/ltcop",
+   "email": "ltcop@ct.gov",
+   "source": "https://portal.ct.gov/ltcop/content/contact-us/contact",
+   "note": "Office number 860-424-5200 is also listed."
+  },
+  "DC": {
+   "program": "Office of the D.C. Long-Term Care Ombudsman",
+   "agency": "AARP Legal Counsel for the Elderly (under the DC Department of Aging and Community Living)",
+   "phone": "202-434-2190",
+   "url": "https://www.aarp.org/legal-counsel-for-elderly/what-we-do/info-2017/dc-long-term-care-ombudsman.html",
+   "email": "DCOmbuds@aarp.org",
+   "source": "https://www.aarp.org/legal-counsel-for-elderly/what-we-do/info-2017/dc-long-term-care-ombudsman.html",
+   "note": "Page says calls and emails are answered within 24 hours or the next business day. No dc.gov program page was found."
+  },
+  "DE": {
+   "program": "Delaware Long-Term Care Ombudsman Program",
+   "agency": "Delaware Health and Social Services, Office of the Secretary",
+   "phone": "855-773-1002",
+   "url": "https://dhss.delaware.gov/office-of-the-secretary/long-term-care-ombudsman-program/",
+   "email": "DHSS_OSEC_Ombudsman@delaware.gov",
+   "source": "https://dhss.delaware.gov/office-of-the-secretary/long-term-care-ombudsman-program/",
+   "note": "Hotline accepts anonymous complaints. Older Delaware reports list 800-223-9074; the current DHSS page lists 855-773-1002."
+  },
+  "FL": {
+   "program": "Long-Term Care Ombudsman Program",
+   "agency": "Florida Department of Elder Affairs",
+   "phone": "888-831-0404",
+   "url": "https://elderaffairs.org/programs-and-services/long-term-care-ombudsman-program/",
+   "email": null,
+   "source": "https://elderaffairs.org/programs-and-services/long-term-care-ombudsman-program/",
+   "note": null
+  },
+  "GA": {
+   "program": "Georgia Long-Term Care Ombudsman Program",
+   "agency": "Georgia Department of Human Services, Division of Aging Services",
+   "phone": "866-552-4464",
+   "url": "https://www.georgiaombudsman.org/",
+   "email": null,
+   "source": "https://www.georgiaombudsman.org/ ; https://aging.georgia.gov/node/86",
+   "note": "Select option 5 for the ombudsman. Local ombudsmen can also be looked up by county on georgiaombudsman.org.",
+   "publicNote": "When you call, choose option 5 for the ombudsman."
+  },
+  "GU": {
+   "program": "Long-Term Care Ombudsman (Title VII Ombudsman), Division of Senior Citizens",
+   "agency": "Guam Department of Public Health and Social Services (DPHSS), Division of Senior Citizens",
+   "phone": "671-735-7415",
+   "url": "https://dphss.guam.gov/dphss-divisions/division-senior-citizens-dsc",
+   "email": "dsc.ombudsman@dphss.guam.gov",
+   "source": "https://dphss.guam.gov/useful-dphss-info/contacts-directory",
+   "note": "Local Guam number shared with the Division of Senior Citizens; alternate 671-735-7421. No dedicated program page with contact details."
+  },
+  "HI": {
+   "program": "Hawaii Long-Term Care Ombudsman Program",
+   "agency": "Executive Office on Aging, Hawaii State Department of Health",
+   "phone": "888-229-2231",
+   "url": "https://www.hi-ltc-ombudsman.org/",
+   "email": "info@hi-ltc-ombudsman.org",
+   "source": "https://www.hi-ltc-ombudsman.org/",
+   "note": "Oahu: 808-586-7268. The DOH page lists only the Oahu number.",
+   "publicNote": "On Oahu, call 808-586-7268."
+  },
+  "IA": {
+   "program": "Office of the State Long-Term Care Ombudsman (OSLTCO)",
+   "agency": "Iowa Department of Health and Human Services",
+   "phone": "866-236-1430",
+   "url": "https://hhs.iowa.gov/family-community/aging-services/ltcombudsman",
+   "email": null,
+   "source": "https://hhs.iowa.gov/family-community/aging-services/ltcombudsman",
+   "note": "Online complaint form on the page. Not the same as the separate Iowa Office of Ombudsman."
+  },
+  "ID": {
+   "program": "Long-Term Care Ombudsman Program",
+   "agency": "Idaho Commission on Aging (ICOA)",
+   "phone": "877-471-2777",
+   "url": "https://aging.idaho.gov/ombudsman-program/",
+   "email": "ICOA@aging.idaho.gov",
+   "source": "https://aging.idaho.gov/ombudsman-program/",
+   "note": "Commission on Aging line (local 208-334-3833); email is the general ICOA address. Local ombudsmen work through Area Agencies on Aging.",
+   "publicNote": "This is the Idaho Commission on Aging line; ask for the long-term care ombudsman."
+  },
+  "IL": {
+   "program": "Long-Term Care Ombudsman Program",
+   "agency": "Illinois Department on Aging",
+   "phone": "800-252-8966",
+   "url": "https://ilaging.illinois.gov/programs/ltcombudsman.html",
+   "email": "Aging.SLTCOProgram@illinois.gov",
+   "source": "https://ilaging.illinois.gov/programs/ltcombudsman.html",
+   "note": "This is the Department on Aging Senior HelpLine, which the ombudsman page directs callers to; regional ombudsman programs are listed on the department's Regional Ombudsman Public Contact List.",
+   "publicNote": "This is the Department on Aging’s Senior HelpLine; ask for the long-term care ombudsman."
+  },
+  "IN": {
+   "program": "Indiana Long-Term Care Ombudsman Program",
+   "agency": "Indiana Family and Social Services Administration (FSSA)",
+   "phone": "800-622-4484",
+   "url": "https://www.in.gov/ombudsman/long-term-care-ombudsman/overview/",
+   "email": "LongTermCareOmbudsman@ombudsman.IN.gov",
+   "source": "https://www.in.gov/ombudsman/long-term-care-ombudsman/contact-information",
+   "note": "Local: 317-232-7134. Regional ombudsmen numbers are on the contact page."
+  },
+  "KS": {
+   "program": "Kansas Office of the Long-Term Care Ombudsman",
+   "agency": "Office of the State Long-Term Care Ombudsman (Kansas)",
+   "phone": "877-662-8362",
+   "url": "https://www.ombudsman.ks.gov/",
+   "email": null,
+   "source": "https://www.ombudsman.ks.gov/",
+   "note": "Use 'Find an Ombudsman' on the site to reach your regional ombudsman."
+  },
+  "KY": {
+   "program": "Kentucky Long-Term Care Ombudsman Program",
+   "agency": "Nursing Home Ombudsman Agency of the Bluegrass (houses the Office of the State LTC Ombudsman), under the Cabinet for Health and Family Services, Department for Aging and Independent Living",
+   "phone": "800-372-2991",
+   "url": "https://www.ombuddy.org/",
+   "email": null,
+   "source": "https://www.ombuddy.org/",
+   "note": "Local: 859-277-9215. Families may be referred to their district ombudsman. The state CHFS page could not be fetched to cross-check."
+  },
+  "LA": {
+   "program": "Louisiana Ombudsman Program",
+   "agency": "Governor's Office of Elderly Affairs (GOEA)",
+   "phone": "866-632-0922",
+   "url": "https://goea.louisiana.gov/services/louisiana-ombudsman-program",
+   "email": null,
+   "source": "https://goea.louisiana.gov/services/louisiana-ombudsman-program",
+   "note": "State Office line (local 225-342-9723). Some regional 800 numbers work only inside Louisiana; out-of-state callers should call the State Office.",
+   "publicNote": "Some regional numbers work only inside Louisiana; if you’re calling from out of state, use this number."
+  },
+  "MA": {
+   "program": "Massachusetts Long-Term Care Ombudsman Program",
+   "agency": "Commonwealth of Massachusetts, Executive Office of Health and Human Services",
+   "phone": "617-222-7495",
+   "url": "https://www.mass.gov/orgs/massachusetts-long-term-care-ombudsman-program",
+   "email": null,
+   "source": "https://www.mass.gov/orgs/massachusetts-long-term-care-ombudsman-program",
+   "note": "No toll-free number listed. Find your local program by town at https://www.mass.gov/info-details/find-an-ombudsman-representative-for-a-nursing-or-rest-home"
+  },
+  "MD": {
+   "program": "Maryland Long-Term Care Ombudsman Program",
+   "agency": "Maryland Department of Aging",
+   "phone": "800-243-3425",
+   "url": "https://aging.maryland.gov/Pages/state-long-term-care-ombudsman.aspx",
+   "email": null,
+   "source": "https://aging.maryland.gov/Pages/state-long-term-care-ombudsman.aspx",
+   "note": "Department of Aging line (main 410-767-1100). Complaints are handled by 19 local ombudsman programs; county numbers are on the page.",
+   "publicNote": "This is the Maryland Department of Aging line. Local ombudsman offices are listed by county on the program’s website."
+  },
+  "ME": {
+   "program": "Maine Long-Term Care Ombudsman Program",
+   "agency": "Independent non-profit agency",
+   "phone": "800-499-0229",
+   "url": "https://www.maineombudsman.org/",
+   "email": null,
+   "source": "https://www.maineombudsman.org/",
+   "note": "Local: 207-621-1079."
+  },
+  "MI": {
+   "program": "Michigan Long Term Care Ombudsman Program (MLTCOP)",
+   "agency": "Michigan Elder Justice Initiative (non-profit)",
+   "phone": "866-485-9393",
+   "url": "https://mltcop.org/",
+   "email": "MLTCOP@meji.org",
+   "source": "https://mltcop.org/contact/",
+   "note": "Toll-free number connects you to your local ombudsman. Office: 517-827-8040.",
+   "publicNote": "Calls are routed to your local ombudsman."
+  },
+  "MN": {
+   "program": "Office of Ombudsman for Long-Term Care",
+   "agency": "Minnesota Office of Ombudsman for Long-Term Care (independent state agency)",
+   "phone": "800-657-3591",
+   "url": "https://mn.gov/ooltc/",
+   "email": null,
+   "source": "https://mn.gov/ooltc/",
+   "note": null
+  },
+  "MO": {
+   "program": "Missouri Long-Term Care Ombudsman Program",
+   "agency": "Missouri Department of Health and Senior Services",
+   "phone": "800-309-3282",
+   "url": "https://health.mo.gov/seniors/ombudsman/",
+   "email": "LTCOmbudsman@health.mo.gov",
+   "source": "https://health.mo.gov/seniors/ombudsman/",
+   "note": null
+  },
+  "MS": {
+   "program": "Mississippi Long-Term Care Ombudsman Program",
+   "agency": "Mississippi Department of Human Services, Division of Aging and Adult Services",
+   "phone": "888-844-0041",
+   "url": "https://www.mdhs.ms.gov/aging/ombudsman/",
+   "email": null,
+   "source": "https://www.mdhs.ms.gov/aging/ombudsman/",
+   "note": "Statewide Ombudsman Help Line; the page also has a county lookup for your local ombudsman."
+  },
+  "MT": {
+   "program": "Long-Term Care Ombudsman Program",
+   "agency": "Montana DPHHS, Senior and Long Term Care Division, Office on Aging",
+   "phone": "800-332-2272",
+   "url": "https://dphhs.mt.gov/sltc/aging/longtermcareombudsman/",
+   "email": null,
+   "source": "https://dphhs.mt.gov/sltc/aging/longtermcareombudsman/",
+   "note": "800-332-2272 reaches the State Ombudsman; for your local ombudsman call 800-551-3191. Business hours only.",
+   "publicNote": "This number reaches the State Ombudsman. For your local ombudsman, call 800-551-3191. Business hours only."
+  },
+  "NC": {
+   "program": "Long-Term Care Ombudsman Program",
+   "agency": "NC Department of Health and Human Services, Division of Aging",
+   "phone": "919-855-3400",
+   "url": "https://www.ncdhhs.gov/providers/health-care/long-term-care-ombudsman-program",
+   "email": null,
+   "source": "https://www.ncdhhs.gov/ombudsman-listed-county/open",
+   "note": "No statewide toll-free ombudsman line; this is the state office number from the NCDHHS county roster (dated Jan 31, 2025). Local help comes from regional ombudsmen at Area Agencies on Aging, listed by county."
+  },
+  "ND": {
+   "program": "Long-Term Care Ombudsman Program",
+   "agency": "North Dakota Department of Health and Human Services",
+   "phone": "855-462-5465",
+   "url": "https://www.hhs.nd.gov/human-services/adults-and-aging/long-term-care-ombudsman-program",
+   "email": "dhsagingombud@nd.gov",
+   "source": "https://www.hhs.nd.gov/human-services/adults-and-aging/long-term-care-ombudsman-program",
+   "note": "Choose option 3. Local: 701-328-4617.",
+   "publicNote": "When you call, choose option 3."
+  },
+  "NE": {
+   "program": "Long-Term Care Ombudsman Program",
+   "agency": "Nebraska Department of Health and Human Services",
+   "phone": "800-942-7830",
+   "url": "https://dhhs.ne.gov/Pages/Aging-Ombudsman.aspx",
+   "email": "DHHS.LTCOmbudsman@nebraska.gov",
+   "source": "https://dhhs.ne.gov/Pages/Aging-Ombudsman.aspx",
+   "note": "Local ombudsman contacts are in the service-area map PDF linked from the page."
+  },
+  "NH": {
+   "program": "Office of the Long-Term Care Ombudsman",
+   "agency": "New Hampshire Department of Health and Human Services",
+   "phone": "800-442-5640",
+   "url": "https://www.dhhs.nh.gov/about-dhhs/long-term-care-ombudsman",
+   "email": "OLTCO@dhhs.nh.gov",
+   "source": "https://www.dhhs.nh.gov/about-dhhs/long-term-care-ombudsman",
+   "note": "Main line: 603-271-4375 (toll-free listed as alternate). Some third-party listings show other numbers; these match the current DHHS page."
+  },
+  "NJ": {
+   "program": "New Jersey Long-Term Care Ombudsman",
+   "agency": "Office of the State Long-Term Care Ombudsman (State of New Jersey)",
+   "phone": "877-582-6995",
+   "url": "https://www.nj.gov/ltco/",
+   "email": "ombudsman@ltco.nj.gov",
+   "source": "https://www.nj.gov/ltco/",
+   "note": "For complaints about care in a licensed facility you can also call the NJ Department of Health hotline at 800-792-9770. In an emergency, call 911.",
+   "publicNote": "For complaints about care in a licensed facility, you can also call the New Jersey Department of Health at 800-792-9770."
+  },
+  "NM": {
+   "program": "Long-Term Care Ombudsman Program",
+   "agency": "New Mexico Aging and Long-Term Services Department",
+   "phone": "866-451-2901",
+   "url": "https://www.aging.nm.gov/ombudsman/",
+   "email": null,
+   "source": "https://www.aging.nm.gov/ombudsman/program-and-services/",
+   "note": "Labeled toll-free statewide. A 2025 ALTSD news item cited the ADRC line 800-432-2080 instead; the program page lists 866-451-2901."
+  },
+  "NV": {
+   "program": "Nevada State Long Term Care Ombudsman Program",
+   "agency": "Nevada Aging and Disability Services Division",
+   "phone": "888-282-1155",
+   "url": "https://adsd.nv.gov/programs/seniors/ltcombudsman/ltcombudsprog",
+   "email": null,
+   "source": "https://adsd.nv.gov/programs/seniors/ltcombudsman/ltcombudsprog",
+   "note": "An older ADSD poster lists 888-729-0571; the current page lists 888-282-1155. Elder abuse is handled by ADSD Elder Protective Services, not the ombudsman."
+  },
+  "NY": {
+   "program": "New York State Long Term Care Ombudsman Program",
+   "agency": "Office of the State Long Term Care Ombudsman (housed in the NYS Office for the Aging)",
+   "phone": "855-582-6769",
+   "url": "https://ltcombudsman.ny.gov/",
+   "email": null,
+   "source": "https://ltcombudsman.ny.gov/",
+   "note": "Calls route to your local ombudsman.",
+   "publicNote": "Calls are routed to your local ombudsman."
+  },
+  "OH": {
+   "program": "Office of the State Long-Term Care Ombudsman",
+   "agency": "Ohio Department of Aging",
+   "phone": "800-282-1206",
+   "url": "https://aging.ohio.gov/care-and-living/ombudsman/ombudsman",
+   "email": "OhioOmbudsman@age.ohio.gov",
+   "source": "https://dam.assets.ohio.gov/image/upload/v1742216742/aging.ohio.gov/Ombudsman/Ombudsman_Brochure_-_State.pdf",
+   "note": "Phone and email verified on the official state brochure; the program web page itself did not show them. The statewide number connects you with one of 12 regional ombudsman offices.",
+   "publicNote": "Calls are routed to one of Ohio’s 12 regional ombudsman offices."
+  },
+  "OK": {
+   "program": "Long-Term Care Ombudsman Program",
+   "agency": "Oklahoma Office of the Attorney General",
+   "phone": "800-211-2116",
+   "url": "https://oklahoma.gov/oag/about/divisions/ltco.html",
+   "email": "ombudsman.intake.line@ltco.ok.gov",
+   "source": "https://oklahoma.gov/oag/about/divisions/ltco.html",
+   "note": "Program moved from Oklahoma DHS to the Attorney General's Office on Nov 1, 2024; older DHS pages are outdated."
+  },
+  "OR": {
+   "program": "Oregon Long-Term Care Ombudsman Program",
+   "agency": "Office of the Long-Term Care Ombudsman (independent Oregon state agency)",
+   "phone": "800-522-2602",
+   "url": "https://www.oltco.org/",
+   "email": "ltco.info@rights.oregon.gov",
+   "source": "https://sos.oregon.gov/blue-book/government/pages/long-term-care.aspx",
+   "note": "Verified on the Oregon Secretary of State's Blue Book listing; the program's own site could not be read automatically. Local: 503-378-6533."
+  },
+  "PA": {
+   "program": "Pennsylvania Long-Term Care Ombudsman Program",
+   "agency": "Pennsylvania Department of Aging",
+   "phone": "717-783-8975",
+   "url": "https://www.pa.gov/services/aging/request-assistance-from-a-long-term-care-ombudsman",
+   "email": "LTC-Ombudsman@pa.gov",
+   "source": "https://www.pa.gov/services/aging/request-assistance-from-a-long-term-care-ombudsman",
+   "note": "No statewide toll-free number; this is the state office line, which connects you with your local ombudsman at the county Area Agency on Aging.",
+   "publicNote": "This state office line connects you with the ombudsman at your county’s Area Agency on Aging."
+  },
+  "PR": {
+   "program": "Programa Estatal del Procurador de Cuidado de Larga Duración (Ombudsman CLD)",
+   "agency": "Oficina del Procurador de las Personas de Edad Avanzada (OPPEA)",
+   "phone": "787-721-6121",
+   "url": "https://www.oppea.pr.gov/procuradorias/procuraduria-auxiliar-de-proteccion-y-defensa",
+   "email": "ombudsmancld@oppea.pr.gov",
+   "source": "https://www.oppea.pr.gov/procuradorias/procuraduria-auxiliar-de-proteccion-y-defensa",
+   "note": "San Juan line, not toll-free; Ponce: 787-841-1180. Site is in Spanish. An older section of OPPEA's services page lists different regional numbers.",
+   "publicNote": "The program’s website is in Spanish. Ponce office: 787-841-1180."
+  },
+  "RI": {
+   "program": "Office of the RI State Long Term Care Ombudsman",
+   "agency": "Alliance for Better Long Term Care (non-profit)",
+   "phone": "401-785-3340",
+   "url": "https://alliancebltc.org/ombudsman-program/overview/",
+   "email": null,
+   "source": "https://alliancebltc.org/ombudsman-program/contact/",
+   "note": "In-state number; a toll-free number may exist but could not be verified on an official page."
+  },
+  "SC": {
+   "program": "Long Term Care Ombudsman Program",
+   "agency": "South Carolina Department on Aging",
+   "phone": "800-868-9095",
+   "url": "https://www.aging.sc.gov/programs-initiatives/long-term-care-ombudsman-program",
+   "email": null,
+   "source": "https://www.aging.sc.gov/programs-initiatives/long-term-care-ombudsman-program",
+   "note": "Local: 803-734-9900."
+  },
+  "SD": {
+   "program": "South Dakota Long-Term Care Ombudsman Program",
+   "agency": "South Dakota Department of Human Services, Division of Long Term Services and Supports",
+   "phone": "833-663-9673",
+   "url": "https://dhs.sd.gov/en/ltss/ombudsman-program",
+   "email": "LTCO@state.sd.us",
+   "source": "https://dhs.sd.gov/en/ltss/ombudsman-program",
+   "note": "This is the Dakota at Home intake line, which routes ombudsman calls.",
+   "publicNote": "This is the Dakota at Home line, which connects ombudsman calls."
+  },
+  "TN": {
+   "program": "Tennessee Office of the State Long-Term Care Ombudsman",
+   "agency": "Tennessee Department of Disability and Aging",
+   "phone": "877-236-0013",
+   "url": "https://www.tn.gov/disability-and-aging/disability-aging-programs/long-term-care-ombudsman.html",
+   "email": null,
+   "source": "https://www.tn.gov/disability-and-aging/disability-aging-programs/long-term-care-ombudsman.html",
+   "note": "Calls route to your District Ombudsman. State office: 615-253-5412.",
+   "publicNote": "Calls are routed to your district ombudsman."
+  },
+  "TX": {
+   "program": "Office of the State Long-Term Care Ombudsman",
+   "agency": "Texas Health and Human Services (independent office)",
+   "phone": "800-252-2412",
+   "url": "https://ltco.texas.gov/",
+   "email": "ltc.ombudsman@hhs.texas.gov",
+   "source": "https://ltco.texas.gov/residents",
+   "note": "Facility licensing complaints go to HHS Complaint and Incident Intake, 800-458-9858.",
+   "publicNote": "Complaints about a facility’s license go to Texas HHS Complaint and Incident Intake, 800-458-9858."
+  },
+  "UT": {
+   "program": "Long Term Care Ombudsman Program",
+   "agency": "Utah Department of Health and Human Services, Division of Aging and Adult Services",
+   "phone": "801-538-3910",
+   "url": "https://daas.utah.gov/long-term-care-ombudsman/",
+   "email": null,
+   "source": "https://daas.utah.gov/long-term-care-ombudsman/",
+   "note": "No statewide toll-free ombudsman line; this is the Division of Aging and Adult Services office. Local ombudsmen are by county (see https://daas.utah.gov/ombudsman)."
+  },
+  "VA": {
+   "program": "Office of the State Long-Term Care Ombudsman",
+   "agency": "Virginia Department for Aging and Rehabilitative Services (DARS)",
+   "phone": "800-552-5019",
+   "url": "https://dars.virginia.gov/about/divisions/state-ombudsman/",
+   "email": "ombudsman@dars.virginia.gov",
+   "source": "https://dars.virginia.gov/about/divisions/state-ombudsman/",
+   "note": "State office: 804-565-1600. Some third-party directories list 800-552-3402; the current DARS page lists 800-552-5019."
+  },
+  "VT": {
+   "program": "Vermont Long-Term Care Ombudsman Project",
+   "agency": "Vermont Legal Aid",
+   "phone": "800-889-2047",
+   "url": "https://vtlegalaid.org/legal-projects/long-term-care-ombudsman",
+   "email": null,
+   "source": "https://vtlegalaid.org/legal-projects/long-term-care-ombudsman",
+   "note": "Press extension 3 for the ombudsman project.",
+   "publicNote": "When you call, press extension 3 for the ombudsman."
+  },
+  "WA": {
+   "program": "Washington State Long-Term Care Ombudsman Program",
+   "agency": "Multi-Service Center (non-profit)",
+   "phone": "800-562-6028",
+   "url": "https://www.waombudsman.org/",
+   "email": "ltcop@mschelps.org",
+   "source": "https://www.waombudsman.org/",
+   "note": "Use 'Find my Ombuds' on the site to reach your regional ombudsman."
+  },
+  "WI": {
+   "program": "Ombudsman Program",
+   "agency": "Wisconsin Board on Aging and Long Term Care",
+   "phone": "800-815-0015",
+   "url": "https://boaltc.wi.gov/Pages/Ombudsman.aspx",
+   "email": "BOALTC@wisconsin.gov",
+   "source": "https://boaltc.wi.gov/Pages/Ombudsman.aspx",
+   "note": "Have the county or facility name ready when calling (zip code if in Milwaukee County).",
+   "publicNote": "Have the county or the nursing home’s name ready when you call."
+  },
+  "WV": {
+   "program": "West Virginia Long-Term Care Ombudsman Program",
+   "agency": "Legal Aid of West Virginia (under contract with the WV Bureau of Senior Services)",
+   "phone": null,
+   "url": "https://legalaidwv.org/our-programs/long-term-care",
+   "email": null,
+   "source": "https://legalaidwv.org/our-programs/long-term-care",
+   "note": "No single statewide line. Regional ombudsmen: 800-834-0598 plus office extension (Charleston 2139, Beckley 3017, Elkins 2420, Huntington 2520, Martinsburg 2812, Parkersburg 2913, Wheeling 3225).",
+   "publicNote": "West Virginia’s regional ombudsmen share one toll-free number, 800-834-0598, with an extension for each office: Charleston 2139, Beckley 3017, Elkins 2420, Huntington 2520, Martinsburg 2812, Parkersburg 2913, Wheeling 3225."
+  },
+  "WY": {
+   "program": "Wyoming Long-Term Care Ombudsman Program",
+   "agency": "Wyoming Department of Health (regional ombudsmen employed by Wyoming Senior Citizens, Inc.)",
+   "phone": "800-856-4398",
+   "url": "https://health.wyo.gov/admin/long-term-care-ombudsman-program/",
+   "email": null,
+   "source": "https://health.wyo.gov/wp-content/uploads/2025/04/Ombudsman-Program-Brochure-2025-4.pdf",
+   "note": "The brochure's general number is also the northwest/central region's line. Other regions: 877-634-1006 (Sheridan, Johnson, Campbell, Natrona, Converse) and 877-634-1005 (Laramie, Goshen, Niobrara, Platte, Albany, Carbon, Sweetwater, Weston, Crook).",
+   "publicNote": "Other regions: 877-634-1006 (Sheridan, Johnson, Campbell, Natrona and Converse counties) and 877-634-1005 (Laramie, Goshen, Niobrara, Platte, Albany, Carbon, Sweetwater, Weston and Crook counties)."
+  }
+ },
+ "_about": "phone/url/email verified against each state's official page (source). 'note' is for maintainers; 'publicNote' is shown on the site."
+}

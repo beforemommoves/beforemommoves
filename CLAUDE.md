@@ -45,6 +45,8 @@ Wes reviewed five directions and chose the purple "sentence" design, refined. Sc
 ```
 site/index.html        The whole app (HTML, CSS and JS in one file). Prototype from claude.ai.
 site/data/index.json   All homes, compact: [ccn,name,city,state,zip,overall,lat,lon,flags,citations,harm,fines,beds] + asOf + national medians
+sources/               Verified facts with source URLs and check dates: ombudsman.json (every state's ombudsman contact), medicare.json (SNF coverage amounts; re-check each January), medicaid.json (each state's Medicaid program). README.md says how to re-verify.
+content/tag_explanations.json  Everyday-words explanation of each citation tag (title, what, means, ask). New tags fall back to Medicare's wording until added.
 make_icons.py          Draws the logo's icons into site/ (favicon.svg/.ico, apple-touch-icon.png, icon-192/512.png, site.webmanifest). Run by hand after a logo change; outputs are committed.
 app_install.js         The /app ("Get the app") page's script: device detection + install steps. build_pages.py copies it to site/assets/app.js.
 check_install_detect.mjs  `node check_install_detect.mjs` tests that detection against real user-agent strings (must say "All correct."). Re-check Apple's Add to Home Screen steps when iOS changes.
@@ -84,7 +86,11 @@ The prototype is a single page that opens homes at `#h-<CCN>` and compare at `#c
 - Generate these pages in the workflow (add a `build_pages.py`, standard library only) after `build_data.py`. Keep the safety check.
 - **Canonical domain:** beforemommoves.com. Redirect beforedadmoves.com → `https://beforemommoves.com/?for=dad` (path-preserving where sensible) with a Cloudflare redirect rule, so there's no duplicate content. GitHub Pages serves only one custom domain per repo anyway.
 
-## Priority 2: features Wes approved in principle (build in this order)
+## Priority 2: features Wes approved in principle (built Dec 3, 2026 except alerts)
+
+Built: `/paying-for-care/` (Medicare calculator + Medicaid by state), a printable tour checklist on every home page (button prints a one-page checklist; print CSS in build_pages.py), "Who owns this home" on every home page (CMS Ownership + Change of Ownership files), `/chains/` (one page per Medicare chain, CMS Chain Performance Measures), `/ombudsman/` (one page per state), `/citations/` (one page per tag), `/moving-guide/`, and a "Help in <state>" box on state pages. Not built: email alerts (#7) and the email signup on the checklist, which need an email provider (Wes).
+
+Original list:
 
 1. **"What will Medicare pay?" calculator.** 2026 figures (verify each January): Part A covers skilled nursing facility care in full for days 1 to 20 of a benefit period, $217.00/day coinsurance for days 21 to 100, nothing after day 100; requires skilled need (and usually a qualifying 3-day inpatient stay); long-term custodial care isn't covered. Link Medicare.gov. Pair with plain explainers on Medicaid by state.
 2. **Printable tour checklist** per home: the home's name, ratings and its tailored questions with space for notes; print stylesheet, and optionally a PDF. Good place to offer email signup.

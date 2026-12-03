@@ -1,0 +1,23 @@
+{
+  "checked": "2026-12-03",
+  "year": 2026,
+  "snfCoinsurance": 217.0,
+  "partADeductible": 1736.0,
+  "rules": {
+    "days1to20": "In Original Medicare, days 1-20 of a covered SNF stay cost $0 per day (after the Part A deductible for the benefit period, which is not charged again if already paid for the hospital stay in the same benefit period). Days 21-100 cost $217 per day in 2026.",
+    "threeDay": "You generally need a medically necessary inpatient hospital stay of at least 3 days in a row (not counting the day of discharge) before entering the SNF. Time spent under observation status or in the emergency room before admission does not count toward the 3 days, even overnight. Exceptions: Medicare Advantage plans may waive the 3-day rule, and doctors in an Accountable Care Organization approved for a SNF 3-Day Rule Waiver may waive it.",
+    "skilled": "Your doctor must decide that you need daily skilled care given by, or under the supervision of, skilled nursing or therapy staff, in a Medicare-certified skilled nursing facility.",
+    "benefitPeriod": "A benefit period begins the day you're admitted as an inpatient to a hospital or SNF and ends when you haven't gotten any inpatient hospital care (or skilled care in a SNF) for 60 days in a row. A new benefit period then starts with a new Part A deductible, and there is no limit on the number of benefit periods.",
+    "after100": "After day 100 in a benefit period, Medicare pays nothing for SNF care; you pay all costs for each day.",
+    "custodial": "Medicare doesn't pay for long-term care (also called custodial care), including long-term care in a nursing home. Medicaid may cover it if you meet your state's eligibility requirements.",
+    "advantage": "Medicare Advantage plans may charge copayments during days 1-20 and may waive the 3-day inpatient hospital stay requirement; check with the plan."
+  },
+  "link": "https://www.medicare.gov/coverage/skilled-nursing-facility-care",
+  "sources": [
+    "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
+    "https://www.medicare.gov/coverage/skilled-nursing-facility-care",
+    "https://www.medicare.gov/basics/costs/medicare-costs",
+    "https://www.medicare.gov/coverage/long-term-care",
+    "https://www.medicare.gov/publications/10116-your-medicare-benefits.pdf"
+  ]
+}

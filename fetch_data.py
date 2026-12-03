@@ -4,6 +4,10 @@ CMS Provider Data Catalog (public, updated monthly):
   4pq5-n9py  Provider Information        -> NH_ProviderInfo_<Mon><Year>.csv
   r5ix-sfxw  Health Deficiencies         -> NH_HealthCitations_<Mon><Year>.csv
   g6vv-u9sr  Penalties                   -> NH_Penalties_<Mon><Year>.csv
+  y2hd-n93e  Ownership                   -> NH_Ownership_<Mon><Year>.csv
+CMS data.cms.gov (newest release of each, found through the data.json catalog):
+  Skilled Nursing Facility Change of Ownership -> NH_CHOW.csv   (sales since 2016, updated quarterly)
+  Nursing Home Chain Performance Measures      -> NH_Chains.csv (Medicare's averages per chain, monthly)
 U.S. Census Bureau Gazetteer: ZIP Code Tabulation Areas (for ZIP code search).
 
 Needs Python 3 and curl. Usage: python fetch_data.py
@@ -13,7 +17,9 @@ import io, json, os, shutil, subprocess, sys, zipfile
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(ROOT, "raw")
 CMS = "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/{}"
-DATASETS = {"4pq5-n9py": "NH_ProviderInfo_", "r5ix-sfxw": "NH_HealthCitations_", "g6vv-u9sr": "NH_Penalties_"}
+DATASETS = {"4pq5-n9py": "NH_ProviderInfo_", "r5ix-sfxw": "NH_HealthCitations_", "g6vv-u9sr": "NH_Penalties_", "y2hd-n93e": "NH_Ownership_"}
+CATALOG = "https://data.cms.gov/data.json"
+DCMS = {"Skilled Nursing Facility Change of Ownership": "NH_CHOW.csv", "Nursing Home Chain Performance Measures": "NH_Chains.csv"}
 # Census publishes a new Gazetteer each year; bump the year when a newer one exists.
 GAZ_YEAR = os.environ.get("GAZ_YEAR", "2025")
 GAZ = f"https://www2.census.gov/geo/docs/maps-data/data/gazetteer/{GAZ_YEAR}_Gazetteer/{GAZ_YEAR}_Gaz_zcta_national.zip"
@@ -44,6 +50,17 @@ def main():
         print(f"{ds}: {name} (modified {meta.get('modified')})")
         open(os.path.join(RAW, name), "wb").write(get(url))
         modified[ds] = meta.get("modified")
+    catalog = json.loads(get(CATALOG))["dataset"]
+    for title, name in DCMS.items():
+        # Each release is its own catalog entry titled "<title> : <date>"; take the newest.
+        rel = [d for d in catalog if d.get("title", "").split(" : ")[0].strip() == title]
+        if not rel:
+            sys.exit(f"Not in the data.cms.gov catalog: {title}")
+        newest = max(rel, key=lambda d: d.get("modified", ""))
+        url = next(x["downloadURL"] for x in newest["distribution"] if x.get("mediaType") == "text/csv" and x.get("downloadURL"))
+        print(f"{title}: {os.path.basename(url)} (modified {newest.get('modified')})")
+        open(os.path.join(RAW, name), "wb").write(get(url))
+        modified[title] = newest.get("modified")
     z = zipfile.ZipFile(io.BytesIO(get(GAZ)))
     os.makedirs(os.path.join(RAW, "gaz"), exist_ok=True)
     z.extractall(os.path.join(RAW, "gaz"))

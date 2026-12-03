@@ -54,6 +54,18 @@ ASK = {
     "Nursing and Physician Services": "How many nurses and aides are on each shift, including nights and weekends?",
     "Administration": "Who runs the home day to day, and how long have they been here?",
     "Environmental": "How are the building, equipment and safety systems maintained?"}
+# Printed tour checklist (every home): things to look for and ask, beyond the home's own tailored questions.
+LOOK = ["Do staff greet residents by name and knock before going into rooms?",
+        "How long do call lights stay on before someone answers?",
+        "Does the home look and smell clean, including bathrooms and dining areas?",
+        "Are residents up, dressed and doing things, or mostly alone in their rooms?",
+        "Is today’s nurse staffing posted where you can see it? Homes must post it every day.",
+        "Can you read the home’s most recent inspection report? Homes must make it available."]
+TOUR_ASK = ["Who would provide day-to-day care, and how often do staff assignments change?",
+            "How do you handle a fall or a change in health, and when do you call the family?",
+            "What does the daily rate include, and what costs extra?",
+            "Do you accept Medicare and Medicaid? If savings run out, could the resident stay in the same room?",
+            "When can family visit, and how do we take part in care plan meetings?"]
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
@@ -117,6 +129,14 @@ NAT, CATS, AS_OF = IDX["nat"], IDX["cats"], IDX["asOf"]
 rows = [r[:13] for r in IDX["h"]]  # drop any page address from an earlier run
 R = {r[0]: dict(zip(["k", "n", "c", "s", "z", "r", "la", "lo", "fl", "nc", "harm", "fine", "beds"], r)) for r in rows}
 
+CH = json.load(open(os.path.join(DATA, "chains.json"), encoding="utf-8"))
+SRC = os.path.join(ROOT, "sources")
+OMB = json.load(open(os.path.join(SRC, "ombudsman.json"), encoding="utf-8"))
+MCARE = json.load(open(os.path.join(SRC, "medicare.json"), encoding="utf-8"))
+MCAID = json.load(open(os.path.join(SRC, "medicaid.json"), encoding="utf-8"))
+TAGX = json.load(open(os.path.join(ROOT, "content", "tag_explanations.json"), encoding="utf-8"))
+CHAINS, CHAIN_NAT = CH["chains"], CH["nat"]
+
 # ---------------------------------------------------------------- addresses
 city_homes = defaultdict(list)            # (ST, city-slug) -> [ccn]
 for r in R.values():
@@ -139,9 +159,10 @@ with open(os.path.join(DATA, "index.json"), "w", encoding="utf-8") as fh:
     json.dump(IDX, fh, separators=(",", ":"), ensure_ascii=False)
 
 # ---------------------------------------------------------------- clean old output
+GENERATED_DIRS = {"chains", "citations", "ombudsman", "paying-for-care", "moving-guide"}
 for name in os.listdir(SITE):
     p = os.path.join(SITE, name)
-    if (re.fullmatch(r"[a-z]{2}", name) and os.path.isdir(p)) or re.fullmatch(r"sitemap(-\d+)?\.xml", name):
+    if (re.fullmatch(r"[a-z]{2}", name) and os.path.isdir(p)) or re.fullmatch(r"sitemap(-\d+)?\.xml", name) or name in GENERATED_DIRS:
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
 
 # ---------------------------------------------------------------- shared assets
@@ -161,7 +182,7 @@ EXTRA_CSS = """
 .ci[hidden],.visit[hidden]{display:none}
 .sq{display:flex;flex-wrap:wrap;gap:8px;max-width:560px;margin-top:22px}
 .sq input{flex:1 1 220px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:18px;min-height:52px;background:var(--card)}
-.prose{max-width:68ch}.prose h2{font-size:clamp(24px,2.6vw,30px);margin:38px 0 8px}.prose p{margin:0 0 14px}.prose a{color:var(--act);text-underline-offset:3px}
+.prose{max-width:68ch}.prose h2{font-size:clamp(24px,2.6vw,30px);margin:38px 0 8px}.prose p{margin:0 0 14px}.prose a{color:var(--act);text-underline-offset:3px}.prose ul{padding-left:1.2em}.prose li{margin:0 0 10px}
 .ga{max-width:640px}.ga-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:0 0 16px}
 .ga-box h2{font-size:clamp(22px,2.4vw,26px);margin:0 0 8px}.ga-box p{margin:0 0 10px}.ga-box ol{margin:0;padding-left:1.3em}.ga-box li{margin:0 0 8px}
 .ga-key{display:inline-block;border:1px solid var(--line);background:var(--tint);border-radius:7px;padding:0 7px;font-weight:600;white-space:nowrap}
@@ -176,6 +197,28 @@ EXTRA_CSS = """
 .ga[data-browser=samsung] .ga-chr,.ga[data-browser=chrome] .ga-ios .ga-saf,.ga[data-browser=edge] .ga-ios .ga-saf,.ga[data-browser=firefox] .ga-ios .ga-saf{display:none}
 .ga[data-mode=desktop][data-browser=safari] .ga-mac{display:block}.ga[data-mode=desktop].has-prompt .ga-pc{display:block}
 .ga.has-prompt .ga-and ol{display:none}
+.own .ownr{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:4px 18px;padding:12px 0;border-top:1px solid var(--line)}
+.own .ownr .k{font-weight:600}.own ul{list-style:none;margin:0;padding:0}.own li{margin:0 0 4px}.own a,.sub a{color:var(--act);text-underline-offset:3px}
+@media (max-width:640px){.own .ownr{grid-template-columns:1fr}}
+.checklist{display:none}.prbtn{font:inherit}
+@media print{
+ body{background:#fff!important;color:#000!important}.tray,.acts,.filt,.ad,.navlink,.more,#cmpGo{display:none!important}
+ a{color:#000!important}.band{padding:0!important}
+ body.print-cl>:not(main),body.print-cl main article,body.print-cl main .ad,body.print-cl main .sec,body.print-cl .crumbs{display:none!important}
+ body.print-cl .checklist{display:block;font:12pt/1.4 Lexend,sans-serif;color:#000}
+ .checklist h1{font:22pt/1.15 "Young Serif",serif;margin:6pt 0 2pt}.checklist h2{font:14pt "Young Serif",serif;margin:12pt 0 4pt}
+ .checklist p{margin:0 0 4pt}.checklist ol,.checklist ul{margin:0;padding-left:18pt}.checklist li{margin:0 0 6pt;break-inside:avoid}
+ .checklist i{color:#444;font-size:10pt}.checklist .ln{border-bottom:1px solid #999;height:18pt}
+ .checklist .clh{display:flex;justify-content:space-between;font-size:9pt;color:#444;border-bottom:2px solid #4b53c4;padding-bottom:4pt}
+ .checklist ul.box{list-style:none;padding-left:0}.checklist ul.box li::before{content:"☐ ";font-size:13pt}
+}
+.help{margin-top:24px;padding:14px 18px;border-radius:14px;background:var(--tint)}.help a,.helpl a,.tagl a,.ombc a,.calcout a,.rules a{color:var(--act);text-underline-offset:3px}
+.helpl,.tagl{list-style:none;margin:0;padding:0}.helpl li,.tagl li{padding:10px 0;border-top:1px solid var(--line)}.tagl a{font-weight:600}
+.ombc{overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:20px 0}.omb-ph a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:12px;background:var(--act);color:var(--actink)!important;font-weight:600;text-decoration:none;font-size:19px}
+.calc{display:grid;gap:14px;max-width:560px;margin:18px 0}.calc label{display:grid;gap:6px;font-weight:600}.calc input[type=number]{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:18px;min-height:52px;background:var(--card);color:var(--ink);max-width:200px}
+.calc fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 16px}.calc legend{font-weight:600;padding:0 6px}.calc .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;min-height:44px;padding:6px 0}.calc .chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--act)}
+.calcout{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:640px}.calcout .calcbig{font-size:21px;margin:0 0 8px}.calcout ul{margin:0 0 8px;padding-left:1.2em}
+.rules{max-width:68ch;padding-left:1.2em;margin-top:16px}.rules li{margin:0 0 6px}.rules li:empty{display:none}
 .sq button{border:0;border-radius:12px;background:var(--act);color:var(--actink);font-weight:600;padding:0 22px;min-height:52px;cursor:pointer;font-size:17px}
 """
 CSS = base_css + "\n" + EXTRA_CSS
@@ -204,6 +247,9 @@ function paint(){for(const b of $$('[data-cmp]')){const on=cmp.includes(b.datase
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cmp]');if(!b)return;const k=b.dataset.cmp,i=cmp.indexOf(k);if(i>=0)cmp.splice(i,1);else{if(cmp.length>=3)cmp.shift();cmp.push(k)}save();paint()});
 $('#cmpGo').onclick=()=>{if(cmp.length>=2)location.href='/#compare'};$('#cmpClr').onclick=()=>{cmp=[];save();paint()};
 paint();
+// Printable tour checklist on a home's page.
+for(const b of $$('[data-print]'))b.onclick=()=>{document.body.classList.add('print-cl');window.print()};
+addEventListener('afterprint',()=>document.body.classList.remove('print-cl'));
 })();
 """
 VER = hashlib.sha1((CSS + JS).encode()).hexdigest()[:8]
@@ -269,7 +315,7 @@ def page(title, desc, path, body, crumbs, extra_ld=(), noindex=False):
 <footer class="band"><div class="wrap">
  <p>Source: Centers for Medicare &amp; Medicaid Services (CMS), Nursing Home Provider Data Catalog: Provider Information, Health Deficiencies and Penalties. Data as of {e(fd(AS_OF))}.</p>
  <p><span class="brandTxt">Before Mom Moves</span> is an independent site and is not affiliated with CMS, Medicare or any nursing home. Records are shown as published and may contain errors. This site does not give medical or legal advice. Always confirm details with the facility and on Medicare.gov.</p>
- <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
+ <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/paying-for-care/">Paying for care</a> · <a href="/moving-guide/">Moving guide</a> · <a href="/ombudsman/">Who to call</a> · <a href="/citations/">Citations explained</a> · <a href="/chains/">Chains</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
 </div></footer>
 {TRAY}
 <script src="/assets/pages.js?v={VER}" defer></script>
@@ -298,6 +344,57 @@ def home_list(ks, label):
 
 pages = 0
 sitemap = [("/", AS_OF)]
+
+tag_cites = defaultdict(list)  # tag index -> [(date, severity, ccn)]
+
+
+def omb_line(st):
+    o = OMB["states"].get(st) or {}
+    if not o.get("phone") and not o.get("url"):
+        return ""
+    ph_ = o.get("phone")
+    return (f'<p class="help">Something wrong? The {e(STATES.get(st, st))} long-term care ombudsman helps residents and families for free'
+            + (f': <a href="tel:{e(re.sub(r"[^0-9]", "", ph_))}">{e(ph_)}</a>' if ph_ else "")
+            + f'. <a href="/ombudsman/{st.lower()}/">More about the ombudsman</a></p>')
+
+
+# Chain page addresses: /chains/<name>/ (Medicare's chain ID added if two chains share a name).
+chain_homes = defaultdict(list)
+CHAIN_PATH = {}
+_cs = Counter(slug(c["n"]) for c in CHAINS.values())
+for cid, c in CHAINS.items():
+    cs_ = slug(c["n"]) or f"chain-{cid}"
+    CHAIN_PATH[cid] = f"/chains/{cs_ if _cs[slug(c['n'])] == 1 else f'{cs_}-{cid}'}/"
+
+
+def own_section(h, k, st):
+    ow, rows = h.get("ow", []), []
+    def names(code, cap=8):
+        xs = [o for o in ow if o[1] == code]
+        out = [f'{e(o[0])}' + (f' ({e(o[2])})' if o[2] else "") + (f'<span class="mini"> · since {e(fd(o[3]))}</span>' if o[3] else "") for o in xs[:cap]]
+        if len(xs) > cap:
+            out.append(f'<span class="mini">and {len(xs) - cap} more</span>')
+        return "".join(f"<li>{x}</li>" for x in out)
+    if any(o[1] == "m" for o in ow):
+        rows.append(("Operated by", names("m")))
+    if any(o[1] == "d" for o in ow):
+        rows.append(("Owned by", names("d")))
+    if any(o[1] == "i" for o in ow):
+        rows.append(("Which is owned, in turn, by", names("i")))
+    cid = h.get("chainId")
+    if cid and cid in CHAIN_PATH:
+        rows.append(("Part of a chain", f'<li><a href="{CHAIN_PATH[cid]}">{e(CHAINS[cid]["n"])}</a><span class="mini"> · {CHAINS[cid]["f"]} homes in {CHAINS[cid]["st"]} {pl(CHAINS[cid]["st"], "state", "states")}</span></li>'))
+    if h.get("chow"):
+        rows.append(("Changes of ownership", "".join(
+            f'<li>{e(fd(d))}: {e(seller) or "previous owner"} to {e(buyer) or "new owner"}</li>' for d, buyer, seller in h["chow"])))
+    ind = h.get("owI", 0)
+    body = "".join(f'<div class="ownr"><div class="k">{a}</div><ul>{b}</ul></div>' for a, b in rows) if rows else \
+        '<p class="mini">Medicare has no ownership details on file for this home.</p>'
+    care = f'https://www.medicare.gov/care-compare/details/nursing-home/{k}/?state={st}'
+    return (f'<section class="sec own"><h2 style="font-size:30px;margin:0 0 6px">Who owns this home</h2>'
+            f'<p class="sub">{e(h["own"]) + ". " if h.get("own") else ""}Owners and operators as the home reported them to Medicare.'
+            + (f' Medicare also lists {ind} {pl(ind, "person", "people")} with an ownership stake;' if ind else "")
+            + f' <a href="{e(care)}" target="_blank" rel="noopener">see every name on Medicare.gov</a>.</p>{body}</section>')
 
 # ---------------------------------------------------------------- home pages
 by_state = defaultdict(list)
@@ -346,7 +443,7 @@ for st in sorted(by_state):
                 sc = "j" if c[2] in "JKL" else "g" if c[2] in "GHI" else "d" if c[2] in "DEF" else ""
                 meta = (f'{e(SEV.get(c[2], ""))}, {e(SCOPE.get(c[2], ""))} · {e(CATS[t[1]])} · {"Complaint inspection" if c[3] & 1 else "Standard inspection"}'
                         f'{" · Infection control" if c[3] & 4 else ""} · {e(STATUS[c[4]] if 0 <= c[4] < len(STATUS) else "Status not listed")}'
-                        f'{" " + e(fd(c[5])) if c[5] else ""} · Tag {e(t[0])}')
+                        f'{" " + e(fd(c[5])) if c[5] else ""} · <a href="/citations/{t[0].lower()}/">Tag {e(t[0])}</a>')
                 cis.append(f'<div class="ci" data-harm="{1 if c[2] in "GHIJKL" else 0}" data-comp="{c[3] & 1}"><span class="sev {sc}" title="Severity {e(c[2])}">{e(c[2])}</span>'
                            f'<div class="t">{e(t[2])}</div><div class="m">{meta}</div></div>')
             visits.append(f'<article class="visit"><header>{e(fd(d))}<span>{len(items)} {pl(len(items), "citation", "citations")}</span></header>{"".join(cis)}</article>')
@@ -367,7 +464,7 @@ for st in sorted(by_state):
         body = f"""<article>
  <div class="rh"><div><h1 class="ph1">{e(h["n"])}</h1><div>{e(h["a"])}, {e(h["c"])}, {e(h["s"])} {e(h["z"])}{f" · {e(ph)}" if ph else ""}</div>
  <div class="mini">{details}</div>
- <div class="acts">{f'<a href="tel:{e(h["ph"])}">Call {e(ph)}</a>' if ph else ""}<a href="{e(maps)}" target="_blank" rel="noopener">Directions</a><a href="{e(care)}" target="_blank" rel="noopener">See it on Medicare.gov</a><button type="button" data-cmp="{e(k)}" class="cmpbtn" aria-pressed="false">+ Compare</button></div></div></div>
+ <div class="acts">{f'<a href="tel:{e(h["ph"])}">Call {e(ph)}</a>' if ph else ""}<a href="{e(maps)}" target="_blank" rel="noopener">Directions</a><a href="{e(care)}" target="_blank" rel="noopener">See it on Medicare.gov</a><button type="button" data-cmp="{e(k)}" class="cmpbtn" aria-pressed="false">+ Compare</button><button type="button" class="prbtn" data-print>Print a tour checklist</button></div></div></div>
  <p class="intro">{intro}</p>
  {('<div class="alerts">' + "".join(f'<div class="alert {w}"><div><b>{e(b)}</b>{e(t)}</div></div>' for w, b, t in al) + "</div>") if al else ""}
  <div class="ratings">{ratings}</div>
@@ -384,9 +481,22 @@ for st in sorted(by_state):
  <div class="filt" id="filt"><button type="button" data-f="all" aria-pressed="true">All ({len(cs)})</button><button type="button" data-f="harm" aria-pressed="false">Harm or worse ({harm})</button><button type="button" data-f="comp" aria-pressed="false">From complaints ({comp})</button></div>
  <div id="visits">{"".join(visits) if cs else '<p class="mini">No health citations in the last three inspection cycles.</p>'}<p class="mini" id="nomatch" hidden>No citations match this filter.</p></div></section>
  {f'<section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Fines and payment denials</h2><div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th class="n">Amount or length</th></tr></thead><tbody>{pens}</tbody></table></div></section>' if ps else ""}
+ {own_section(h, k, st)}
+ {omb_line(st)}
  <p class="mini" style="margin-top:28px">Medicare inspection data as of {e(fd(AS_OF))}. Latest standard inspection: {e(fd(h["survey"]))}. Resident and family council: {e(h["council"] or "Not reported")}. Sprinklers in all required areas: {e(h["sprink"] or "Not reported")}. Medicare-certified since {e(fd(h["since"]))}.</p>
  <p style="margin-top:22px"><a href="{cpath}" style="color:var(--act);font-weight:600">← All nursing homes in {e(cname)}, {e(st)}</a></p>
-</article>{ad()}"""
+</article>{ad()}
+<section class="checklist" aria-hidden="true">
+ <div class="clh"><b class="brandTxt">Before Mom Moves</b><span>Tour checklist · beforemommoves.com{PATH[k]}</span></div>
+ <h1>{e(h["n"])}</h1><p>{e(h["a"])}, {e(h["c"])}, {e(h["s"])} {e(h["z"])}{f" · {e(ph)}" if ph else ""}</p>
+ <p>Medicare ratings (out of 5): overall {h["r"][0] or "—"} · health inspections {h["r"][1] or "—"} · staffing {h["r"][2] or "—"} · quality {h["r"][3] or "—"}</p>
+ <p>Record: {len(cs)} health {pl(len(cs), "citation", "citations")} in 3 years ({harm} at harm level or worse) · fines {money(h["fineAmt"])}. Data as of {e(fd(AS_OF))}.</p>
+ <p>Tour date: ______________ &nbsp; Spoke with: ______________________________</p>
+ {('<h2>Questions based on this home’s record</h2><ol>' + "".join(f'<li>{e(ASK[c])} <i>({n} {pl(n, "citation", "citations")} in {e(c.lower())})</i><div class="ln"></div></li>' for c, n in qs) + '</ol>') if qs else ''}
+ <h2>Look for</h2><ul class="box">{"".join(f"<li>{e(x)}</li>" for x in LOOK)}</ul>
+ <h2>Also ask</h2><ol>{"".join(f'<li>{e(x)}<div class="ln"></div></li>' for x in TOUR_ASK)}</ol>
+ <h2>Notes</h2><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>"""
         title = f'{h["n"]}, {h["c"]}, {st}: Inspection Record | {BRAND}'
         desc = (f'{h["n"]} in {h["c"]}, {st}: ' + (f'Medicare overall rating {h["r"][0]} of 5, ' if h["r"][0] else "not rated by Medicare, ")
                 + f'{len(cs)} health {pl(len(cs), "citation", "citations")} in 3 years' + (f', {money(h["fineAmt"])} in fines' if h["fineAmt"] else "")
@@ -397,6 +507,10 @@ for st in sorted(by_state):
               page(title, desc, PATH[k], body, [("Home", "/"), (sname, spath), (cname, cpath), (h["n"], PATH[k])], [ent]))
         sitemap.append((PATH[k], AS_OF))
         pages += 1
+        for c in cs:
+            tag_cites[c[1]].append((c[0], c[2], k))
+        if h.get("chainId") in CHAIN_PATH:
+            chain_homes[h["chainId"]].append(k)
 
 # ---------------------------------------------------------------- city pages
 for (st, cs), ks in sorted(city_homes.items()):
@@ -417,6 +531,22 @@ for (st, cs), ks in sorted(city_homes.items()):
     pages += 1
 
 # ---------------------------------------------------------------- state pages
+def state_help(st):
+    sname, o, m = STATES.get(st, st), OMB["states"].get(st) or {}, MCAID["states"].get(st) or {}
+    items = []
+    if o.get("phone") or o.get("url"):
+        items.append(f'<li><b>If something is wrong:</b> the {e(sname)} long-term care ombudsman'
+                     + (f', <a href="tel:{e(re.sub(r"[^0-9]", "", o["phone"]))}">{e(o["phone"])}</a>' if o.get("phone") else "")
+                     + f'. <a href="/ombudsman/{st.lower()}/">What the ombudsman does</a></li>')
+    if m.get("program"):
+        items.append(f'<li><b>If savings run out:</b> {e(m["program"])} can pay for long-term nursing home care for people who qualify.'
+                     + (f' <a href="{e(m["url"])}" target="_blank" rel="noopener">{e(m["program"])} long-term care</a> ·' if m.get("url") else "")
+                     + ' <a href="/paying-for-care/">Paying for care</a></li>')
+    items.append('<li><b>Getting ready to move:</b> <a href="/moving-guide/">Moving guide</a> · <a href="/paying-for-care/#medicare">What Medicare pays</a></li>')
+    return f'<section class="sec"><h2 style="font-size:30px;margin:0 0 10px">Help in {e(sname)}</h2><ul class="helpl">{"".join(items)}</ul></section>'
+
+
+
 nat_hi = sum(1 for r in R.values() if r["r"] >= 4) / len(R)
 state_links = []
 for st in sorted(by_state, key=lambda s: STATES.get(s, s)):
@@ -441,7 +571,8 @@ for st in sorted(by_state, key=lambda s: STATES.get(s, s)):
             + "".join(f'<tr><td>{e(a)}</td><td class="n">{e(b)}</td><td class="n">{e(c)}</td></tr>' for a, b, c in vs)
             + f'</tbody></table></div></section>'
             f'<div class="sec">{home_list(ks, f"in {sname}")}</div>'
-            + ad() + f'<section class="sec"><h2 style="font-size:30px;margin:0 0 14px">Nursing homes by city</h2><ul class="cities">'
+            + ad() + state_help(st)
+            + f'<section class="sec"><h2 style="font-size:30px;margin:0 0 14px">Nursing homes by city</h2><ul class="cities">'
             + "".join(f'<li><a href="/{st.lower()}/{cs}/">{e(c)}</a> <span>{cnt}</span></li>' for c, cs, cnt in cities) + "</ul></section>")
     desc = (f'Medicare inspection records for all {n:,} nursing homes in {sname}: star ratings, inspection citations, staffing and fines, '
             f'sorted by Medicare rating, with {sname} compared with national medians.')
@@ -457,6 +588,255 @@ new_index = re.sub(r"<!--ad-->.*?<!--/ad-->", lambda m: "<!--ad-->" + ad() + "<!
 new_index = re.sub(r"<!--adhead-->.*?<!--/adhead-->", lambda m: "<!--adhead-->" + AD_HEAD + "<!--/adhead-->", new_index, flags=re.S)
 if new_index != index_html:
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(new_index)
+
+# ---------------------------------------------------------------- chain pages
+def avg(v, f):
+    return "—" if v is None else f(v)
+chain_index = []
+for cid, ks in chain_homes.items():
+    c, path = CHAINS[cid], CHAIN_PATH[cid]
+    n = len(ks)
+    states_ = sorted({R[k]["s"] for k in ks}, key=lambda s_: STATES.get(s_, s_))
+    N = CHAIN_NAT or {}
+    rows_ = [("Average Medicare overall rating", avg(c["r"][0], lambda v: f"{v:g} of 5"), avg(N.get("r", [None])[0], lambda v: f"{v:g} of 5")),
+             ("Average health inspection rating", avg(c["r"][1], lambda v: f"{v:g} of 5"), avg((N.get("r") or [None, None])[1], lambda v: f"{v:g} of 5")),
+             ("Average staffing rating", avg(c["r"][2], lambda v: f"{v:g} of 5"), avg((N.get("r") or [None] * 3)[2], lambda v: f"{v:g} of 5")),
+             ("Average quality measures rating", avg(c["r"][3], lambda v: f"{v:g} of 5"), avg((N.get("r") or [None] * 4)[3], lambda v: f"{v:g} of 5")),
+             ("Average nurse staff time per resident per day", avg(c["hrs"], lambda v: f"{v:.2f} hrs"), avg(N.get("hrs"), lambda v: f"{v:.2f} hrs")),
+             ("Average nursing staff turnover", avg(c["to"], lambda v: f"{v:g}%"), avg(N.get("to"), lambda v: f"{v:g}%")),
+             ("Homes flagged for abuse or neglect", avg(c["abuse"], lambda v: f"{v:g}%"), avg(N.get("abuse"), lambda v: f"{v:g}%")),
+             ("Special Focus Facilities (serious quality problems)", avg(c["sff"], lambda v: f"{v:g}"), avg(N.get("sff"), lambda v: f"{v:g}")),
+             ("Fines in the last three years", avg(c["fineAmt"], money) + avg(c["fines"], lambda v: f" ({v:g} fines)"), avg(N.get("fineAmt"), money))]
+    body = (f'<h1 class="ph1">{e(c["n"])} nursing homes</h1>'
+            f'<p class="intro">Medicare groups {c["f"]:,} nursing {pl(c["f"], "home", "homes")} in {c["st"]} {pl(c["st"], "state", "states")} under {e(c["n"])}. '
+            f'Medicare treats homes as a chain when they share owners, officers or the company that manages them. Below are Medicare’s own averages for the chain, then each of its homes.</p>'
+            f'<section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Compared with all nursing homes</h2><p class="sub">Averages Medicare publishes for each chain, from its Nursing Home Chain Performance Measures.</p>'
+            f'<div class="scroll book vs"><table><thead><tr><th></th><th class="n">This chain</th><th class="n">All homes</th></tr></thead><tbody>'
+            + "".join(f'<tr><td>{e(a)}</td><td class="n">{e(b)}</td><td class="n">{e(c_)}</td></tr>' for a, b, c_ in rows_)
+            + f'</tbody></table></div></section>'
+            f'<div class="sec">{home_list(ks, f"in this chain")}</div>'
+            + (f'<p class="mini">Homes in {", ".join(e(STATES.get(s_, s_)) for s_ in states_)}.</p>' if len(states_) > 1 else "")
+            + f'<p style="margin-top:22px"><a href="/chains/" style="color:var(--act);font-weight:600">← All nursing home chains</a></p>' + ad())
+    desc = (f'{c["n"]}: Medicare inspection records for its {c["f"]:,} nursing {pl(c["f"], "home", "homes")}, with Medicare’s chain averages for ratings, staffing and fines.')
+    write(path.strip("/") + "/index.html", page(f'{c["n"]} Nursing Homes: Ratings and Inspection Records | {BRAND}', desc, path, body,
+          [("Home", "/"), ("Chains", "/chains/"), (c["n"], path)]))
+    sitemap.append((path, AS_OF))
+    pages += 1
+    chain_index.append((c["n"], path, c["f"]))
+chain_index.sort(key=lambda x: x[0].lower())
+write("chains/index.html", page(f"Nursing Home Chains: Who Runs Which Homes | {BRAND}",
+      f"Every nursing home chain Medicare tracks, {len(chain_index)} in all, with links to each chain’s homes and Medicare’s averages.", "/chains/",
+      f'<h1 class="ph1">Nursing home chains</h1><p class="intro">Many nursing homes belong to a chain: a group of homes with shared owners or managers. '
+      f'Medicare tracks {len(chain_index)} of them. Open a chain to see Medicare’s averages across its homes and each home’s record.</p>'
+      f'<ul class="cities" style="margin-top:28px">' + "".join(f'<li><a href="{p_}">{e(n_)}</a> <span>{f_}</span></li>' for n_, p_, f_ in chain_index) + "</ul>",
+      [("Home", "/"), ("Chains", "/chains/")]))
+sitemap.append(("/chains/", AS_OF))
+pages += 1
+
+# ---------------------------------------------------------------- citation pages (one per tag)
+n_homes_all = len(R)
+tag_rows = []
+for ti, t in enumerate(TAGS):
+    key, cat, desc0 = t[0], CATS[t[1]], t[2]
+    x = TAGX.get(key) or {}
+    cites = sorted(tag_cites.get(ti, []), reverse=True)
+    homes_ = {c[2] for c in cites}
+    harm_ = sum(1 for c in cites if c[1] in "GHIJKL")
+    path = f"/citations/{key.lower()}/"
+    title_ = x.get("title") or desc0
+    tag_rows.append((cat, title_, key, path, len(cites), len(homes_)))
+    recent = []
+    seen = set()
+    for d, sv, k in cites:
+        if k in seen:
+            continue
+        seen.add(k)
+        r = R[k]
+        sc = "j" if sv in "JKL" else "g" if sv in "GHI" else "d" if sv in "DEF" else ""
+        recent.append(f'<tr><td><a href="{PATH[k]}">{e(r["n"])}</a><div class="mini">{e(r["c"])}, {e(r["s"])}</div></td><td>{e(fd(d))}</td>'
+                      f'<td class="n"><span class="sev {sc}" title="Severity {e(sv)}">{e(sv)}</span></td></tr>')
+        if len(recent) >= 30:
+            break
+    stats = (f'In the last three inspection cycles, inspectors cited this rule {len(cites):,} {pl(len(cites), "time", "times")} at {len(homes_):,} '
+             f'{pl(len(homes_), "home", "homes")} ({len(homes_) / n_homes_all:.0%} of all homes)'
+             + (f', {harm_:,} of them at the level of actual harm or worse.' if harm_ else ', none at the level of actual harm.')) if cites else \
+        "Inspectors haven’t cited this rule at any home in the last three inspection cycles."
+    body = (f'<article class="prose"><p class="mini">{e(cat)} · Tag {e(key)}</p><h1 class="ph1">{e(title_)}</h1>'
+            + (f'<p class="intro">{e(x["what"])}</p>' if x.get("what") else "")
+            + f'<p><b>Medicare’s wording:</b> {e(desc0)}</p>'
+            + (f'<h2>What a citation can mean</h2><p>{e(x["means"])}</p>' if x.get("means") else "")
+            + (f'<h2>A question to ask on a tour</h2><p>{e(x["ask"])}</p>' if x.get("ask") else "")
+            + f'<h2>How often it’s cited</h2><p>{stats} A citation’s letter shows how serious it was; see <a href="/#how">how to read a record</a>.</p></article>'
+            + (f'<section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Homes cited most recently</h2><p class="sub">The {len(recent)} homes cited for this rule most recently. Open a home to read the full citation in context.</p>'
+               f'<div class="scroll book"><table><thead><tr><th>Home</th><th>Inspection</th><th class="n">Severity</th></tr></thead><tbody>{"".join(recent)}</tbody></table></div></section>' if recent else "")
+            + f'<p style="margin-top:22px"><a href="/citations/" style="color:var(--act);font-weight:600">← All citation types</a></p>' + ad())
+    write(path.strip("/") + "/index.html", page(f"{title_} ({key}): Nursing Home Citation Explained | {BRAND}",
+          f"What nursing home citation {key} means, in everyday words: {x.get('what') or desc0}"[:300], path, body,
+          [("Home", "/"), ("Citations", "/citations/"), (key, path)]))
+    sitemap.append((path, AS_OF))
+    pages += 1
+by_cat = defaultdict(list)
+for row in tag_rows:
+    by_cat[row[0]].append(row)
+cit_body = (f'<h1 class="ph1">Nursing home citations, explained</h1><p class="intro">When inspectors find that a nursing home didn’t meet a federal rule, they write a citation '
+            f'under a tag number. Here is every tag Medicare has used in the last three inspection cycles, in everyday words, grouped by area.</p>'
+            + "".join(f'<section class="sec"><h2 style="font-size:28px;margin:0 0 10px">{e(cat)}</h2><ul class="tagl">'
+                      + "".join(f'<li><a href="{p_}">{e(t_)}</a> <span class="mini">{e(k_)} · {n_:,} {pl(n_, "citation", "citations")}</span></li>'
+                                for _, t_, k_, p_, n_, _h in sorted(rows, key=lambda r_: -r_[4]))
+                      + "</ul></section>" for cat, rows in sorted(by_cat.items(), key=lambda kv: -sum(r_[4] for r_ in kv[1]))))
+write("citations/index.html", page(f"Nursing Home Citations Explained: Every Inspection Tag | {BRAND}",
+      "Every federal nursing home citation tag, explained in everyday words, with how often inspectors cite it and which homes were cited.",
+      "/citations/", cit_body, [("Home", "/"), ("Citations", "/citations/")]))
+sitemap.append(("/citations/", AS_OF))
+pages += 1
+
+# ---------------------------------------------------------------- ombudsman pages (one per state)
+OMB_ABOUT = ("A long-term care ombudsman is a free, confidential advocate for people who live in nursing homes and other long-term care, and for their families. "
+             "Every state has an ombudsman program under the federal Older Americans Act. Ombudsmen visit homes, listen to concerns, and work with the home to resolve them. "
+             "They take the resident’s side, and they won’t act without the resident’s permission.")
+OMB_WHEN = ["Care that isn’t being given as planned, such as missed medications, slow help with meals or long waits for call lights.",
+            "Concerns about dignity, respect, privacy or a resident’s rights.",
+            "A notice that a resident must move out or be discharged, or a transfer you don’t agree with.",
+            "Questions about billing, a resident’s money or belongings.",
+            "Anything you’ve raised with the home that hasn’t been fixed."]
+omb_index = []
+for st in sorted(by_state, key=lambda s_: STATES.get(s_, s_)):
+    sname, o = STATES.get(st, st), OMB["states"].get(st) or {}
+    path = f"/ombudsman/{st.lower()}/"
+    contact = []
+    if o.get("phone"):
+        contact.append(f'<p class="omb-ph"><a href="tel:{e(re.sub(r"[^0-9]", "", o["phone"]))}">Call {e(o["phone"])}</a></p>')
+    if o.get("program"):
+        contact.append(f'<p><b>{e(o["program"])}</b>' + (f'<br>{e(o["agency"])}' if o.get("agency") else "") + "</p>")
+    if o.get("email"):
+        contact.append(f'<p>Email: <a href="mailto:{e(o["email"])}">{e(o["email"])}</a></p>')
+    if o.get("url"):
+        contact.append(f'<p><a href="{e(o["url"])}" target="_blank" rel="noopener">The program’s website</a></p>')
+    if o.get("publicNote"):
+        contact.append(f'<p class="mini">{e(o["publicNote"])}</p>')
+    body = (f'<article class="prose"><h1 class="ph1">Something wrong at a nursing home in {e(sname)}?</h1>'
+            f'<p class="intro">Start with the home: the nurse in charge, the social worker or the administrator. If that doesn’t solve it, the {e(sname)} long-term care ombudsman can help, for free.</p>'
+            f'<div class="ombc">{"".join(contact)}</div>'
+            f'<h2>What an ombudsman does</h2><p>{OMB_ABOUT}</p>'
+            f'<h2>When to call</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in OMB_WHEN)}</ul>'
+            f'<h2>If someone is in danger</h2><p>Call 911. To report suspected abuse, neglect or exploitation, you can also contact the state agency that inspects nursing homes; the ombudsman can help you reach it.</p>'
+            f'<p class="mini">Contact details checked {e(fd(OMB["checked"]))}'
+            + (f' against <a href="{e(o["source"])}" target="_blank" rel="noopener">this official source</a>' if o.get("source") else "")
+            + '. If a number has changed, please <a href="mailto:' + CONTACT + '">tell us</a>.</p>'
+            f'<p><a href="/{st.lower()}/">Nursing homes in {e(sname)}</a> · <a href="/ombudsman/">Ombudsman programs in every state</a></p></article>')
+    write(path.strip("/") + "/index.html", page(f"{sname} Long-Term Care Ombudsman: Who to Call About a Nursing Home | {BRAND}",
+          f"How to reach the {sname} long-term care ombudsman, a free advocate for nursing home residents and families, and when to call.",
+          path, body, [("Home", "/"), ("Ombudsman", "/ombudsman/"), (sname, path)]))
+    sitemap.append((path, AS_OF))
+    pages += 1
+    omb_index.append(f'<li><a href="{path}">{e(sname)}</a>' + (f' <span>{e(o["phone"])}</span>' if o.get("phone") else "") + "</li>")
+write("ombudsman/index.html", page(f"Who to Call About a Nursing Home Problem: Ombudsman in Every State | {BRAND}",
+      "Every state’s long-term care ombudsman, a free advocate for nursing home residents and families, with phone numbers and when to call.", "/ombudsman/",
+      f'<article class="prose"><h1 class="ph1">Something wrong? Who to call</h1><p class="intro">{OMB_ABOUT}</p></article>'
+      f'<ul class="cities" style="margin-top:24px">{"".join(omb_index)}</ul>', [("Home", "/"), ("Ombudsman", "/ombudsman/")]))
+sitemap.append(("/ombudsman/", AS_OF))
+pages += 1
+
+# ---------------------------------------------------------------- paying for care: Medicare calculator + Medicaid by state
+MC, MF = MCARE, MCAID["federal"]
+RATE = MC["snfCoinsurance"]
+mrules = {k_: (v_ or "").replace("SNF", "skilled nursing facility").replace("days 1-20", "days 1 to 20") for k_, v_ in MC.get("rules", {}).items()}
+med_rows = "".join(
+    f'<tr><td><a href="/{st.lower()}/">{e(STATES.get(st, st))}</a></td><td>'
+    + (f'<a href="{e(m.get("url") or m["apply"])}" target="_blank" rel="noopener">{e(m["program"])}</a>' if (m.get("url") or m.get("apply")) and m.get("program") else e(m.get("program") or "—"))
+    + f'</td><td>{e(m.get("agency") or "")}</td></tr>'
+    for st in sorted(by_state, key=lambda s_: STATES.get(s_, s_)) for m in [MCAID["states"].get(st) or {}])
+PAY = f"""
+<h1 class="ph1">Paying for nursing home care</h1>
+<p class="intro">Most families pay for a nursing home in some mix of three ways: Medicare for a short stay after a hospital visit, Medicaid for long-term care once savings are low, and their own money or long-term care insurance. Here’s how each one works, with {MC["year"]} figures from Medicare.</p>
+<section class="sec" id="medicare"><h2 style="font-size:30px;margin:0 0 6px">What will Medicare pay?</h2>
+<p class="sub">Medicare Part A covers a short stay in a skilled nursing facility, such as rehab after a hospital stay. It doesn’t cover long-term care.</p>
+<form class="calc" id="calc" onsubmit="return false">
+ <label>How many days will the stay last?<input id="cDays" type="number" min="1" max="365" value="30" inputmode="numeric"></label>
+ <label>Days already used in this benefit period <span class="mini">(usually 0)</span><input id="cUsed" type="number" min="0" max="100" value="0" inputmode="numeric"></label>
+ <fieldset><legend>Before the stay</legend>
+  <label class="chk"><input id="cHosp" type="checkbox" checked> Admitted to a hospital as an inpatient for at least 3 days in a row</label>
+  <label class="chk"><input id="cSkill" type="checkbox" checked> A doctor says daily skilled nursing or therapy is needed</label></fieldset>
+</form>
+<div class="calcout" id="calcOut" aria-live="polite"><noscript><p>Days 1 to 20: Medicare pays in full. Days 21 to 100: you pay up to ${RATE:,.2f} a day. After day 100: Medicare pays nothing.</p></noscript></div>
+<ul class="mini rules">
+<li>{e(mrules.get("threeDay") or "")}</li><li>{e(mrules.get("skilled") or "")}</li><li>{e(mrules.get("benefitPeriod") or "")}</li>
+<li>{e(mrules.get("custodial") or "")}</li><li>{e(mrules.get("advantage") or "")}</li></ul>
+<p class="mini">{MC["year"]} amounts, checked {e(fd(MC["checked"]))}. A Medicare supplement (Medigap) plan may pay the daily coinsurance. <a href="{e(MC["link"])}" target="_blank" rel="noopener">Medicare’s page on skilled nursing facility care</a>.</p>
+</section>
+<section class="sec prose" id="medicaid"><h2 style="font-size:30px;margin:0 0 6px">When Medicaid pays</h2>
+<p>Medicaid is the largest payer of long-term nursing home care. It pays for people whose income and savings are low enough and who need a nursing home’s level of care. Each state runs its own program and sets its own limits, so the details differ from state to state.</p>
+<ul>{"".join(f"<li>{e(x)}</li>" for x in MF.get("publicNotes", []))}</ul>
+<p>Not every home accepts Medicaid for every bed. Before moving in, ask whether a resident can stay in the same room if their care is later paid by Medicaid. An elder law attorney or your state’s Medicaid office can explain the rules where you live.</p>
+</section>
+<section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Medicaid programs by state</h2><p class="sub">Each state’s program, linked to its official page on long-term care. Checked {e(fd(MCAID["checked"]))}.</p>
+<div class="scroll book"><table><thead><tr><th>State</th><th>Program</th><th>Run by</th></tr></thead><tbody>{med_rows}</tbody></table></div></section>
+<p class="mini" style="margin-top:22px">This page explains the general rules. It isn’t legal or financial advice; confirm the details with Medicare, your state Medicaid office or an elder law attorney.</p>
+<script>(()=>{{const R={RATE},$=s=>document.getElementById(s),m=n=>'$'+n.toLocaleString('en-US',{{minimumFractionDigits:2,maximumFractionDigits:2}});
+function run(){{const days=Math.max(0,Math.min(365,parseInt($('cDays').value)||0)),used=Math.max(0,Math.min(100,parseInt($('cUsed').value)||0));
+ const o=$('calcOut');if(!$('cHosp').checked||!$('cSkill').checked){{o.innerHTML='<p class="calcbig">Medicare likely won’t pay for this stay.</p><p>Medicare covers a skilled nursing facility stay only after a qualifying inpatient hospital stay and only while daily skilled care is needed. Long-term custodial care is paid out of pocket, by long-term care insurance or by Medicaid. Some Medicare Advantage plans drop the hospital-stay requirement; check with the plan.</p>';return}}
+ let full=0,co=0,none=0;for(let d=used+1;d<=used+days;d++){{if(d<=20)full++;else if(d<=100)co++;else none++}}
+ o.innerHTML=`<p class="calcbig">You could owe up to <b>${{m(co*R)}}</b>${{none?` plus the full cost of ${{none}} ${{none==1?'day':'days'}}`:''}}.</p>
+ <ul><li><b>${{full}}</b> ${{full==1?'day':'days'}} Medicare pays in full</li><li><b>${{co}}</b> ${{co==1?'day':'days'}} at up to ${{m(R)}} a day coinsurance</li><li><b>${{none}}</b> ${{none==1?'day':'days'}} Medicare doesn’t pay for (after day 100)</li></ul>
+ <p class="mini">Medicare pays only while daily skilled care is still needed; many stays end coverage before day 100.</p>`}}
+for(const id of ['cDays','cUsed','cHosp','cSkill'])$(id).addEventListener('input',run);run()}})()</script>
+"""
+write("paying-for-care/index.html", page(f"What Will Medicare Pay for a Nursing Home? Calculator and Medicaid by State | {BRAND}",
+      f"How Medicare, Medicaid and your own money pay for nursing home care, with a {MC['year']} Medicare cost calculator and each state’s Medicaid program.",
+      "/paying-for-care/", PAY + ad(), [("Home", "/"), ("Paying for care", "/paying-for-care/")]))
+sitemap.append(("/paying-for-care/", AS_OF))
+pages += 1
+
+# ---------------------------------------------------------------- moving guide
+# Rules cited here are federal nursing home requirements (42 CFR Part 483); see sources/README.md.
+GUIDE = f"""
+<p class="intro">A move into a nursing home is a big day, for the person moving and for everyone helping. This guide covers what to sort out first, what to pack, and what to expect in the first weeks. Take it a piece at a time.</p>
+<h2>Paperwork to sort out first</h2>
+<ul>
+<li><b>Power of attorney for finances.</b> A durable power of attorney lets someone handle bills, benefits and accounts if the person moving can’t. It has to be signed while they can still make that decision, so start early.</li>
+<li><b>A health care decision-maker.</b> A health care proxy (sometimes called a health care power of attorney), plus any living will or other advance directive. Bring copies; the home will keep one in the chart.</li>
+<li><b>Insurance cards.</b> Medicare, any Medicare Advantage or supplement plan, Medicaid, and long-term care insurance if there is a policy.</li>
+<li><b>A current medication list</b> with doses, plus the names and numbers of every doctor and the preferred pharmacy.</li>
+<li><b>Medicaid, if savings may run out.</b> Medicaid pays for long-term nursing home care for people who qualify, and most states review money given away or moved in the five years before applying. If Medicaid might be needed, ask the state Medicaid office or an elder law attorney before moving money. Our <a href="/paying-for-care/">guide to paying for care</a> has each state’s program.</li>
+</ul>
+<h2>Before you sign the admission agreement</h2>
+<p>Read it before move-in day if you can, and ask for a copy to keep. Two federal rules are worth knowing:</p>
+<ul>
+<li>A Medicare- or Medicaid-certified home can’t require a family member to guarantee payment as a condition of admission. If you sign, you can sign as the resident’s representative, using the resident’s own money, without promising to pay from yours.</li>
+<li>A home can’t ask a resident to give up their right to Medicare or Medicaid benefits.</li>
+</ul>
+<p>Ask what the daily rate includes, what costs extra (such as hair care, phone or cable), and how much notice the home gives before rates change.</p>
+<h2>What to pack</h2>
+<ul>
+<li><b>Clothing for about a week,</b> easy to put on and wash: elastic waists, cardigans, non-slip shoes and slippers. Ask how the home labels clothing; many label it for you.</li>
+<li><b>Glasses, hearing aids and dentures,</b> each labeled, plus spare batteries and a case for each.</li>
+<li><b>Things that make the room feel like home:</b> photos, a favorite blanket or quilt, a small lamp, a calendar and a clock. Ask about space and fire rules before bringing furniture.</li>
+<li><b>A phone or tablet with a long charging cord,</b> and a list of family phone numbers written out large.</li>
+<li><b>Leave valuables at home.</b> Ask the home to make a written list of what you bring, and keep your own photo of each item.</li>
+</ul>
+<h2>The first day</h2>
+<ul>
+<li>Meet the nurse and aides who will provide day-to-day care, and the social worker, who is often the best person to call with questions.</li>
+<li>Share a one-page “about me”: preferred name, daily routine, foods, faith, what helps on a hard day, and what they love to talk about.</li>
+<li>Make sure the home has the medication list, the advance directive and a family contact who can be reached any time.</li>
+</ul>
+<h2>The first weeks</h2>
+<ul>
+<li><b>The care plan.</b> The home must make a starting care plan within 48 hours, finish a full assessment within 14 days, and then write a complete care plan. Ask when the first care plan meeting is; residents and families have a right to take part.</li>
+<li><b>Visit at different times,</b> including evenings and a weekend, and get to know the staff by name.</li>
+<li><b>Expect a hard stretch.</b> Many people need a few weeks to settle in. Tell the staff what you notice; small changes in routine often help.</li>
+<li><b>Know who to call.</b> Start with the nurse or social worker. If a problem isn’t solved, every state has a free long-term care ombudsman who helps residents and families. <a href="/ombudsman/">Find your state’s ombudsman</a>.</li>
+</ul>
+<h2>Look after yourself, too</h2>
+<p>Helping someone move is hard work, and mixed feelings are normal. Ask whether the home has a family council, where relatives meet and share what works. You don’t have to do all of this alone.</p>
+<p class="mini">These are general pointers, not legal or medical advice. Rules for admission agreements and care plans come from federal nursing home requirements (42 CFR Part 483). States can add their own.</p>
+"""
+write("moving-guide/index.html", page(f"Moving Into a Nursing Home: A Checklist for Families | {BRAND}",
+      "What to sort out, pack and expect when a parent moves into a nursing home: paperwork, the admission agreement, the first day and the first weeks.",
+      "/moving-guide/", f'<article class="prose"><h1 class="ph1">Moving into a nursing home</h1>{GUIDE}</article>{ad()}',
+      [("Home", "/"), ("Moving guide", "/moving-guide/")]))
+sitemap.append(("/moving-guide/", AS_OF))
+pages += 1
 
 # ---------------------------------------------------------------- About, Privacy, Terms
 mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
