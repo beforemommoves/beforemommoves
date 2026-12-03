@@ -88,7 +88,7 @@ The prototype is a single page that opens homes at `#h-<CCN>` and compare at `#c
 
 ## Priority 2: features Wes approved in principle (built Dec 3, 2026 except alerts)
 
-Built: `/paying-for-care/` (Medicare calculator + Medicaid by state), a printable tour checklist on every home page (button prints a one-page checklist; print CSS in build_pages.py), "Who owns this home" on every home page (CMS Ownership + Change of Ownership files), `/chains/` (one page per Medicare chain, CMS Chain Performance Measures), `/ombudsman/` (one page per state), `/citations/` (one page per tag), `/moving-guide/`, and a "Help in <state>" box on state pages. Not built: email alerts (#7) and the email signup on the checklist, which need an email provider (Wes).
+Built: `/paying-for-care/` (Medicare calculator + Medicaid by state), a printable tour checklist on every home page (button prints a one-page checklist; print CSS in build_pages.py), "Who owns this home" on every home page (CMS Ownership + Change of Ownership files), `/chains/` (one page per Medicare chain, CMS Chain Performance Measures), `/ombudsman/` (one page per state), `/citations/` (one page per tag), `/moving-guide/`, and a "Help in <state>" box on state pages. Not built: email alerts (#7) and the email signup on the checklist, which need an email provider (Wes). On Dec 3, 2026 Wes chose to skip alerts for now; don't build them unless he asks.
 
 Original list:
 
