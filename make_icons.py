@@ -71,11 +71,14 @@ if __name__ == "__main__":
     (OUT / "apple-touch-icon.png").write_bytes(render(180))
     for n in (192, 512):
         (OUT / f"icon-{n}.png").write_bytes(render(n))
+    # Android crops maskable icons to circles and other shapes: keep the mark inside the central safe circle.
+    (OUT / "icon-maskable-512.png").write_bytes(render(512, scale=0.6))
     (OUT / "site.webmanifest").write_text(json.dumps({
-        "name": "Before Mom Moves", "short_name": "Before Mom Moves",
+        "id": "/", "name": "Before Mom Moves", "short_name": "Before Mom Moves",
         "description": "Every U.S. nursing home's Medicare inspection record, before your first visit.",
         "start_url": "/", "scope": "/", "display": "standalone",
         "background_color": "#f6f5fb", "theme_color": "#4b53c4",
-        "icons": [{"src": f"/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": "any maskable"} for n in (192, 512)],
+        "icons": [{"src": f"/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": "any"} for n in (192, 512)]
+        + [{"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
     }, indent=1) + "\n")
     print("icons written to", OUT)

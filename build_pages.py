@@ -162,6 +162,20 @@ EXTRA_CSS = """
 .sq{display:flex;flex-wrap:wrap;gap:8px;max-width:560px;margin-top:22px}
 .sq input{flex:1 1 220px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:18px;min-height:52px;background:var(--card)}
 .prose{max-width:68ch}.prose h2{font-size:clamp(24px,2.6vw,30px);margin:38px 0 8px}.prose p{margin:0 0 14px}.prose a{color:var(--act);text-underline-offset:3px}
+.ga{max-width:640px}.ga-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:0 0 16px}
+.ga-box h2{font-size:clamp(22px,2.4vw,26px);margin:0 0 8px}.ga-box p{margin:0 0 10px}.ga-box ol{margin:0;padding-left:1.3em}.ga-box li{margin:0 0 8px}
+.ga-key{display:inline-block;border:1px solid var(--line);background:var(--tint);border-radius:7px;padding:0 7px;font-weight:600;white-space:nowrap}
+.ga-icon{vertical-align:-3px}.ga-alt,.ga-note{color:var(--soft);font-size:15px}.ga-hero{display:flex;gap:18px;align-items:center;margin:0 0 22px}
+.ga-hero img{width:84px;height:84px;border-radius:19px;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.gbtn{border:0;border-radius:12px;background:var(--act);color:var(--actink);font:600 17px/1 Lexend,sans-serif;padding:0 22px;min-height:52px;cursor:pointer}
+.gbtn.ghost{background:transparent;color:var(--act);border:1.5px solid var(--act)}.ga-share{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.ga-only,.ga-sam,.ga-other,.ga-mac,.ga-pc{display:none}
+.ga[data-mode] .ga-and,.ga[data-mode] .ga-ios{display:none}
+.ga[data-mode=installed] .ga-done,.ga[data-mode=inapp] .ga-inapp,.ga[data-mode=desktop] .ga-desk,.ga[data-mode=android] .ga-and,.ga[data-mode=ios] .ga-ios{display:block}
+.ga[data-browser=samsung] .ga-sam,.ga[data-browser=chrome] .ga-ios .ga-other,.ga[data-browser=edge] .ga-ios .ga-other,.ga[data-browser=firefox] .ga-ios .ga-other{display:block}
+.ga[data-browser=samsung] .ga-chr,.ga[data-browser=chrome] .ga-ios .ga-saf,.ga[data-browser=edge] .ga-ios .ga-saf,.ga[data-browser=firefox] .ga-ios .ga-saf{display:none}
+.ga[data-mode=desktop][data-browser=safari] .ga-mac{display:block}.ga[data-mode=desktop].has-prompt .ga-pc{display:block}
+.ga.has-prompt .ga-and ol{display:none}
 .sq button{border:0;border-radius:12px;background:var(--act);color:var(--actink);font-weight:600;padding:0 22px;min-height:52px;cursor:pointer;font-size:17px}
 """
 CSS = base_css + "\n" + EXTRA_CSS
@@ -255,7 +269,7 @@ def page(title, desc, path, body, crumbs, extra_ld=(), noindex=False):
 <footer class="band"><div class="wrap">
  <p>Source: Centers for Medicare &amp; Medicaid Services (CMS), Nursing Home Provider Data Catalog: Provider Information, Health Deficiencies and Penalties. Data as of {e(fd(AS_OF))}.</p>
  <p><span class="brandTxt">Before Mom Moves</span> is an independent site and is not affiliated with CMS, Medicare or any nursing home. Records are shown as published and may contain errors. This site does not give medical or legal advice. Always confirm details with the facility and on Medicare.gov.</p>
- <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a></p>
+ <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
 </div></footer>
 {TRAY}
 <script src="/assets/pages.js?v={VER}" defer></script>
@@ -513,6 +527,45 @@ for slug_, (h1, desc, body) in INFO.items():
           f'<article class="prose"><h1 class="ph1">{e(h1)}</h1>{body}</article>', [("Home", "/"), (h1, path)]))
     sitemap.append((path, AS_OF))
     pages += 1
+
+# ---------------------------------------------------------------- /app/: "Get the app" (not in the sitemap)
+APP_URL = BASE + "/app/"
+SHARE_SVG = ('<svg class="ga-icon" viewBox="0 0 20 24" width="16" height="19" role="img" aria-label="Share button">'
+             '<path d="M10 2v13M5.5 6.5 10 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+             '<path d="M6.5 10H3.5v12h13V10h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>')
+K = lambda t: f'<b class="ga-key">{t}</b>'
+INSTALL_BTN = '<p class="ga-install" hidden><button type="button" class="gbtn ga-install">Add to home screen</button></p>'
+app_body = f"""
+<div class="ga-hero"><img src="/apple-touch-icon.png" alt="" width="84" height="84"><div>
+<h1 class="ph1">Get the app</h1>
+<p class="intro" style="margin-top:6px">Put <span class="brandTxt">Before Mom Moves</span> on your home screen. One tap opens any nursing home’s Medicare record, no app store needed.</p></div></div>
+<div class="ga" id="ga" data-url="{APP_URL}">
+<section class="ga-box ga-only ga-done" aria-live="polite"><h2>You’re all set</h2>
+ <p>The app is on your home screen. Tap its icon any time to look up a nursing home.</p><p><a href="/">Search nursing homes</a> · <a href="/#states">Browse by state</a></p></section>
+<section class="ga-box ga-only ga-inapp"><h2>Open this page in your browser first</h2>
+ <p>You’re reading this inside <span id="gaInApp">another app</span>, which can’t add icons to your home screen. Tap the menu ({K("⋯")} or {K("⋮")}) and choose {K("Open in browser")} (it may say {K("Open in Safari")} or {K("Open in Chrome")}). Or copy the link below and paste it into your browser.</p></section>
+<section class="ga-box ga-only ga-desk"><h2>Open this on your phone</h2>
+ <p>On your phone, go to <b>beforemommoves.com/app</b> and follow the steps there. Or use the button below to send the link to yourself.</p>
+ <div class="ga-mac"><p>To put it in this Mac’s Dock: in Safari, choose {K("File")} → {K("Add to Dock")}, then click {K("Add")}.</p></div>
+ <div class="ga-pc"><p>Or add it to this computer:</p>{INSTALL_BTN}</div></section>
+<section class="ga-box ga-and"><h2>On Android</h2>
+ {INSTALL_BTN}
+ <ol class="ga-chr"><li>Tap the menu {K("⋮")} at the top right of Chrome.</li><li>Tap {K("Add to Home screen")} or {K("Install app")}.</li><li>Tap {K("Install")} (or {K("Add")}).</li></ol>
+ <ol class="ga-sam"><li>Tap the menu {K("☰")} at the bottom right.</li><li>Tap {K("Add page to")}, then {K("Home screen")}.</li><li>Tap {K("Add")}.</li></ol></section>
+<section class="ga-box ga-ios"><h2 id="gaIosH">On iPhone or iPad</h2>
+ <p class="ga-note">Apple doesn’t allow an install button, so it takes three taps:</p>
+ <ol class="ga-saf"><li>Tap {K("⋯")} beside the address bar, then {K("Share")}. <span class="ga-alt" id="gaIosAlt">On older iPhones, tap the Share button {SHARE_SVG} in the toolbar instead.</span></li>
+  <li>Scroll down and tap {K("Add to Home Screen")} (it may be under {K("View More")}).</li><li>Leave {K("Open as Web App")} on, and tap {K("Add")}.</li></ol>
+ <ol class="ga-other"><li>In <span id="gaIosApp">your browser</span>, tap the Share button {SHARE_SVG} beside the address bar (in Firefox, it is in the {K("☰")} menu).</li>
+  <li>Tap {K("Add to Home Screen")}.</li><li>Tap {K("Add")}.</li></ol></section>
+<p class="ga-share"><button type="button" class="gbtn" id="gaShare" hidden>Share this page</button><button type="button" class="gbtn ghost" id="gaCopy">Copy link</button></p>
+</div>
+<script src="/assets/app.js?v={hashlib.sha1(open(os.path.join(ROOT, 'app_install.js'), 'rb').read()).hexdigest()[:8]}" defer></script>
+"""
+shutil.copyfile(os.path.join(ROOT, "app_install.js"), os.path.join(SITE, "assets", "app.js"))
+write("app/index.html", page(f"Get the app | {BRAND}", f"Add {BRAND} to your phone’s home screen: one tap opens any nursing home’s Medicare inspection record.",
+      "/app/", app_body, [("Home", "/"), ("Get the app", "/app/")]))
+pages += 1
 
 # ---------------------------------------------------------------- 404, robots, sitemap, ads.txt
 if ADS_ON:

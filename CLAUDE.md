@@ -46,6 +46,8 @@ Wes reviewed five directions and chose the purple "sentence" design, refined. Sc
 site/index.html        The whole app (HTML, CSS and JS in one file). Prototype from claude.ai.
 site/data/index.json   All homes, compact: [ccn,name,city,state,zip,overall,lat,lon,flags,citations,harm,fines,beds] + asOf + national medians
 make_icons.py          Draws the logo's icons into site/ (favicon.svg/.ico, apple-touch-icon.png, icon-192/512.png, site.webmanifest). Run by hand after a logo change; outputs are committed.
+app_install.js         The /app ("Get the app") page's script: device detection + install steps. build_pages.py copies it to site/assets/app.js.
+check_install_detect.mjs  `node check_install_detect.mjs` tests that detection against real user-agent strings (must say "All correct."). Re-check Apple's Add to Home Screen steps when iOS changes.
 site/data/tags.json    249 citation tags: [tag, categoryIndex, description]
 site/data/states/XX.json  Per-state detail: homes, citations [date,tagIdx,severity,flags,status,corrected], penalties
 site/data/zips.json    33,791 ZIP centroids (Census Gazetteer) for ZIP search
