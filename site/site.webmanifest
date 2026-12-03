@@ -1,0 +1,24 @@
+{
+ "name": "Before Mom Moves",
+ "short_name": "Before Mom Moves",
+ "description": "Every U.S. nursing home's Medicare inspection record, before your first visit.",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#f6f5fb",
+ "theme_color": "#4b53c4",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
