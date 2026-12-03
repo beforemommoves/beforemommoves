@@ -21,7 +21,7 @@ BASE = os.environ.get("SITE_URL", "https://beforemommoves.com").rstrip("/")
 BRAND = "Before Mom Moves"
 PAGE = 8  # homes shown before "Show more", per Wes
 CONTACT = "hello@beforemommoves.com"  # set up with Cloudflare Email Routing (Wes)
-UPDATED = "December 1, 2026"           # last change to the About, Privacy and Terms wording
+UPDATED = "December 3, 2026"           # last change to the About, Privacy and Terms wording
 # Ads stay off until Wes has an AdSense account. Then set these two (repo Settings > Secrets and variables > Actions > Variables).
 # Use manual ad units only; leave Google's "Auto ads" off so ads never land inside a home's record or next to a warning.
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "").strip()   # e.g. ca-pub-1234567890123456
@@ -276,6 +276,8 @@ def ad():
     return ""
 
 
+# Cloudflare Web Analytics: counts visits without cookies. The token is public (it's in every page). Remove to turn off.
+ANALYTICS = '<!-- Cloudflare Web Analytics (no cookies) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "fac741fbc3bd469b9a542fca6bdea809"}\'></script>'
 ORG = {"@type": "Organization", "@id": BASE + "/#org", "name": BRAND, "url": BASE + "/"}
 
 
@@ -319,6 +321,7 @@ def page(title, desc, path, body, crumbs, extra_ld=(), noindex=False):
 </div></footer>
 {TRAY}
 <script src="/assets/pages.js?v={VER}" defer></script>
+{ANALYTICS}
 </body>
 </html>
 """
@@ -874,7 +877,7 @@ INFO = {
 <h2>Advertising and cookies</h2>
 {"<p>This site shows ads from Google and its partners. They" if ads_now else "<p>We plan to show ads on this site. When we do, ads will come from Google and its partners, who"} may use cookies and similar technologies to show ads based on your visits to this and other websites. You can learn how Google uses this information at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> and manage ad personalization at <a href="https://myadcenter.google.com/">myadcenter.google.com</a>. Visitors in places with consent or opt-out rules, including the European Economic Area, the United Kingdom and several U.S. states, {"are" if ads_now else "will be"} asked for their choice on their first visit.</p>
 <h2>Services that deliver the site</h2>
-<p>The site is hosted on GitHub Pages; its domain names and the location helper run on Cloudflare. Like any web host, they process your internet address to deliver pages and to protect against abuse. The site’s fonts come from Google Fonts, so your browser requests them from Google. {BRAND} does not currently use any visitor analytics; if we add them, we will update this page.</p>
+<p>The site is hosted on GitHub Pages; its domain names and the location helper run on Cloudflare. Like any web host, they process your internet address to deliver pages and to protect against abuse. The site’s fonts come from Google Fonts, so your browser requests them from Google. {BRAND} counts visits with Cloudflare Web Analytics, which doesn’t use cookies or track you across other sites; it tells us which pages are read, roughly where visitors are and what kind of device they use, but not who they are.</p>
 <h2>Links to other sites</h2>
 <p>Home pages link to Medicare.gov and Google Maps. Those sites have their own privacy policies.</p>
 <h2>Children</h2>

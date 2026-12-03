@@ -412,5 +412,6 @@ addEventListener('hashchange',route);
 getJSON('/data/index.json').then(d=>{IDX=d;prep();try{const q=new URL(location.href).searchParams.get('q');if(q)$('#q').value=q}catch(e){}cmp=cmp.filter(k=>byCcn[k]);tray();$('#load').hidden=true;run();route();autoNear()}).catch(()=>{$('#load').textContent='The nursing home data could not be loaded. Please refresh the page.';$('#count').textContent='Data unavailable'});
 }
 </script>
+<!-- Cloudflare Web Analytics (no cookies) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fac741fbc3bd469b9a542fca6bdea809"}'></script>
 </body>
 </html>
