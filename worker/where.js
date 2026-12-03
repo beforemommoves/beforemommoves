@@ -1,6 +1,6 @@
 // Before Mom Moves: approximate-location helper (Cloudflare Worker).
-// Route it at beforemommoves.com/where and beforedadmoves.com/where, then set
-// GEO_URL = '/where' in index.html. It reads Cloudflare's own estimate of where
+// Deployed (see wrangler.toml) as a Worker custom domain at https://geo.beforemommoves.com/,
+// which GEO_URL in index.html points at. It reads Cloudflare's own estimate of where
 // the request came from (no browser prompt, nothing stored) and returns:
 //   { country, regionCode, region, city, latitude, longitude }
 // The page uses regionCode to open on the visitor's state and the coordinates

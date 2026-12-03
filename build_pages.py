@@ -479,7 +479,7 @@ INFO = {
 <h2>Advertising and cookies</h2>
 {"<p>This site shows ads from Google and its partners. They" if ads_now else "<p>We plan to show ads on this site. When we do, ads will come from Google and its partners, who"} may use cookies and similar technologies to show ads based on your visits to this and other websites. You can learn how Google uses this information at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> and manage ad personalization at <a href="https://myadcenter.google.com/">myadcenter.google.com</a>. Visitors in places with consent or opt-out rules, including the European Economic Area, the United Kingdom and several U.S. states, {"are" if ads_now else "will be"} asked for their choice on their first visit.</p>
 <h2>Services that deliver the site</h2>
-<p>The site is hosted on GitHub Pages and delivered through Cloudflare. Like any web host, they process your internet address to deliver pages and to protect against abuse. The site’s fonts come from Google Fonts, so your browser requests them from Google. {BRAND} does not currently use any visitor analytics; if we add them, we will update this page.</p>
+<p>The site is hosted on GitHub Pages; its domain names and the location helper run on Cloudflare. Like any web host, they process your internet address to deliver pages and to protect against abuse. The site’s fonts come from Google Fonts, so your browser requests them from Google. {BRAND} does not currently use any visitor analytics; if we add them, we will update this page.</p>
 <h2>Links to other sites</h2>
 <p>Home pages link to Medicare.gov and Google Maps. Those sites have their own privacy policies.</p>
 <h2>Children</h2>

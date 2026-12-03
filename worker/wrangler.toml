@@ -1,0 +1,9 @@
+# Before Mom Moves location helper. Deploy with: npx wrangler deploy  (from this folder)
+# Served at https://geo.beforemommoves.com/ as a Worker custom domain, because the main site's DNS
+# records point straight at GitHub Pages (not proxied), so a /where route on beforemommoves.com would never run.
+name = "bmm-where"
+main = "where.js"
+compatibility_date = "2026-12-01"
+account_id = "975f2dad7c9c2cb15a30a2a2cca73675"
+workers_dev = false
+routes = [{ pattern = "geo.beforemommoves.com", custom_domain = true }]

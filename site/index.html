@@ -299,7 +299,7 @@ const saveCmp=()=>{try{sessionStorage.setItem('bmm-cmp',JSON.stringify(cmp))}cat
 const PAGE=8;
 // Live site: point this at the location helper (the Cloudflare Worker). It should return JSON with
 // country, regionCode, city, latitude and longitude from request.cf. Empty = ask the visitor instead.
-const GEO_URL='';
+const GEO_URL='https://geo.beforemommoves.com/';
 
 function dots(n,big){if(!n)return '<span class="mini">Not rated</span>';return `<span class="dots" role="img" aria-label="${n} of 5 stars"${big?' style="gap:4px"':''}>${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"${big?' style="width:16px;height:16px"':''}></i>`).join('')}</span>`}
 function flagChips(fl,harm){const c=[];if(fl&1)c.push('<span class="chip bad">Abuse citation</span>');if(fl&2)c.push('<span class="chip bad">Special Focus Facility</span>');if(fl&4)c.push('<span class="chip warn">Special Focus candidate</span>');if(harm)c.push(`<span class="chip warn">${harm} harm-level ${pl(harm,'citation','citations')}</span>`);return c.join('')}

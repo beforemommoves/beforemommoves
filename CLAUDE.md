@@ -106,7 +106,7 @@ The prototype is a single page that opens homes at `#h-<CCN>` and compare at `#c
 3. Settings → Pages → Source: GitHub Actions. Run the workflow manually once.
 4. DNS for beforemommoves.com at Cloudflare: A records 185.199.108.153, .109, .110, .111 and `www` CNAME → `<user>.github.io` (DNS only, grey cloud, while GitHub issues the certificate). Add `site/CNAME` containing `beforemommoves.com`. Turn on Enforce HTTPS.
 5. beforedadmoves.com: Cloudflare redirect rule → `https://beforemommoves.com/?for=dad` (proxied).
-6. Deploy `worker/where.js` as a Worker and serve it at `https://beforemommoves.com/where`, mirroring exactly how Kitchen Snitches serves its `/where` today (check its Cloudflare DNS proxy setting and Worker route, and copy that). Then set `const GEO_URL='/where'` in `site/index.html`. Test: on the live site, the arrival list should open on your own state.
+6. ~~Deploy the location Worker~~ Done (Dec 3, 2026): `worker/where.js` runs as Worker `bmm-where` at `https://geo.beforemommoves.com/` (a Worker custom domain, because the main site's DNS points straight at GitHub Pages, unproxied, so a `/where` route would never run). `GEO_URL` in `site/index.html` points there. Redeploy with `npx wrangler deploy` from `worker/`.
 7. **(Wes)** Google Search Console: verify the domain, submit the sitemap.
 8. Check the live site on a phone, in dark mode, and with each of Mom / Dad / Me before telling Wes it's done.
 
