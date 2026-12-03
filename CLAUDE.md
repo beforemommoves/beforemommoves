@@ -50,6 +50,7 @@ content/tag_explanations.json  Everyday-words explanation of each citation tag (
 make_icons.py          Draws the logo's icons into site/ (favicon.svg/.ico, apple-touch-icon.png, icon-192/512.png, site.webmanifest). Run by hand after a logo change; outputs are committed.
 app_install.js         The /app ("Get the app") page's script: device detection + install steps. build_pages.py copies it to site/assets/app.js.
 check_install_detect.mjs  `node check_install_detect.mjs` tests that detection against real user-agent strings (must say "All correct."). Re-check Apple's Add to Home Screen steps when iOS changes.
+check_site.py          Daily health check of the live site (pages, sample home pages, data freshness vs CMS, redirects, certificate, Worker, last build, yearly source re-checks). Last line: WEBSITE IS WORKING / ERRORS WITH WEBSITE. A desktop-app scheduled task (beforemommoves-daily-check) runs it every morning at 7 and alerts Wes in one line.
 site/data/tags.json    249 citation tags: [tag, categoryIndex, description]
 site/data/states/XX.json  Per-state detail: homes, citations [date,tagIdx,severity,flags,status,corrected], penalties
 site/data/zips.json    33,791 ZIP centroids (Census Gazetteer) for ZIP search
