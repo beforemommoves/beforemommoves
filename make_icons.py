@@ -74,7 +74,7 @@ if __name__ == "__main__":
     # Android crops maskable icons to circles and other shapes: keep the mark inside the central safe circle.
     (OUT / "icon-maskable-512.png").write_bytes(render(512, scale=0.6))
     (OUT / "site.webmanifest").write_text(json.dumps({
-        "id": "/", "name": "Before Mom Moves", "short_name": "Before Mom Moves",
+        "id": "/", "name": "Before Mom Moves", "short_name": "Moving Mom",
         "description": "Every U.S. nursing home's Medicare inspection record, before your first visit.",
         "start_url": "/", "scope": "/", "display": "standalone",
         "background_color": "#f6f5fb", "theme_color": "#4b53c4",
