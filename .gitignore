@@ -6,6 +6,7 @@ site/[a-z][a-z]/
 site/assets/
 site/sitemap*.xml
 site/robots.txt
+site/llms.txt
 site/404.html
 site/about/
 site/privacy/

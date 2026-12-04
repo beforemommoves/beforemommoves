@@ -969,5 +969,27 @@ for i, ch in enumerate(chunks, 1):
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"<sitemap><loc>{BASE}/sitemap-{i}.xml</loc><lastmod>{AS_OF}</lastmod></sitemap>\n" for i in range(1, len(chunks) + 1)) + "</sitemapindex>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+# Short guide to the site for AI tools (llmstxt.org).
+write("llms.txt", f"""# Before Mom Moves
+
+> Every U.S. nursing home's Medicare inspection record, star ratings, staffing and fines, from CMS Care Compare data: {len(PATH):,} homes in {len(by_state)} states and territories, one page per home. Data as of {AS_OF}.
+
+Each home's page shows its inspection citations, ratings, staffing levels and penalties as published by the Centers for Medicare & Medicaid Services. CMS's records are the final word.
+
+## Guides for families
+- [Moving into a nursing home: a checklist]({BASE}/moving-guide/)
+- [What Medicare pays for a nursing home, and Medicaid by state]({BASE}/paying-for-care/)
+- [Who to call about a nursing home problem: ombudsman in every state]({BASE}/ombudsman/)
+- [Nursing home citations explained]({BASE}/citations/)
+- [Nursing home chains: who runs which homes]({BASE}/chains/)
+
+## Find a home
+- [Search all nursing homes]({BASE}/)
+- [Sitemap of every state, city and home page]({BASE}/sitemap.xml)
+- [About the data]({BASE}/about/)
+
+## Source
+- [CMS Care Compare: nursing homes](https://www.medicare.gov/care-compare/?providerType=NursingHome)
+""")
 
 print(f"{pages:,} pages ({len(PATH):,} homes, {len(city_homes):,} cities, {len(by_state)} states), {len(sitemap):,} sitemap URLs in {len(chunks)} file(s)")
