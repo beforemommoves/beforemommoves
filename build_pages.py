@@ -954,6 +954,38 @@ write("app/index.html", page(f"Get the app | {BRAND}", f"Add {BRAND} to your pho
       "/app/", app_body, [("Home", "/"), ("Get the app", "/app/")]))
 pages += 1
 
+# ---------------------------------------------------------------- /this-month.json (read by protectmyinterests.org/this-month/)
+# Inspections (a home + an inspection date) from the citations and each home's latest standard inspection date.
+# CMS dates lag, so the 30-day window ends on the newest inspection date in the data, not today.
+# Neutral facts only: no citation counts, ratings or fines here.
+import datetime as _dt
+insp = set()
+for st, S in state_detail.items():
+    for k in by_state[st]:
+        insp.update((k, c[0]) for c in S["cit"].get(k, []) if c[0])
+        if S["homes"][k].get("survey"):
+            insp.add((k, S["homes"][k]["survey"]))
+newest = max(d for _, d in insp)
+start = (_dt.date.fromisoformat(newest) - _dt.timedelta(days=29)).isoformat()
+window = sorted((x for x in insp if start <= x[1] <= newest), key=lambda x: (x[1], R[x[0]]["n"]), reverse=True)
+items, shown = [], set()
+for k, d in window:
+    if k in shown:
+        continue
+    shown.add(k)
+    n = R[k]["n"]
+    items.append({"title": n if len(n) <= 90 else n[:89].rstrip() + "…", "detail": f'{R[k]["c"]}, {R[k]["s"]}',
+                  "source": "CMS", "date": d, "date_label": "Inspected", "url": BASE + PATH[k]})
+    if len(items) == 5:
+        break
+nd = _dt.date.fromisoformat(newest)
+write("this-month.json", json.dumps({
+    "version": 1, "site": BRAND, "site_url": BASE + "/",
+    "generated_at": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "data_as_of": newest, "window_days": 30, "count": len(window),
+    "count_label": f"nursing home inspections in the 30 days ending {nd:%B} {nd.day}, {nd.year}, in Medicare’s latest data",
+    "items": items, "all_url": BASE + "/"}, ensure_ascii=False, indent=1) + "\n")
+
 # ---------------------------------------------------------------- 404, robots, sitemap, ads.txt
 if ADS_ON:
     write("ads.txt", f"google.com, {ADSENSE_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
