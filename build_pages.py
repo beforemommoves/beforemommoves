@@ -318,6 +318,10 @@ def page(title, desc, path, body, crumbs, extra_ld=(), noindex=False):
  <p>Source: Centers for Medicare &amp; Medicaid Services (CMS), Nursing Home Provider Data Catalog: Provider Information, Health Deficiencies and Penalties. Data as of {e(fd(AS_OF))}.</p>
  <p><span class="brandTxt">Before Mom Moves</span> is an independent site and is not affiliated with CMS, Medicare or any nursing home. Records are shown as published and may contain errors. This site does not give medical or legal advice. Always confirm details with the facility and on Medicare.gov.</p>
  <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/paying-for-care/">Paying for care</a> · <a href="/moving-guide/">Moving guide</a> · <a href="/ombudsman/">Who to call</a> · <a href="/citations/">Citations explained</a> · <a href="/chains/">Chains</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
+ <p><a class="pmi-badge" href="https://protectmyinterests.org/" title="Protect My Interests: a network of public-records sites">
+  <span class="pmi-badge__stamp" aria-hidden="true">P</span>
+  <span class="pmi-badge__text">Part of the <b>PROTECT MY INTERESTS</b> network</span>
+</a></p>
 </div></footer>
 {TRAY}
 <script src="/assets/pages.js?v={VER}" defer></script>
