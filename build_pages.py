@@ -159,7 +159,7 @@ with open(os.path.join(DATA, "index.json"), "w", encoding="utf-8") as fh:
     json.dump(IDX, fh, separators=(",", ":"), ensure_ascii=False)
 
 # ---------------------------------------------------------------- clean old output
-GENERATED_DIRS = {"chains", "citations", "ombudsman", "paying-for-care", "moving-guide"}
+GENERATED_DIRS = {"chains", "this-month", "citations", "ombudsman", "paying-for-care", "moving-guide"}
 for name in os.listdir(SITE):
     p = os.path.join(SITE, name)
     if (re.fullmatch(r"[a-z]{2}", name) and os.path.isdir(p)) or re.fullmatch(r"sitemap(-\d+)?\.xml", name) or name in GENERATED_DIRS:
@@ -317,7 +317,7 @@ def page(title, desc, path, body, crumbs, extra_ld=(), noindex=False):
 <footer class="band"><div class="wrap">
  <p>Source: Centers for Medicare &amp; Medicaid Services (CMS), Nursing Home Provider Data Catalog: Provider Information, Health Deficiencies and Penalties. Data as of {e(fd(AS_OF))}.</p>
  <p><span class="brandTxt">Before Mom Moves</span> is an independent site and is not affiliated with CMS, Medicare or any nursing home. Records are shown as published and may contain errors. This site does not give medical or legal advice. Always confirm details with the facility and on Medicare.gov.</p>
- <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/paying-for-care/">Paying for care</a> · <a href="/moving-guide/">Moving guide</a> · <a href="/ombudsman/">Who to call</a> · <a href="/citations/">Citations explained</a> · <a href="/chains/">Chains</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
+ <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/paying-for-care/">Paying for care</a> · <a href="/moving-guide/">Moving guide</a> · <a href="/ombudsman/">Who to call</a> · <a href="/citations/">Citations explained</a> · <a href="/chains/">Chains</a> · <a href="/this-month/">What changed this month</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
  <p><a class="pmi-badge" href="https://protectmyinterests.org/" title="Protect My Interests: a network of public-records sites">
   <span class="pmi-badge__stamp" aria-hidden="true">P</span>
   <span class="pmi-badge__text">Part of the <b>PROTECT MY INTERESTS</b> network</span>
@@ -520,6 +520,9 @@ for st in sorted(by_state):
             chain_homes[h["chainId"]].append(k)
 
 # ---------------------------------------------------------------- city pages
+# Towns with fewer than CITY_MIN homes still get a page (links keep working), but it is marked noindex and left
+# out of the sitemap: a one- or two-home list repeats the home's own page and reads as thin content to Google/AdSense.
+CITY_MIN = 3
 for (st, cs), ks in sorted(city_homes.items()):
     cname, sname, path = city_name[(st, cs)], STATES.get(st, st), f"/{st.lower()}/{cs}/"
     n = len(ks)
@@ -533,8 +536,9 @@ for (st, cs), ks in sorted(city_homes.items()):
             + (f'. Medicare ratings here range from {min(rated)} to {max(rated)} stars.' if len(rated) > 1 and min(rated) != max(rated) else "."))
     write(path.strip("/") + "/index.html",
           page(f"Nursing Homes in {cname}, {st}: Inspection Records | {BRAND}", desc, path, body,
-               [("Home", "/"), (sname, f"/{st.lower()}/"), (cname, path)]))
-    sitemap.append((path, AS_OF))
+               [("Home", "/"), (sname, f"/{st.lower()}/"), (cname, path)], noindex=n < CITY_MIN))
+    if n >= CITY_MIN:
+        sitemap.append((path, AS_OF))
     pages += 1
 
 # ---------------------------------------------------------------- state pages
@@ -986,6 +990,103 @@ write("this-month.json", json.dumps({
     "count_label": f"nursing home inspections in the 30 days ending {nd:%B} {nd.day}, {nd.year}, in Medicare’s latest data",
     "items": items, "all_url": BASE + "/"}, ensure_ascii=False, indent=1) + "\n")
 
+# ---------------------------------------------------------------- /this-month/: what's new in Medicare's latest data
+# Rebuilt with every data refresh. Each part uses a 30-day window ending on the newest date in that part of the data,
+# because Medicare publishes inspections, fines and sales weeks after they happen. Facts only, as published.
+def _win(dates, days=30):
+    end = max(dates) if dates else None
+    if not end:
+        return None, None
+    return (_dt.date.fromisoformat(end) - _dt.timedelta(days=days - 1)).isoformat(), end
+
+def _rng(a, b):
+    da, db = _dt.date.fromisoformat(a), _dt.date.fromisoformat(b)
+    return f"{da:%B} {da.day} to {db:%B} {db.day}, {db.year}" if da.year == db.year else f"{fd(a)} to {fd(b)}"
+
+def _home(k):
+    r = R[k]
+    return f'<a href="{PATH[k]}">{e(r["n"])}</a><div class="mini">{e(r["c"])}, {e(r["s"])}</div>'
+
+i_start, i_end = start, newest
+win_insp = {x for x in insp if i_start <= x[1] <= i_end}
+insp_homes = {k for k, _ in win_insp}
+serious, pen_all, sales_all = [], [], []
+for st, S in state_detail.items():
+    for k in by_state[st]:
+        for c in S["cit"].get(k, []):
+            if i_start <= c[0] <= i_end and c[2] in "GHIJKL":
+                serious.append((c[0], c[2], c[1], k))
+        for p_ in S["pen"].get(k, []):
+            if p_[0]:
+                pen_all.append((p_[0], p_[1], p_[2], p_[3], k))
+        for c in S["homes"][k].get("chow") or []:
+            if c[0] and c[0] <= _dt.date.today().isoformat():
+                sales_all.append((c[0], c[1], c[2], k))
+p_start, p_end = _win([x[0] for x in pen_all])
+pens_w = [x for x in pen_all if p_start and p_start <= x[0] <= p_end]
+# Medicare's sales file is updated less often than inspections, so sales use a 12-month window.
+s_start, s_end = _win([x[0] for x in sales_all], 365)
+sales_w = sorted({x for x in sales_all if s_start and s_start <= x[0] <= s_end}, key=lambda x: (x[0], R[x[3]]["n"]), reverse=True)
+fines_w = sorted((x for x in pens_w if x[1] == "Fine"), key=lambda x: -x[2])
+deny_w = [x for x in pens_w if x[1] != "Fine"]
+ij_homes = {x[3] for x in serious if x[1] in "JKL"}
+harm_homes = {x[3] for x in serious}
+serious.sort(key=lambda x: ("JKL".find(x[1]) < 0, x[0] and -int(x[0].replace("-", "")), R[x[3]]["n"]))
+
+def _cite_title(ti):
+    t = TAGS[ti]
+    return (TAGX.get(t[0]) or {}).get("title") or t[2], t[0]
+
+SHOW = 40
+rows_s = "".join(
+    f'<tr><td>{_home(k)}</td><td>{e(fd(d))}</td><td><a href="/citations/{TAGS[ti][0].lower()}/">{e(_cite_title(ti)[0])}</a></td>'
+    f'<td class="n"><span class="sev {"j" if sv in "JKL" else "g"}" title="Severity {e(sv)}">{e(sv)}</span></td></tr>'
+    for d, sv, ti, k in serious[:SHOW])
+rows_f = "".join(f'<tr><td>{_home(k)}</td><td>{e(fd(d))}</td><td class="n">{money(amt)}</td></tr>' for d, _t, amt, _dd, k in fines_w[:SHOW])
+rows_o = "".join(f'<tr><td>{_home(k)}</td><td>{e(fd(d))}</td><td>{e(buyer or "Not listed")}</td><td>{e(seller or "Not listed")}</td></tr>'
+                 for d, buyer, seller, k in sales_w[:20])
+by_st = Counter(R[k]["s"] for k in insp_homes)
+rows_st = "".join(f'<tr><td><a href="/{st.lower()}/">{e(STATES.get(st, st))}</a></td><td class="n">{by_st.get(st, 0):,}</td></tr>'
+                  for st in sorted(by_state, key=lambda x: STATES.get(x, x)))
+more = lambda n, what: f'<p class="mini">Showing {SHOW} of {n:,} {what}. Each home’s page has its full record.</p>' if n > SHOW else ""
+sec = lambda h, sub_, inner: f'<section class="sec"><h2 style="font-size:30px;margin:0 0 6px">{h}</h2><p class="sub">{sub_}</p>{inner}</section>'
+tbl = lambda head, rows: f'<div class="scroll book"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+fine_total = sum(x[2] for x in fines_w)
+month_body = (
+    f'<h1 class="ph1">What changed this month</h1>'
+    f'<p class="intro">Medicare publishes new nursing home inspection results about once a month. This page gathers what is new in its latest '
+    f'data (as of {e(fd(AS_OF))}): recent inspections, citations at the level of harm or worse, fines and ownership changes. '
+    f'It updates on its own each time Medicare releases new records. A single inspection is one moment in a home’s history, so open a home '
+    f'to see its full record before drawing conclusions.</p>'
+    f'<div class="facts">'
+    f'<div class="fact"><div class="k">Homes inspected</div><div class="v">{len(insp_homes):,}</div><div class="c">{e(_rng(i_start, i_end))}</div></div>'
+    f'<div class="fact"><div class="k">Homes cited at harm level or worse</div><div class="v">{len(harm_homes):,}</div><div class="c">{len(ij_homes):,} for immediate jeopardy</div></div>'
+    f'<div class="fact"><div class="k">Fines</div><div class="v">{len(fines_w):,}</div><div class="c">{money(fine_total)} in all' + (f' · {len(deny_w):,} payment {pl(len(deny_w), "denial", "denials")}' if deny_w else "") + '</div></div>'
+    f'<div class="fact"><div class="k">Ownership changes</div><div class="v">{len(sales_w):,}</div><div class="c">' + (f"in the 12 months to {e(fd(s_end))}" if s_start else "None recorded") + '</div></div>'
+    f'</div>'
+    + (sec("Citations at the harm level or worse",
+           f'Inspections dated {e(_rng(i_start, i_end))}. Immediate jeopardy (J, K, L) first, then actual harm (G, H, I). '
+           f'Most homes are inspected about once a year, and complaints can lead to extra visits.',
+           tbl('<th>Home</th><th>Inspection</th><th>What was cited</th><th class="n">Severity</th>', rows_s) + more(len(serious), "citations"))
+       if serious else "")
+    + ad()
+    + (sec("Fines", f'Fines Medicare dated {e(_rng(p_start, p_end))}, largest first.',
+           tbl('<th>Home</th><th>Date</th><th class="n">Amount</th>', rows_f) + more(len(fines_w), "fines")) if fines_w else "")
+    + (sec("Latest ownership changes", f'The most recent sales in Medicare’s change of ownership file, which is updated less often than inspections '
+           f'({len(sales_w):,} in the 12 months to {e(fd(s_end))}). A new owner can bring changes in staff and policies, '
+           f'so it is worth asking what has changed and what will stay the same.',
+           tbl('<th>Home</th><th>Effective</th><th>New owner</th><th>Previous owner</th>', rows_o)) if sales_w else "")
+    + sec("Homes inspected, by state", f'Homes with an inspection dated {e(_rng(i_start, i_end))} in Medicare’s latest data.',
+          tbl('<th>State</th><th class="n">Homes inspected</th>', rows_st))
+    + '<p class="mini" style="margin-top:22px">Source: CMS Nursing Home Provider Data Catalog (Health Deficiencies, Penalties) and the Skilled Nursing Facility '
+      'Change of Ownership file. Dates are those Medicare publishes; inspection results usually appear four to eight weeks after the visit.</p>')
+write("this-month/index.html", page(f"What Changed This Month: New Nursing Home Inspections, Fines and Sales | {BRAND}",
+      f"New in Medicare’s latest nursing home data: {len(insp_homes):,} homes inspected, {len(harm_homes):,} cited at the harm level or worse, "
+      f"{len(fines_w):,} fines and the latest ownership changes. Updated with every Medicare release.",
+      "/this-month/", month_body, [("Home", "/"), ("What changed this month", "/this-month/")]))
+sitemap.append(("/this-month/", AS_OF))
+pages += 1
+
 # ---------------------------------------------------------------- 404, robots, sitemap, ads.txt
 if ADS_ON:
     write("ads.txt", f"google.com, {ADSENSE_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n")
@@ -1018,6 +1119,7 @@ Each home's page shows its inspection citations, ratings, staffing levels and pe
 - [Who to call about a nursing home problem: ombudsman in every state]({BASE}/ombudsman/)
 - [Nursing home citations explained]({BASE}/citations/)
 - [Nursing home chains: who runs which homes]({BASE}/chains/)
+- [What changed this month: new inspections, fines and ownership changes]({BASE}/this-month/)
 
 ## Find a home
 - [Search all nursing homes]({BASE}/)
