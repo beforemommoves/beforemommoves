@@ -50,7 +50,7 @@ content/tag_explanations.json  Everyday-words explanation of each citation tag (
 make_icons.py          Draws the logo's icons into site/ (favicon.svg/.ico, apple-touch-icon.png, icon-192/512.png, site.webmanifest). Run by hand after a logo change; outputs are committed.
 app_install.js         The /app ("Get the app") page's script: device detection + install steps. build_pages.py copies it to site/assets/app.js.
 check_install_detect.mjs  `node check_install_detect.mjs` tests that detection against real user-agent strings (must say "All correct."). Re-check Apple's Add to Home Screen steps when iOS changes.
-check_site.py          Daily health check of the live site (pages, sample home pages, data freshness vs CMS, redirects, certificate, Worker, last build, yearly source re-checks). Last line: WEBSITE IS WORKING / ERRORS WITH WEBSITE. A desktop-app scheduled task (beforemommoves-daily-check) runs it every morning at 7 and alerts Wes in one line.
+check_site.py          Daily health check of the live site (pages, sample home pages, data freshness vs CMS, redirects, certificate, Worker, last build, yearly source re-checks). Last line: WEBSITE IS WORKING / ERRORS WITH WEBSITE. Run it by hand; the morning email below covers the daily check.
 site/data/tags.json    249 citation tags: [tag, categoryIndex, description]
 site/data/states/XX.json  Per-state detail: homes, citations [date,tagIdx,severity,flags,status,corrected], penalties
 site/data/zips.json    33,791 ZIP centroids (Census Gazetteer) for ZIP search
@@ -59,6 +59,7 @@ build_data.py          raw/ CSVs -> site/data/*.json (standard library only)
 make_zips.py           Gazetteer -> site/data/zips.json
 build_pages.py         site/data -> /<st>/, /<st>/<city>/, /<st>/<city>/<home>/ pages, site/assets/, sitemap, robots.txt, 404.html; adds each home's page address to index.json (14th field) and fills the state links in index.html. Generated files are git-ignored and rebuilt on every deploy (~409 MB, ~21,600 pages).
 worker/where.js        Cloudflare Worker: returns {country, regionCode, region, city, latitude, longitude} from request.cf
+worker/watchdog.js     Cloudflare Worker "bmm-watchdog": emails the address in .alert-to every day at 14:00 UTC (9 am Eastern in winter): "website is working" or "errors with website, requires your look", plus yesterday's visits and the last 7 days. Publish with ./deploy-watchdog.sh; test with TEST=1 ./deploy-watchdog.sh, open the TEST LINK it prints, then run ./deploy-watchdog.sh again to close the link. Private files, never committed: .alert-to (the address), .cloudflare-token (Before Mom Moves publishing key, saved with ./save-cloudflare-key.sh). Visit counts need the read-only traffic key, saved in Cloudflare with ./set-traffic-key.sh.
 .github/workflows/refresh.yml  Weekly: fetch, build, safety check (>=10,000 homes), deploy to GitHub Pages
 design/                Screenshots of the chosen design and the three rejected directions
 ```

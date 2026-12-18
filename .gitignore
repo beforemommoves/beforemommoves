@@ -20,3 +20,8 @@ site/moving-guide/
 site/ads.txt
 site/this-month.json
 site/this-month/
+
+# Private: never commit (morning email Worker settings)
+.alert-to
+.cloudflare-token
+worker/.wrangler/
