@@ -31,7 +31,8 @@ def tc(s):
         elif w.startswith("MC") and len(w) > 3:
             out.append("Mc" + w[2:].capitalize())
         else:
-            out.append(w[:1].upper() + w[1:].lower())
+            # A letter right after a dot starts a new part: "L.L.C." stays "L.L.C.", "PH.D." -> "Ph.D.", "N.GLENDALE" -> "N.Glendale"
+            out.append(re.sub(r"(?<=[A-Za-z]\.)[a-z]", lambda m: m.group().upper(), w[:1].upper() + w[1:].lower()))
     s = "".join(out)
     return re.sub(r"'S\b", "'s", s)
 
