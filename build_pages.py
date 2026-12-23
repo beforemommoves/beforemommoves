@@ -159,7 +159,7 @@ with open(os.path.join(DATA, "index.json"), "w", encoding="utf-8") as fh:
     json.dump(IDX, fh, separators=(",", ":"), ensure_ascii=False)
 
 # ---------------------------------------------------------------- clean old output
-GENERATED_DIRS = {"chains", "this-month", "citations", "ombudsman", "paying-for-care", "moving-guide", "how-to-read-an-inspection-report"}
+GENERATED_DIRS = {"chains", "this-month", "citations", "ombudsman", "paying-for-care", "moving-guide", "how-to-read-an-inspection-report", "nursing-home-staffing"}
 for name in os.listdir(SITE):
     p = os.path.join(SITE, name)
     if (re.fullmatch(r"[a-z]{2}", name) and os.path.isdir(p)) or re.fullmatch(r"sitemap(-\d+)?\.xml", name) or name in GENERATED_DIRS:
@@ -220,6 +220,8 @@ EXTRA_CSS = """
 .calcout{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:640px}.calcout .calcbig{font-size:21px;margin:0 0 8px}.calcout ul{margin:0 0 8px;padding-left:1.2em}
 .grid-sev{width:100%;border-collapse:collapse;margin:14px 0 8px}.grid-sev th,.grid-sev td{border-top:1px solid var(--line);padding:12px 8px;text-align:center}
 .grid-sev th:first-child{text-align:left;font-weight:600}.grid-sev thead th,.grid-sev thead td{font-weight:600;font-size:15px;border-top:0}.grid-sev .sev{margin:0 auto}
+.nums{width:100%;border-collapse:collapse;margin:14px 0 8px}.nums th,.nums td{border-top:1px solid var(--line);padding:12px 8px;text-align:left;vertical-align:top}
+.nums thead th{font-weight:600;font-size:15px;border-top:0}.nums tbody th{font-weight:600}
 .samp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:16px 0}.samp .mini{margin:0 0 10px}
 .rules{max-width:68ch;padding-left:1.2em;margin-top:16px}.rules li{margin:0 0 6px}.rules li:empty{display:none}
 .sq button{border:0;border-radius:12px;background:var(--act);color:var(--actink);font-weight:600;padding:0 22px;min-height:52px;cursor:pointer;font-size:17px}
@@ -320,7 +322,7 @@ def page(title, desc, path, body, crumbs, extra_ld=(), noindex=False):
 <footer class="band"><div class="wrap">
  <p>Source: Centers for Medicare &amp; Medicaid Services (CMS), Nursing Home Provider Data Catalog: Provider Information, Health Deficiencies and Penalties. Data as of {e(fd(AS_OF))}.</p>
  <p><span class="brandTxt">Before Mom Moves</span> is an independent site and is not affiliated with CMS, Medicare or any nursing home. Records are shown as published and may contain errors. This site does not give medical or legal advice. Always confirm details with the facility and on Medicare.gov.</p>
- <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/paying-for-care/">Paying for care</a> · <a href="/moving-guide/">Moving guide</a> · <a href="/how-to-read-an-inspection-report/">Reading an inspection report</a> · <a href="/ombudsman/">Who to call</a> · <a href="/citations/">Citations explained</a> · <a href="/chains/">Chains</a> · <a href="/this-month/">What changed this month</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
+ <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/paying-for-care/">Paying for care</a> · <a href="/moving-guide/">Moving guide</a> · <a href="/how-to-read-an-inspection-report/">Reading an inspection report</a> · <a href="/nursing-home-staffing/">Staffing numbers</a> · <a href="/ombudsman/">Who to call</a> · <a href="/citations/">Citations explained</a> · <a href="/chains/">Chains</a> · <a href="/this-month/">What changed this month</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
  <p><a class="pmi-badge" href="https://protectmyinterests.org/" title="Protect My Interests: a network of public-records sites">
   <span class="pmi-badge__stamp" aria-hidden="true">P</span>
   <span class="pmi-badge__text">Part of the <b>PROTECT MY INTERESTS</b> network</span>
@@ -486,6 +488,7 @@ for st in sorted(by_state):
   {fact("Nurse staff time on weekends", f'{h["wk"]:.2f} hrs' if h["wk"] is not None else "—", cmp_to(h["wk"], NAT["wk"], " hrs"))}
   {fact("Nursing staff turnover", f'{h["to"]:g}%' if h["to"] is not None else "—", '<span class="c">Not reported</span>' if h["to"] is None else f'<div class="c">National median <b>{NAT["to"]:g}%</b>' + (f' · {h["adm"]} {pl(h["adm"], "administrator", "administrators")} left in the past year' if h["adm"] is not None else "") + "</div>")}
  </div>
+ <p class="mini" style="margin:4px 0 0"><a href="/nursing-home-staffing/" style="display:inline-block;padding:12px 0">What these staffing numbers mean</a></p>
  {f'<section class="sec"><h2 class="h3" data-tour style="font-size:30px;margin:0 0 6px">Questions to ask on your tour</h2><p class="sub">Based on the areas where this home was cited most in the last three years.</p><ol class="qs">' + "".join(f'<li><b>{e(ASK[c])}</b><span>{n} {pl(n, "citation", "citations")} in {e(c.lower())}</span></li>' for c, n in qs) + "</ol></section>" if qs else ""}
  <section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Inspection citations</h2><p class="sub">Every health citation from the last three inspection cycles, newest first. Letters show severity; see <a href="/how-to-read-an-inspection-report/">how to read an inspection report</a>.</p>
  <div class="filt" id="filt"><button type="button" data-f="all" aria-pressed="true">All ({len(cs)})</button><button type="button" data-f="harm" aria-pressed="false">Harm or worse ({harm})</button><button type="button" data-f="comp" aria-pressed="false">From complaints ({comp})</button></div>
@@ -892,6 +895,47 @@ write(path.strip("/") + "/index.html", page(f"How to Read a Nursing Home Inspect
 sitemap.append((path, AS_OF))
 pages += 1
 
+# ---------------------------------------------------------------- what staffing numbers mean
+# Wording lives in content/staffing_guide.html; the {{NUMBERS}} are counted here so they follow each data refresh.
+def staffing_guide():
+    from statistics import quantiles
+    rows = [(st, h, any(c[2] in "GHIJKL" for c in S["cit"].get(k, []))) for st, S in state_detail.items() for k, h in S["homes"].items()]
+    vals = lambda key: [h[key] for _, h, _ in rows if h[key] is not None]
+    quart = lambda key: quantiles(vals(key), n=4)
+    hrs, rn, wk, to = quart("hrs"), [x * 60 for x in quart("rn")], quart("wk"), quart("to")
+    by_st = defaultdict(list)
+    for st, h, _ in rows:
+        if h["hrs"] is not None:
+            by_st[STATES.get(st, st)].append(h["hrs"])
+    st_med = {n: med(v) for n, v in by_st.items() if len(v) >= 100}
+    lo, hi = min(st_med, key=st_med.get), max(st_med, key=st_med.get)
+    def harm_share(lo_beds, hi_beds):  # % of homes with a harm-level citation: lowest and highest turnover quarters
+        z = sorted(((h["to"], harm) for _, h, harm in rows if h["to"] is not None and lo_beds < (h["beds"] or 0) <= hi_beds), key=lambda x: x[0])
+        q = len(z) // 4
+        return [100 * sum(x[1] for x in part) / q for part in (z[:q], z[-q:])]
+    low, high = harm_share(-1, 10 ** 6)
+    same = all(b > a for a, b in (harm_share(-1, 80), harm_share(80, 120), harm_share(120, 10 ** 6)))
+    drops = [(h["hrs"] - h["wk"]) / h["hrs"] for _, h, _ in rows if h["hrs"] and h["wk"] is not None]
+    adm = vals("adm")
+    v = {"ASOF": fd(AS_OF), "HRS": f"{hrs[1]:.1f}", "HRSLO": f"{hrs[0]:.1f}", "HRSHI": f"{hrs[2]:.1f}",
+         "RN": f"{rn[1]:.0f}", "RNLO": f"{rn[0]:.0f}", "RNHI": f"{rn[2]:.0f}", "WK": f"{wk[1]:.1f}", "WKLO": f"{wk[0]:.1f}", "WKHI": f"{wk[2]:.1f}",
+         "TO": f"{to[1]:.0f}", "TOLO": f"{to[0]:.0f}", "TOHI": f"{to[2]:.0f}", "HIGHST": hi, "HIGHN": f"{st_med[hi]:.1f}", "LOWST": lo, "LOWN": f"{st_med[lo]:.1f}",
+         "HARMLO": f"{low:.0f}", "HARMHI": f"{high:.0f}", "SIZES": " The same pattern showed up in small, medium and large homes." if same else "",
+         "ADM": f"{100 * sum(x >= 2 for x in adm) / len(adm):.0f}", "DROP": f"{100 * med(drops):.0f}", "BIGDROP": f"{100 * sum(x >= .2 for x in drops) / len(drops):.0f}"}
+    text = open(os.path.join(ROOT, "content", "staffing_guide.html"), encoding="utf-8").read()
+    if high < low + 5:  # leave the comparison out if a data refresh ever stops supporting it
+        text = re.sub(r"<p>We compared turnover.*?</p>\n", "", text)
+        print("NOTE: staffing guide left out its turnover comparison; the data no longer supports it")
+    return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m.group(1)], text)
+
+path = "/nursing-home-staffing/"
+write(path.strip("/") + "/index.html", page(f"What Nursing Home Staffing Numbers Really Mean | {BRAND}",
+      "What nursing hours per resident, weekend staffing and staff turnover mean, what is typical, and what to ask and look for when you visit a nursing home.",
+      path, f'<article class="prose"><h1 class="ph1">What nursing home staffing numbers really mean</h1>{staffing_guide()}</article>{ad()}',
+      [("Home", "/"), ("What staffing numbers mean", path)]))
+sitemap.append((path, AS_OF))
+pages += 1
+
 # ---------------------------------------------------------------- About, Privacy, Terms
 mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
 n_homes = f"{len(R):,}"
@@ -1159,6 +1203,7 @@ Each home's page shows its inspection citations, ratings, staffing levels and pe
 ## Guides for families
 - [Moving into a nursing home: a checklist]({BASE}/moving-guide/)
 - [How to read a nursing home inspection report]({BASE}/how-to-read-an-inspection-report/)
+- [What nursing home staffing numbers really mean]({BASE}/nursing-home-staffing/)
 - [What Medicare pays for a nursing home, and Medicaid by state]({BASE}/paying-for-care/)
 - [Who to call about a nursing home problem: ombudsman in every state]({BASE}/ombudsman/)
 - [Nursing home citations explained]({BASE}/citations/)
