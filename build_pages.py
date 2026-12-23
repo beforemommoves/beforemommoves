@@ -159,7 +159,8 @@ with open(os.path.join(DATA, "index.json"), "w", encoding="utf-8") as fh:
     json.dump(IDX, fh, separators=(",", ":"), ensure_ascii=False)
 
 # ---------------------------------------------------------------- clean old output
-GENERATED_DIRS = {"chains", "this-month", "citations", "ombudsman", "paying-for-care", "moving-guide", "how-to-read-an-inspection-report", "nursing-home-staffing", "star-ratings"}
+GENERATED_DIRS = {"chains", "this-month", "citations", "ombudsman", "paying-for-care", "moving-guide", "how-to-read-an-inspection-report", "nursing-home-staffing", "star-ratings",
+    "how-to-choose-a-nursing-home", "nursing-home-fines", "nursing-home-ownership"}
 for name in os.listdir(SITE):
     p = os.path.join(SITE, name)
     if (re.fullmatch(r"[a-z]{2}", name) and os.path.isdir(p)) or re.fullmatch(r"sitemap(-\d+)?\.xml", name) or name in GENERATED_DIRS:
@@ -220,6 +221,7 @@ EXTRA_CSS = """
 .calcout{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:640px}.calcout .calcbig{font-size:21px;margin:0 0 8px}.calcout ul{margin:0 0 8px;padding-left:1.2em}
 .grid-sev{width:100%;border-collapse:collapse;margin:14px 0 8px}.grid-sev th,.grid-sev td{border-top:1px solid var(--line);padding:12px 8px;text-align:center}
 .grid-sev th:first-child{text-align:left;font-weight:600}.grid-sev thead th,.grid-sev thead td{font-weight:600;font-size:15px;border-top:0}.grid-sev .sev{margin:0 auto}
+.alert.ok{background:light-dark(#e1f1e8,#16382a);color:light-dark(#1d4a35,#cdeedb);border-left-color:light-dark(#2f7d5a,#6cc79b)}
 .nums{width:100%;border-collapse:collapse;margin:14px 0 8px}.nums th,.nums td{border-top:1px solid var(--line);padding:12px 8px;text-align:left;vertical-align:top}
 .nums thead th{font-weight:600;font-size:15px;border-top:0}.nums tbody th{font-weight:600}
 .samp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:16px 0}.samp .mini{margin:0 0 10px}
@@ -322,7 +324,7 @@ def page(title, desc, path, body, crumbs, extra_ld=(), noindex=False):
 <footer class="band"><div class="wrap">
  <p>Source: Centers for Medicare &amp; Medicaid Services (CMS), Nursing Home Provider Data Catalog: Provider Information, Health Deficiencies and Penalties. Data as of {e(fd(AS_OF))}.</p>
  <p><span class="brandTxt">Before Mom Moves</span> is an independent site and is not affiliated with CMS, Medicare or any nursing home. Records are shown as published and may contain errors. This site does not give medical or legal advice. Always confirm details with the facility and on Medicare.gov.</p>
- <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/paying-for-care/">Paying for care</a> · <a href="/moving-guide/">Moving guide</a> · <a href="/how-to-read-an-inspection-report/">Reading an inspection report</a> · <a href="/nursing-home-staffing/">Staffing numbers</a> · <a href="/star-ratings/">Star ratings</a> · <a href="/ombudsman/">Who to call</a> · <a href="/citations/">Citations explained</a> · <a href="/chains/">Chains</a> · <a href="/this-month/">What changed this month</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
+ <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/how-to-choose-a-nursing-home/">How to choose</a> · <a href="/paying-for-care/">Paying for care</a> · <a href="/moving-guide/">Moving guide</a> · <a href="/how-to-read-an-inspection-report/">Reading an inspection report</a> · <a href="/nursing-home-staffing/">Staffing numbers</a> · <a href="/star-ratings/">Star ratings</a> · <a href="/nursing-home-fines/">Fines</a> · <a href="/nursing-home-ownership/">Ownership changes</a> · <a href="/ombudsman/">Who to call</a> · <a href="/citations/">Citations explained</a> · <a href="/chains/">Chains</a> · <a href="/this-month/">What changed this month</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
  <p><a class="pmi-badge" href="https://protectmyinterests.org/" title="Protect My Interests: a network of public-records sites">
   <span class="pmi-badge__stamp" aria-hidden="true">P</span>
   <span class="pmi-badge__text">Part of the <b>PROTECT MY INTERESTS</b> network</span>
@@ -406,7 +408,7 @@ def own_section(h, k, st):
     return (f'<section class="sec own"><h2 style="font-size:30px;margin:0 0 6px">Who owns this home</h2>'
             f'<p class="sub">{e(h["own"]) + ". " if h.get("own") else ""}Owners and operators as the home reported them to Medicare.'
             + (f' Medicare also lists {ind} {pl(ind, "person", "people")} with an ownership stake;' if ind else "")
-            + f' <a href="{e(care)}" target="_blank" rel="noopener">see every name on Medicare.gov</a>.</p>{body}</section>')
+            + f' <a href="{e(care)}" target="_blank" rel="noopener">see every name on Medicare.gov</a>. Recently sold? See <a href="/nursing-home-ownership/">what to ask when a home changes owners</a>.</p>{body}</section>')
 
 # ---------------------------------------------------------------- home pages
 by_state = defaultdict(list)
@@ -431,6 +433,8 @@ for st in sorted(by_state):
         if h["fl"] & 4: al.append(("w", "Special Focus Facility candidate", "Medicare lists this home as a candidate for its Special Focus Facility program."))
         if h["fl"] & 8: al.append(("w", "Changed ownership in the last 12 months", "Medicare notes this home changed owners within the past year."))
         if h.get("old"): al.append(("w", "Last standard inspection was more than two years ago", "The newest inspection on file is older than Medicare’s usual schedule."))
+
+        if h["fl"] & 16: al.append(("ok", "Medicare’s trophy for high performance", "Medicare gives this to homes with five stars overall, at least three for staffing, and no citation for harm in the latest inspection cycle, among other checks. It is Medicare’s designation, not ours, and it can change. Read the full record too."))
 
         def cmp_to(v, m, unit):
             if v is None:
@@ -494,7 +498,7 @@ for st in sorted(by_state):
  <section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Inspection citations</h2><p class="sub">Every health citation from the last three inspection cycles, newest first. Letters show severity; see <a href="/how-to-read-an-inspection-report/">how to read an inspection report</a>.</p>
  <div class="filt" id="filt"><button type="button" data-f="all" aria-pressed="true">All ({len(cs)})</button><button type="button" data-f="harm" aria-pressed="false">Harm or worse ({harm})</button><button type="button" data-f="comp" aria-pressed="false">From complaints ({comp})</button></div>
  <div id="visits">{"".join(visits) if cs else '<p class="mini">No health citations in the last three inspection cycles.</p>'}<p class="mini" id="nomatch" hidden>No citations match this filter.</p></div></section>
- {f'<section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Fines and payment denials</h2><div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th class="n">Amount or length</th></tr></thead><tbody>{pens}</tbody></table></div></section>' if ps else ""}
+ {f'<section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Fines and payment denials</h2><p class="sub">See <a href="/nursing-home-fines/">what nursing home fines mean</a>.</p><div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th class="n">Amount or length</th></tr></thead><tbody>{pens}</tbody></table></div></section>' if ps else ""}
  {own_section(h, k, st)}
  {omb_line(st)}
  <p class="mini" style="margin-top:28px">Medicare inspection data as of {e(fd(AS_OF))}. Latest standard inspection: {e(fd(h["survey"]))}. Resident and family council: {e(h["council"] or "Not reported")}. Sprinklers in all required areas: {e(h["sprink"] or "Not reported")}. Medicare-certified since {e(fd(h["since"]))}.</p>
@@ -964,8 +968,11 @@ def star_guide():
     lo, hi = min(st_med, key=st_med.get), max(st_med, key=st_med.get)
     v = {"ASOF": fd(AS_OF), "RATED": f"{len(rated):,}", "FIVEO": five(0), "FIVEI": five(1), "FIVES": five(2), "FIVEQ": five(3), "BYSTAR": table,
          "QLOW": pct(sum(r[1] <= 2 for r in q5), len(q5)), "FOURLOW": pct(sum(r[1] <= 3 for r in four), len(four)),
+         "TROPHY": f"{sum(h['fl'] & 16 > 0 for _, h, _, _ in rows):,}", "TROPHYHARM": pct(sum(x[3] for x in rows if x[1]["fl"] & 16), max(1, sum(x[1]["fl"] & 16 > 0 for x in rows))),
          "FIVEHARM": pct(sum(x[3] for x in top), len(top)), "LOWST": lo, "LOWN": f"{st_med[lo]:g}", "HIGHST": hi, "HIGHN": f"{st_med[hi]:g}"}
     text = open(os.path.join(ROOT, "content", "star_guide.html"), encoding="utf-8").read()
+    if v["TROPHY"] == "0":  # data file without the trophy column
+        text = re.sub(r" <!--count-->.*?<!--/count-->", "", text)
     if any(formula(*r[1:]) != r[0] for r in rated):  # Medicare may have changed its method
         text = re.sub(r"<p>We ran this formula.*?</p>\n", "", text)
         print("NOTE: Medicare's overall stars no longer match the formula in content/star_guide.html; check whether the method changed")
@@ -978,6 +985,72 @@ write(path.strip("/") + "/index.html", page(f"What Medicare’s Nursing Home Sta
       [("Home", "/"), ("What star ratings tell you", path)]))
 sitemap.append((path, AS_OF))
 pages += 1
+
+# ---------------------------------------------------------------- choosing, fines and ownership guides
+# Wording lives in content/*_guide.html; the {{NUMBERS}} are counted here so they follow each data refresh.
+G_ROWS = [(k, st, h, S["cit"].get(k, []), S["pen"].get(k, [])) for st, S in state_detail.items() for k, h in S["homes"].items()]
+g_harm = lambda x: any(c[2] in "GHIJKL" for c in x[3])
+g_pct = lambda part, whole: f"{100 * part / whole:.0f}"
+g_share = lambda rows, test: g_pct(sum(1 for x in rows if test(x)), len(rows))
+
+def choosing_numbers():
+    import math
+    pts, grid = [(x[2]["r"][0] or 0, x[2]["lat"], x[2]["lon"]) for x in G_ROWS if x[2]["lat"] and x[2]["lon"]], defaultdict(list)
+    for i, (_, a, o) in enumerate(pts):
+        grid[(int(a // .25), int(o // .25))].append(i)
+    def near(i, miles=10):
+        _, a, o = pts[i]
+        c = math.cos(math.radians(a)); dy, dx = miles / 69, miles / (69 * c)
+        return [pts[j][0] for y in range(int((a - dy) // .25), int((a + dy) // .25) + 1) for x in range(int((o - dx) // .25), int((o + dx) // .25) + 1)
+                for j in grid.get((y, x), ()) if j != i and ((pts[j][1] - a) * 69) ** 2 + ((pts[j][2] - o) * 69 * c) ** 2 <= miles * miles]
+    around = [(pts[i][0], near(i)) for i in range(len(pts))]
+    low = [n for r, n in around if r in (1, 2)]
+    return {"NEARBY": f"{med(len(n) for _, n in around):g}", "BETTER": g_pct(sum(any(r >= 4 for r in n) for n in low), len(low)),
+            "ALONE": g_pct(sum(not n for _, n in around), len(around))}
+
+def fines_numbers():
+    fined = [x for x in G_ROWS if x[2]["fines"]]
+    harmed = [x for x in G_ROWS if g_harm(x)]
+    fines = [p[2] for x in G_ROWS for p in x[4] if p[1] == "Fine"]
+    days = [p[3] for x in G_ROWS for p in x[4] if p[1] != "Fine" and p[3]]
+    by_st = defaultdict(list)
+    for x in G_ROWS:
+        by_st[STATES.get(x[1], x[1])].append(x[2]["fines"] > 0)
+    share = {n: 100 * sum(v) / len(v) for n, v in by_st.items() if len(v) >= 100}
+    lo, hi = min(share, key=share.get), max(share, key=share.get)
+    return {"FINED": g_pct(len(fined), len(G_ROWS)), "MIDFINE": f"{round(med(fines), -2):,.0f}", "MIDTOTAL": f"{round(med(x[2]['fineAmt'] for x in fined), -3):,.0f}",
+            "BIG": f"{sum(x[2]['fineAmt'] >= 100000 for x in fined):,}", "TOTAL": f"{sum(fines) / 1e6:,.0f}", "FINEDHARM": g_share(fined, g_harm),
+            "NOFINE": g_share(harmed, lambda x: not x[2]["fines"]), "HIGHST": hi, "HIGHF": f"{share[hi]:.0f}", "LOWST": lo, "LOWF": f"{share[lo]:.0f}",
+            "DENIED": f"{sum(x[2]['denials'] > 0 for x in G_ROWS):,}", "DENDAYS": f"{med(days):.0f}"}
+
+def ownership_numbers():
+    since = f"{int(AS_OF[:4]) - 3}{AS_OF[4:]}"
+    recent = [x for x in G_ROWS if x[2]["chow"] and x[2]["chow"][0][0] >= since]
+    ids = {x[0] for x in recent}
+    other = [x for x in G_ROWS if x[0] not in ids]
+    low, turn = lambda x: x[2]["r"][0] in (1, 2), lambda rows: f"{med(x[2]['to'] for x in rows):.0f}"
+    types = ""
+    for name, label in (("For profit", "For-profit"), ("Non profit", "Nonprofit"), ("Government", "Government")):
+        g = [x for x in G_ROWS if x[2]["own"].startswith(name)]
+        types += (f'<tr><th scope="row">{label}</th><td>{g_pct(len(g), len(G_ROWS))} in 100</td><td>{med(x[2]["hrs"] for x in g):.1f}</td><td>{med(len(x[3]) for x in g):g}</td></tr>')
+    return {"SOLD": g_share(G_ROWS, lambda x: x[2]["chow"]), "RECENT": f"{len(recent):,}", "RLOW": g_share(recent, low), "OLOW": g_share(other, low),
+            "RHARM": g_share(recent, g_harm), "OHARM": g_share(other, g_harm), "RTO": turn(recent), "OTO": turn(other), "TYPES": types}
+
+for path, src, numbers, h1, crumb, desc in [
+    ("/how-to-choose-a-nursing-home/", "choosing_guide.html", choosing_numbers, "How to choose a nursing home, step by step", "How to choose a nursing home",
+     "Seven steps for choosing a nursing home, even when time is short: your rights at the hospital, what to check in a home’s record, and what to look for on a visit."),
+    ("/nursing-home-fines/", "fines_guide.html", fines_numbers, "What nursing home fines mean", "What fines mean",
+     "Why nursing homes are fined, what a typical fine is, why no fine doesn’t mean no serious problem, and what a Medicare payment denial means for families."),
+    ("/nursing-home-ownership/", "ownership_guide.html", ownership_numbers, "When a nursing home changes owners", "When a home changes owners",
+     "How to find out who owns and runs a nursing home, what the records show after a sale, and your parent’s rights if their home is sold."),
+]:
+    v = {"ASOF": fd(AS_OF), **numbers()}
+    text = open(os.path.join(ROOT, "content", src), encoding="utf-8").read()
+    text = re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m.group(1)], text)
+    write(path.strip("/") + "/index.html", page(f"{h1[0].upper() + h1[1:]} | {BRAND}", desc, path,
+          f'<article class="prose"><h1 class="ph1">{h1}</h1>{text}</article>{ad()}', [("Home", "/"), (crumb, path)]))
+    sitemap.append((path, AS_OF))
+    pages += 1
 
 # ---------------------------------------------------------------- About, Privacy, Terms
 mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
@@ -1244,10 +1317,13 @@ write("llms.txt", f"""# Before Mom Moves
 Each home's page shows its inspection citations, ratings, staffing levels and penalties as published by the Centers for Medicare & Medicaid Services. CMS's records are the final word.
 
 ## Guides for families
+- [How to choose a nursing home, step by step]({BASE}/how-to-choose-a-nursing-home/)
 - [Moving into a nursing home: a checklist]({BASE}/moving-guide/)
 - [How to read a nursing home inspection report]({BASE}/how-to-read-an-inspection-report/)
 - [What nursing home staffing numbers really mean]({BASE}/nursing-home-staffing/)
 - [What Medicare's nursing home star ratings really tell you]({BASE}/star-ratings/)
+- [What nursing home fines mean]({BASE}/nursing-home-fines/)
+- [When a nursing home changes owners]({BASE}/nursing-home-ownership/)
 - [What Medicare pays for a nursing home, and Medicaid by state]({BASE}/paying-for-care/)
 - [Who to call about a nursing home problem: ombudsman in every state]({BASE}/ombudsman/)
 - [Nursing home citations explained]({BASE}/citations/)

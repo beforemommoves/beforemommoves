@@ -48,7 +48,8 @@ for r in f("NH_ProviderInfo_*.csv"):
     ccn = r["CMS Certification Number (CCN)"].strip()
     st = r["State"].strip()
     flags = (1 if r["Abuse Icon"] == "Y" else 0) | (2 if r["Special Focus Status"] == "SFF" else 0) | \
-            (4 if r["Special Focus Status"] == "SFF Candidate" else 0) | (8 if r["Provider Changed Ownership in Last 12 Months"] == "Y" else 0)
+            (4 if r["Special Focus Status"] == "SFF Candidate" else 0) | (8 if r["Provider Changed Ownership in Last 12 Months"] == "Y" else 0) | \
+            (16 if r.get("High Performing Icon") == "Y" else 0)
     h = {
         "n": tc(r["Provider Name"]), "a": tc(r["Provider Address"]), "c": tc(r["City/Town"]), "s": st,
         "z": r["ZIP Code"].strip()[:5].zfill(5), "ph": r["Telephone Number"].strip(), "co": tc(r["County/Parish"]),

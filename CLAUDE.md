@@ -50,6 +50,7 @@ content/tag_explanations.json  Everyday-words explanation of each citation tag (
 content/inspection_guide.html  Wording of /how-to-read-an-inspection-report/; {{NUMBERS}} are filled in by build_pages.py from the current data.
 content/staffing_guide.html  Same, for /nursing-home-staffing/.
 content/star_guide.html  Same, for /star-ratings/.
+content/choosing_guide.html, fines_guide.html, ownership_guide.html  Same, for /how-to-choose-a-nursing-home/, /nursing-home-fines/ and /nursing-home-ownership/.
 make_icons.py          Draws the logo's icons into site/ (favicon.svg/.ico, apple-touch-icon.png, icon-192/512.png, site.webmanifest). Run by hand after a logo change; outputs are committed.
 app_install.js         The /app ("Get the app") page's script: device detection + install steps. build_pages.py copies it to site/assets/app.js.
 check_install_detect.mjs  `node check_install_detect.mjs` tests that detection against real user-agent strings (must say "All correct."). Re-check Apple's Add to Home Screen steps when iOS changes.
@@ -67,7 +68,7 @@ worker/watchdog.js     Cloudflare Worker "bmm-watchdog": emails the address in .
 design/                Screenshots of the chosen design and the three rejected directions
 ```
 
-Flags bitfield in index.json: 1 = abuse icon, 2 = Special Focus Facility, 4 = SFF candidate, 8 = changed owner in the last 12 months. Severity letters B to L; G and up = actual harm; J to L = immediate jeopardy.
+Flags bitfield in index.json: 1 = abuse icon, 2 = Special Focus Facility, 4 = SFF candidate, 8 = changed owner in the last 12 months, 16 = Medicare's High Performing (trophy) icon. Severity letters B to L; G and up = actual harm; J to L = immediate jeopardy.
 
 The full pipeline was tested from scratch on Dec 1, 2026 and reproduced the packaged data exactly: 14,686 homes, 418,682 citations, 15,007 penalties, data as of 2026-10-01.
 
