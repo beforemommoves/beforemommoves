@@ -159,7 +159,7 @@ with open(os.path.join(DATA, "index.json"), "w", encoding="utf-8") as fh:
     json.dump(IDX, fh, separators=(",", ":"), ensure_ascii=False)
 
 # ---------------------------------------------------------------- clean old output
-GENERATED_DIRS = {"chains", "this-month", "citations", "ombudsman", "paying-for-care", "moving-guide", "how-to-read-an-inspection-report", "nursing-home-staffing"}
+GENERATED_DIRS = {"chains", "this-month", "citations", "ombudsman", "paying-for-care", "moving-guide", "how-to-read-an-inspection-report", "nursing-home-staffing", "star-ratings"}
 for name in os.listdir(SITE):
     p = os.path.join(SITE, name)
     if (re.fullmatch(r"[a-z]{2}", name) and os.path.isdir(p)) or re.fullmatch(r"sitemap(-\d+)?\.xml", name) or name in GENERATED_DIRS:
@@ -322,7 +322,7 @@ def page(title, desc, path, body, crumbs, extra_ld=(), noindex=False):
 <footer class="band"><div class="wrap">
  <p>Source: Centers for Medicare &amp; Medicaid Services (CMS), Nursing Home Provider Data Catalog: Provider Information, Health Deficiencies and Penalties. Data as of {e(fd(AS_OF))}.</p>
  <p><span class="brandTxt">Before Mom Moves</span> is an independent site and is not affiliated with CMS, Medicare or any nursing home. Records are shown as published and may contain errors. This site does not give medical or legal advice. Always confirm details with the facility and on Medicare.gov.</p>
- <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/paying-for-care/">Paying for care</a> · <a href="/moving-guide/">Moving guide</a> · <a href="/how-to-read-an-inspection-report/">Reading an inspection report</a> · <a href="/nursing-home-staffing/">Staffing numbers</a> · <a href="/ombudsman/">Who to call</a> · <a href="/citations/">Citations explained</a> · <a href="/chains/">Chains</a> · <a href="/this-month/">What changed this month</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
+ <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/paying-for-care/">Paying for care</a> · <a href="/moving-guide/">Moving guide</a> · <a href="/how-to-read-an-inspection-report/">Reading an inspection report</a> · <a href="/nursing-home-staffing/">Staffing numbers</a> · <a href="/star-ratings/">Star ratings</a> · <a href="/ombudsman/">Who to call</a> · <a href="/citations/">Citations explained</a> · <a href="/chains/">Chains</a> · <a href="/this-month/">What changed this month</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
  <p><a class="pmi-badge" href="https://protectmyinterests.org/" title="Protect My Interests: a network of public-records sites">
   <span class="pmi-badge__stamp" aria-hidden="true">P</span>
   <span class="pmi-badge__text">Part of the <b>PROTECT MY INTERESTS</b> network</span>
@@ -480,6 +480,7 @@ for st in sorted(by_state):
  <p class="intro">{intro}</p>
  {('<div class="alerts">' + "".join(f'<div class="alert {w}"><div><b>{e(b)}</b>{e(t)}</div></div>' for w, b, t in al) + "</div>") if al else ""}
  <div class="ratings">{ratings}</div>
+ <p class="mini" style="margin:4px 0 8px"><a href="/star-ratings/" style="display:inline-block;padding:12px 0">What these star ratings tell you</a></p>
  <div class="facts">
   {fact("Health citations, last 3 years", len(cs), f'<div class="c">National median <b>{NAT["cit"]:g}</b> · {harm} at harm level or worse · {comp} from complaints</div>')}
   {fact("Fines", money(h["fineAmt"]), f'<div class="c">{h["fines"]} {pl(h["fines"], "fine", "fines")}' + (f' · {h["denials"]} Medicare payment {pl(h["denials"], "denial", "denials")}' if h["denials"] else "") + "</div>")}
@@ -936,6 +937,48 @@ write(path.strip("/") + "/index.html", page(f"What Nursing Home Staffing Numbers
 sitemap.append((path, AS_OF))
 pages += 1
 
+# ---------------------------------------------------------------- what star ratings tell you
+# Wording lives in content/star_guide.html; the {{NUMBERS}} are counted here so they follow each data refresh.
+def star_guide():
+    rows = [(st, h, len(S["cit"].get(k, [])), any(c[2] in "GHIJKL" for c in S["cit"].get(k, [])))
+            for st, S in state_detail.items() for k, h in S["homes"].items()]
+    pct = lambda part, whole: f"{100 * part / whole:.0f}"
+    five = lambda i: pct(sum(h["r"][i] == 5 for _, h, _, _ in rows), len(rows))
+    rated = [h["r"] for _, h, _, _ in rows if all(h["r"])]
+    def formula(insp, staff, qual):  # Medicare's published steps
+        o = min(5, max(1, insp + (1 if staff == 5 and staff > insp else -1 if staff == 1 else 0)))
+        o = min(5, max(1, o + (1 if qual == 5 else -1 if qual == 1 else 0)))
+        return min(o, 2) if insp == 1 else o
+    table = ""
+    for n in (5, 4, 3, 2, 1):
+        g = [x for x in rows if x[1]["r"][0] == n]
+        table += (f'<tr><th scope="row">{n} {pl(n, "star", "stars")}</th><td>{med(x[2] for x in g):g}</td><td>{pct(sum(x[3] for x in g), len(g))} in 100</td>'
+                  f'<td>{med(x[1]["to"] for x in g):.0f}%</td></tr>')
+    top = [x for x in rows if x[1]["r"][0] == 5]
+    q5, four = [r for r in rated if r[3] == 5], [r for r in rated if r[0] == 4]
+    by_st = defaultdict(list)
+    for st, h, n, _ in rows:
+        if h["r"][1] == 4:
+            by_st[STATES.get(st, st)].append(n)
+    st_med = {n: med(v) for n, v in by_st.items() if len(v) >= 20}
+    lo, hi = min(st_med, key=st_med.get), max(st_med, key=st_med.get)
+    v = {"ASOF": fd(AS_OF), "RATED": f"{len(rated):,}", "FIVEO": five(0), "FIVEI": five(1), "FIVES": five(2), "FIVEQ": five(3), "BYSTAR": table,
+         "QLOW": pct(sum(r[1] <= 2 for r in q5), len(q5)), "FOURLOW": pct(sum(r[1] <= 3 for r in four), len(four)),
+         "FIVEHARM": pct(sum(x[3] for x in top), len(top)), "LOWST": lo, "LOWN": f"{st_med[lo]:g}", "HIGHST": hi, "HIGHN": f"{st_med[hi]:g}"}
+    text = open(os.path.join(ROOT, "content", "star_guide.html"), encoding="utf-8").read()
+    if any(formula(*r[1:]) != r[0] for r in rated):  # Medicare may have changed its method
+        text = re.sub(r"<p>We ran this formula.*?</p>\n", "", text)
+        print("NOTE: Medicare's overall stars no longer match the formula in content/star_guide.html; check whether the method changed")
+    return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: v[m.group(1)], text)
+
+path = "/star-ratings/"
+write(path.strip("/") + "/index.html", page(f"What Medicare’s Nursing Home Star Ratings Really Tell You | {BRAND}",
+      "How Medicare’s nursing home star ratings are worked out, why the inspection star matters most, what the abuse icon means, and what stars leave out.",
+      path, f'<article class="prose"><h1 class="ph1">What Medicare’s nursing home star ratings really tell you</h1>{star_guide()}</article>{ad()}',
+      [("Home", "/"), ("What star ratings tell you", path)]))
+sitemap.append((path, AS_OF))
+pages += 1
+
 # ---------------------------------------------------------------- About, Privacy, Terms
 mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
 n_homes = f"{len(R):,}"
@@ -1204,6 +1247,7 @@ Each home's page shows its inspection citations, ratings, staffing levels and pe
 - [Moving into a nursing home: a checklist]({BASE}/moving-guide/)
 - [How to read a nursing home inspection report]({BASE}/how-to-read-an-inspection-report/)
 - [What nursing home staffing numbers really mean]({BASE}/nursing-home-staffing/)
+- [What Medicare's nursing home star ratings really tell you]({BASE}/star-ratings/)
 - [What Medicare pays for a nursing home, and Medicaid by state]({BASE}/paying-for-care/)
 - [Who to call about a nursing home problem: ombudsman in every state]({BASE}/ombudsman/)
 - [Nursing home citations explained]({BASE}/citations/)
