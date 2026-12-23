@@ -159,7 +159,7 @@ with open(os.path.join(DATA, "index.json"), "w", encoding="utf-8") as fh:
     json.dump(IDX, fh, separators=(",", ":"), ensure_ascii=False)
 
 # ---------------------------------------------------------------- clean old output
-GENERATED_DIRS = {"chains", "this-month", "citations", "ombudsman", "paying-for-care", "moving-guide"}
+GENERATED_DIRS = {"chains", "this-month", "citations", "ombudsman", "paying-for-care", "moving-guide", "how-to-read-an-inspection-report"}
 for name in os.listdir(SITE):
     p = os.path.join(SITE, name)
     if (re.fullmatch(r"[a-z]{2}", name) and os.path.isdir(p)) or re.fullmatch(r"sitemap(-\d+)?\.xml", name) or name in GENERATED_DIRS:
@@ -218,6 +218,9 @@ EXTRA_CSS = """
 .calc{display:grid;gap:14px;max-width:560px;margin:18px 0}.calc label{display:grid;gap:6px;font-weight:600}.calc input[type=number]{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:18px;min-height:52px;background:var(--card);color:var(--ink);max-width:200px}
 .calc fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 16px}.calc legend{font-weight:600;padding:0 6px}.calc .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;min-height:44px;padding:6px 0}.calc .chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--act)}
 .calcout{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:640px}.calcout .calcbig{font-size:21px;margin:0 0 8px}.calcout ul{margin:0 0 8px;padding-left:1.2em}
+.grid-sev{width:100%;border-collapse:collapse;margin:14px 0 8px}.grid-sev th,.grid-sev td{border-top:1px solid var(--line);padding:12px 8px;text-align:center}
+.grid-sev th:first-child{text-align:left;font-weight:600}.grid-sev thead th,.grid-sev thead td{font-weight:600;font-size:15px;border-top:0}.grid-sev .sev{margin:0 auto}
+.samp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:16px 0}.samp .mini{margin:0 0 10px}
 .rules{max-width:68ch;padding-left:1.2em;margin-top:16px}.rules li{margin:0 0 6px}.rules li:empty{display:none}
 .sq button{border:0;border-radius:12px;background:var(--act);color:var(--actink);font-weight:600;padding:0 22px;min-height:52px;cursor:pointer;font-size:17px}
 """
@@ -317,7 +320,7 @@ def page(title, desc, path, body, crumbs, extra_ld=(), noindex=False):
 <footer class="band"><div class="wrap">
  <p>Source: Centers for Medicare &amp; Medicaid Services (CMS), Nursing Home Provider Data Catalog: Provider Information, Health Deficiencies and Penalties. Data as of {e(fd(AS_OF))}.</p>
  <p><span class="brandTxt">Before Mom Moves</span> is an independent site and is not affiliated with CMS, Medicare or any nursing home. Records are shown as published and may contain errors. This site does not give medical or legal advice. Always confirm details with the facility and on Medicare.gov.</p>
- <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/paying-for-care/">Paying for care</a> · <a href="/moving-guide/">Moving guide</a> · <a href="/ombudsman/">Who to call</a> · <a href="/citations/">Citations explained</a> · <a href="/chains/">Chains</a> · <a href="/this-month/">What changed this month</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
+ <p class="flinks"><a href="/">Search all nursing homes</a> · <a href="/#states">Nursing homes by state</a> · <a href="/paying-for-care/">Paying for care</a> · <a href="/moving-guide/">Moving guide</a> · <a href="/how-to-read-an-inspection-report/">Reading an inspection report</a> · <a href="/ombudsman/">Who to call</a> · <a href="/citations/">Citations explained</a> · <a href="/chains/">Chains</a> · <a href="/this-month/">What changed this month</a><br><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms of use</a> · <a href="/app/">Get the app</a></p>
  <p><a class="pmi-badge" href="https://protectmyinterests.org/" title="Protect My Interests: a network of public-records sites">
   <span class="pmi-badge__stamp" aria-hidden="true">P</span>
   <span class="pmi-badge__text">Part of the <b>PROTECT MY INTERESTS</b> network</span>
@@ -484,7 +487,7 @@ for st in sorted(by_state):
   {fact("Nursing staff turnover", f'{h["to"]:g}%' if h["to"] is not None else "—", '<span class="c">Not reported</span>' if h["to"] is None else f'<div class="c">National median <b>{NAT["to"]:g}%</b>' + (f' · {h["adm"]} {pl(h["adm"], "administrator", "administrators")} left in the past year' if h["adm"] is not None else "") + "</div>")}
  </div>
  {f'<section class="sec"><h2 class="h3" data-tour style="font-size:30px;margin:0 0 6px">Questions to ask on your tour</h2><p class="sub">Based on the areas where this home was cited most in the last three years.</p><ol class="qs">' + "".join(f'<li><b>{e(ASK[c])}</b><span>{n} {pl(n, "citation", "citations")} in {e(c.lower())}</span></li>' for c, n in qs) + "</ol></section>" if qs else ""}
- <section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Inspection citations</h2><p class="sub">Every health citation from the last three inspection cycles, newest first. Letters show severity; see <a href="/#how">how to read a record</a>.</p>
+ <section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Inspection citations</h2><p class="sub">Every health citation from the last three inspection cycles, newest first. Letters show severity; see <a href="/how-to-read-an-inspection-report/">how to read an inspection report</a>.</p>
  <div class="filt" id="filt"><button type="button" data-f="all" aria-pressed="true">All ({len(cs)})</button><button type="button" data-f="harm" aria-pressed="false">Harm or worse ({harm})</button><button type="button" data-f="comp" aria-pressed="false">From complaints ({comp})</button></div>
  <div id="visits">{"".join(visits) if cs else '<p class="mini">No health citations in the last three inspection cycles.</p>'}<p class="mini" id="nomatch" hidden>No citations match this filter.</p></div></section>
  {f'<section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Fines and payment denials</h2><div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th class="n">Amount or length</th></tr></thead><tbody>{pens}</tbody></table></div></section>' if ps else ""}
@@ -677,7 +680,7 @@ for ti, t in enumerate(TAGS):
             + f'<p><b>Medicare’s wording:</b> {e(desc0)}</p>'
             + (f'<h2>What a citation can mean</h2><p>{e(x["means"])}</p>' if x.get("means") else "")
             + (f'<h2>A question to ask on a tour</h2><p>{e(x["ask"])}</p>' if x.get("ask") else "")
-            + f'<h2>How often it’s cited</h2><p>{stats} A citation’s letter shows how serious it was; see <a href="/#how">how to read a record</a>.</p></article>'
+            + f'<h2>How often it’s cited</h2><p>{stats} A citation’s letter shows how serious it was; see <a href="/how-to-read-an-inspection-report/">how to read an inspection report</a>.</p></article>'
             + (f'<section class="sec"><h2 style="font-size:30px;margin:0 0 6px">Homes cited most recently</h2><p class="sub">The {len(recent)} homes cited for this rule most recently. Open a home to read the full citation in context.</p>'
                f'<div class="scroll book"><table><thead><tr><th>Home</th><th>Inspection</th><th class="n">Severity</th></tr></thead><tbody>{"".join(recent)}</tbody></table></div></section>' if recent else "")
             + f'<p style="margin-top:22px"><a href="/citations/" style="color:var(--act);font-weight:600">← All citation types</a></p>' + ad())
@@ -847,6 +850,46 @@ write("moving-guide/index.html", page(f"Moving Into a Nursing Home: A Checklist 
       "/moving-guide/", f'<article class="prose"><h1 class="ph1">Moving into a nursing home</h1>{GUIDE}</article>{ad()}',
       [("Home", "/"), ("Moving guide", "/moving-guide/")]))
 sitemap.append(("/moving-guide/", AS_OF))
+pages += 1
+
+# ---------------------------------------------------------------- how to read an inspection report
+# Wording lives in content/inspection_guide.html; the {{NUMBERS}} are counted here so they follow each data refresh.
+def inspection_guide():
+    harm_l, cites, none, with_harm = "GHIJKL", 0, 0, 0
+    tag_n, tag_h, kind_n, kind_h, counts, st_med = Counter(), Counter(), Counter(), Counter(), [], {}
+    for st, S in state_detail.items():
+        ns = []
+        for k in S["homes"]:
+            cs = S["cit"].get(k, [])
+            ns.append(len(cs))
+            none += not cs
+            with_harm += any(c[2] in harm_l for c in cs)
+            for c in cs:
+                h_, kind = c[2] in harm_l, c[3] & 1
+                tag_n[c[1]] += 1; kind_n[kind] += 1
+                tag_h[c[1]] += h_; kind_h[kind] += h_
+        cites += sum(ns)
+        counts += ns
+        if len(ns) >= 100:  # small states swing too much to be a fair example
+            st_med[STATES.get(st, st)] = med(ns)
+    lo, hi = min(st_med, key=st_med.get), max(st_med, key=st_med.get)
+    pct = lambda a, b: f"{100 * a / b:.0f}"
+    def tl(counter):
+        return "".join(f'<li><a href="/citations/{TAGS[i][0].lower()}/">{e((TAGX.get(TAGS[i][0]) or {}).get("title") or TAGS[i][2])} ({TAGS[i][0]})</a></li>'
+                       for i, _ in counter.most_common(3))
+    vals = {"CITES": f"{cites:,}", "HOMES": f"{len(counts):,}", "ASOF": fd(AS_OF), "MEDIAN": f"{med(counts):g}", "NONE": f"{none:,}",
+            "BELOW": pct(cites - sum(tag_h.values()), cites), "HARMHOMES": pct(with_harm, len(counts)),
+            "COMPHARM": pct(kind_h[1], kind_n[1]), "STDHARM": pct(kind_h[0], kind_n[0]),
+            "LOWST": lo, "LOWN": f"{st_med[lo]:g}", "HIGHST": hi, "HIGHN": f"{st_med[hi]:g}", "TOP": tl(tag_n), "TOPHARM": tl(tag_h)}
+    text = open(os.path.join(ROOT, "content", "inspection_guide.html"), encoding="utf-8").read()
+    return re.sub(r"\{\{([A-Z]+)\}\}", lambda m: vals[m.group(1)], text)
+
+path = "/how-to-read-an-inspection-report/"
+write(path.strip("/") + "/index.html", page(f"How to Read a Nursing Home Inspection Report | {BRAND}",
+      "What the citations and letters in a nursing home inspection report mean, what to look at first, how to find the full report, and what to ask the home.",
+      path, f'<article class="prose"><h1 class="ph1">How to read a nursing home inspection report</h1>{inspection_guide()}</article>{ad()}',
+      [("Home", "/"), ("How to read an inspection report", path)]))
+sitemap.append((path, AS_OF))
 pages += 1
 
 # ---------------------------------------------------------------- About, Privacy, Terms
@@ -1115,6 +1158,7 @@ Each home's page shows its inspection citations, ratings, staffing levels and pe
 
 ## Guides for families
 - [Moving into a nursing home: a checklist]({BASE}/moving-guide/)
+- [How to read a nursing home inspection report]({BASE}/how-to-read-an-inspection-report/)
 - [What Medicare pays for a nursing home, and Medicaid by state]({BASE}/paying-for-care/)
 - [Who to call about a nursing home problem: ombudsman in every state]({BASE}/ombudsman/)
 - [Nursing home citations explained]({BASE}/citations/)

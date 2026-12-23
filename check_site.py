@@ -52,7 +52,7 @@ def days_since(iso):
 
 
 # 1. Main pages load and have real content
-PAGES = {"/": "Before", "/de/": "Delaware", "/paying-for-care/": "Medicare", "/moving-guide/": "pack",
+PAGES = {"/": "Before", "/de/": "Delaware", "/paying-for-care/": "Medicare", "/moving-guide/": "pack", "/how-to-read-an-inspection-report/": "Immediate jeopardy",
          "/ombudsman/": "ombudsman", "/chains/": "chain", "/citations/": "F", "/app/": "Moving Mom",
          "/about/": "Before Mom Moves", "/privacy/": "Privacy", "/terms/": "Terms",
          "/sitemap.xml": "<loc>", "/robots.txt": "Sitemap", "/assets/pages.js": "print"}

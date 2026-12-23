@@ -18,4 +18,6 @@ Data files themselves (CMS Provider Data Catalog, Change of Ownership, Chain Per
 - Ombudsman program description: Older Americans Act, Title VII; 45 CFR Part 1324.
 - Medicaid look-back on transfers: Social Security Act §1917(c) (60 months).
 
+Inspection report guide (`content/inspection_guide.html`, checked 2026-12-23): inspection frequency, 42 CFR 488.308; seriousness levels, 488.404; immediate jeopardy, 488.301; posting reports and keeping 3 years available, 483.10(g)(11); star rating method and disputed citations, data.cms.gov/provider-data/topics/nursing-homes/technical-details. Figures are counted from the Health Deficiencies file on each build.
+
 Citation tag explanations (`content/tag_explanations.json`) were written from Medicare's tag descriptions and 42 CFR Part 483 / CMS State Operations Manual Appendix PP. Tags that predate the 2017 renumbering are marked "(older tag)".

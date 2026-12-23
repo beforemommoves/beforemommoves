@@ -47,6 +47,7 @@ site/index.html        The whole app (HTML, CSS and JS in one file). Prototype f
 site/data/index.json   All homes, compact: [ccn,name,city,state,zip,overall,lat,lon,flags,citations,harm,fines,beds] + asOf + national medians
 sources/               Verified facts with source URLs and check dates: ombudsman.json (every state's ombudsman contact), medicare.json (SNF coverage amounts; re-check each January), medicaid.json (each state's Medicaid program). README.md says how to re-verify.
 content/tag_explanations.json  Everyday-words explanation of each citation tag (title, what, means, ask). New tags fall back to Medicare's wording until added.
+content/inspection_guide.html  Wording of /how-to-read-an-inspection-report/; {{NUMBERS}} are filled in by build_pages.py from the current data.
 make_icons.py          Draws the logo's icons into site/ (favicon.svg/.ico, apple-touch-icon.png, icon-192/512.png, site.webmanifest). Run by hand after a logo change; outputs are committed.
 app_install.js         The /app ("Get the app") page's script: device detection + install steps. build_pages.py copies it to site/assets/app.js.
 check_install_detect.mjs  `node check_install_detect.mjs` tests that detection against real user-agent strings (must say "All correct."). Re-check Apple's Add to Home Screen steps when iOS changes.
